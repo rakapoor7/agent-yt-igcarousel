@@ -1,0 +1,20 @@
+# Mac junk
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Downloaded YouTube videos and audio: too big for git, and not ours to republish.
+# Keep transcripts (.txt/.vtt/.srt) and the few frames a carousel uses.
+*.mp4
+*.webm
+*.mkv
+*.mov
+*.m4a
+*.mp3
+*.part
+
+# Rebuilt from skills/insta-story-carousel/ whenever needed
+*.zip

@@ -1,0 +1,26 @@
+# Instagram story carousels from YouTube videos
+
+Turn a YouTube video the user gives into an Instagram carousel for people aged 30–45.
+The carousel is motivational and follows AIDA (Attention, Interest, Desire, Action).
+
+## Folders
+- `01_*`: source videos. Video files are git-ignored, so download them again from the link.
+- `02_references/`: the four reference carousels and `STYLE_GUIDE.md`. Read the style guide first.
+- `03_output/<nn>-<slug>/`: one folder per carousel, holding the slides plus `script.md` and `caption.md`.
+- `tools/`: rendering scripts. `tools/scene.py` draws the props (cat, palace).
+- `skills/insta-story-carousel/`: the same workflow packaged as a shareable skill.
+
+## Rules the user set
+- 4–6 slides. Never more than 6.
+- One continuous story: each slide picks up where the last one ended. One lesson only.
+- One visual world. No mix of different people, and not lots of different images.
+- Visuals come from the video's own frames. No AI-generated art.
+- If there are only a few pictures, use one picture across all slides, with drawn props for the story.
+- Never use the user's personal photos.
+- The cover should make people curious. Text is big, bold, white and gold. Small text uses Avenir Next.
+- Hindi/Hinglish goes in English letters ("usne ye bola"), never in Hindi script.
+
+## Cloud notes
+- YouTube downloads may be blocked by this environment's network. If so, ask the user
+  to add the video file (or its transcript) to the repo instead.
+- Avenir Next is a macOS font. On Linux, find a close substitute and tell the user.
