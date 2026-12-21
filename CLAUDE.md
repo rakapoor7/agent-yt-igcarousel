@@ -17,6 +17,8 @@ The carousel is motivational and follows AIDA (Attention, Interest, Desire, Acti
 - Visuals come from the video's own frames. No AI-generated art.
 - If there are only a few pictures, use one picture across all slides, with drawn props for the story.
 - Never use the user's personal photos.
+- Krishna pictures #6 and #8 carry other artists' watermarks or signatures. They are kept out of
+  this public repo. Don't add or use them unless the user credits the artist or gets permission.
 - The cover should make people curious. Text is big, bold, white and gold. Small text uses Avenir Next.
 - Hindi/Hinglish goes in English letters ("usne ye bola"), never in Hindi script.
 

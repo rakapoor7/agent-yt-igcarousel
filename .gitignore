@@ -18,3 +18,7 @@ __pycache__/
 
 # Rebuilt from skills/insta-story-carousel/ whenever needed
 *.zip
+
+# The .skill file is a zip that bundles every Krishna picture, watermarked ones included.
+# Rebuild it locally from skills/insta-story-carousel/ when sharing.
+*.skill
