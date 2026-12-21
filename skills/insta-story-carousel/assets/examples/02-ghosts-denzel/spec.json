@@ -1,0 +1,141 @@
+{
+  "_note": "One continuous story: the ghosts of unfulfilled potential. One scene (empty hallway from the video); each slide pushes further down the corridor towards the light.",
+  "slides": [
+    {
+      "type": "text",
+      "aida": "Attention",
+      "bg": "assets/examples/02-ghosts-denzel/bg.png",
+      "pan": 0.5,
+      "zoom": 1.0,
+      "light": 0.75,
+      "swipe": "SWIPE",
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Imagine it's your last day."
+        },
+        {
+          "style": "big",
+          "text": "Who's around|*your bed?"
+        },
+        {
+          "style": "body",
+          "text": "Not who you think…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "bg": "assets/examples/02-ghosts-denzel/bg.png",
+      "pan": 0.5,
+      "zoom": 1.12,
+      "light": 0.72,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "…Denzel Washington says it's"
+        },
+        {
+          "style": "big",
+          "size": 230,
+          "text": "*Ghosts."
+        },
+        {
+          "style": "body",
+          "text": "The ghosts of everything|you were capable of."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "bg": "assets/examples/02-ghosts-denzel/bg.png",
+      "pan": 0.5,
+      "zoom": 1.25,
+      "light": 0.8,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "The ghost of every"
+        },
+        {
+          "style": "big",
+          "text": "idea you|*never acted on."
+        },
+        {
+          "style": "body",
+          "text": "Every talent you never used.|Every “someday” that never came."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "bg": "assets/examples/02-ghosts-denzel/bg.png",
+      "pan": 0.5,
+      "zoom": 1.4,
+      "light": 0.9,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "And they're standing there, angry:"
+        },
+        {
+          "style": "big",
+          "text": "“We came|*to you.”"
+        },
+        {
+          "style": "body",
+          "text": "“You could have brought us to life.|Now we go to the grave together.”"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "bg": "assets/examples/02-ghosts-denzel/bg.png",
+      "pan": 0.5,
+      "zoom": 1.58,
+      "light": 1.02,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "But here's the thing about your ghosts…"
+        },
+        {
+          "style": "big",
+          "text": "They're not|*dead yet."
+        },
+        {
+          "style": "body",
+          "text": "At 35, 40, 45, every one of them|can still be brought to life."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Action",
+      "bg": "assets/examples/02-ghosts-denzel/bg.png",
+      "pan": 0.5,
+      "zoom": 1.78,
+      "light": 1.15,
+      "cta": "Save this. Then start.",
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "So pick one. Just one."
+        },
+        {
+          "style": "big",
+          "text": "Start it|*this week."
+        },
+        {
+          "style": "body",
+          "text": "Send the email. Write the first page.|Make the call."
+        }
+      ]
+    }
+  ],
+  "source_video": "https://www.youtube.com/watch?v=tbnzAVRZ9Xc"
+}

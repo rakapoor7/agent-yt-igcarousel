@@ -1,0 +1,36 @@
+{
+  "video": "01_youtube_videos/krishna-vani-motivational-speech/video.mp4",
+  "language": "Hinglish (Hindi in Roman letters)",
+  "_note": "Krishna's story of the two merchants and the black cat (video 29:58-31:37). One public-domain painting on every slide, pushing slowly closer to Krishna.",
+  "slides": [
+    {"type": "text", "aida": "Attention", "art": {"path": "assets/krishna/Sri_Krishna_Kashmir_School_19th_c_PD.jpg", "fx": 0.55, "fy": 0.30, "zoom": 1.0}, "light": 1.0, "swipe": "SWIPE", "blocks": [
+       {"style": "kicker", "text": "Krishna ne ek kahani sunayi…"},
+       {"style": "big", "text": "Ek hi billi.|*Do alag kismat."},
+       {"style": "body", "text": "Ek billi ne do vyapariyon ka raasta kaata.|Aage jo hua, wo aapki soch badal dega…"}]},
+
+    {"type": "text", "aida": "Interest", "art": {"path": "assets/krishna/Sri_Krishna_Kashmir_School_19th_c_PD.jpg", "fx": 0.57, "fy": 0.27, "zoom": 1.1}, "light": 0.95, "blocks": [
+       {"style": "kicker", "text": "Pehle vyapari ka raasta billi ne kaata…"},
+       {"style": "big", "text": "Wo dar|*gaya."},
+       {"style": "body", "text": "Wapas ghar laut gaya,|aur shubh ghadi ka intezaar karne laga."}]},
+
+    {"type": "text", "aida": "Interest", "art": {"path": "assets/krishna/Sri_Krishna_Kashmir_School_19th_c_PD.jpg", "fx": 0.59, "fy": 0.25, "zoom": 1.2}, "light": 0.85, "blocks": [
+       {"style": "kicker", "text": "Jab tak wo dobara nikla, der ho chuki thi."},
+       {"style": "big", "text": "Sab kho|*diya."},
+       {"style": "body", "text": "Raja naraz. Vyapaar band. Parivaar door.|Aur wo bas billi ko dosh deta raha…"}]},
+
+    {"type": "text", "aida": "Desire", "art": {"path": "assets/krishna/Sri_Krishna_Kashmir_School_19th_c_PD.jpg", "fx": 0.61, "fy": 0.23, "zoom": 1.32}, "light": 0.95, "blocks": [
+       {"style": "kicker", "text": "Doosre vyapari ka raasta bhi billi ne kaata."},
+       {"style": "big", "text": "Par wo|*ruka nahi."},
+       {"style": "body", "text": "Thoda ghabraya, phir bhi aage badha.|Samay par Raja ke darbar pahuncha."}]},
+
+    {"type": "text", "aida": "Desire", "art": {"path": "assets/krishna/Sri_Krishna_Kashmir_School_19th_c_PD.jpg", "fx": 0.63, "fy": 0.21, "zoom": 1.45}, "light": 1.05, "blocks": [
+       {"style": "kicker", "text": "Raja prasann hue, aur use mila…"},
+       {"style": "big", "text": "Sona aur|*sammaan."},
+       {"style": "body", "text": "Patni ke liye gehne, bachchon ke liye kapde,|aur sabke chehre par muskaan."}]},
+
+    {"type": "text", "aida": "Action", "art": {"path": "assets/krishna/Sri_Krishna_Kashmir_School_19th_c_PD.jpg", "fx": 0.72, "fy": 0.22, "zoom": 1.3}, "light": 1.1, "cta": "Save karo • Share karo", "blocks": [
+       {"style": "kicker", "text": "Krishna kehte hain: ghatna dono ke saath ek thi."},
+       {"style": "big", "text": "Farak tha|*soch ka."},
+       {"style": "body", "text": "Zindagi ki billi aapka raasta bhi kaategi.|Rukna ya aage badhna, aap tay karte ho."}]}
+  ]
+}

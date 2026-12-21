@@ -1,0 +1,141 @@
+{
+  "_note": "One continuous story: Denzel at 20, a 1.8 GPA, and the stranger in his mom's beauty shop (speech 7:00-8:50). One scene: grass under storm clouds, panning towards the sun breaking through.",
+  "slides": [
+    {
+      "type": "text",
+      "aida": "Attention",
+      "bg": "assets/examples/03-the-stranger-denzel/bg.png",
+      "pan": 0.0,
+      "zoom": 1.05,
+      "light": 0.9,
+      "swipe": "SWIPE",
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "He was 20, failing, and completely lost."
+        },
+        {
+          "style": "big",
+          "text": "Then a stranger|*spoke up."
+        },
+        {
+          "style": "body",
+          "text": "What she told him changed everything…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "bg": "assets/examples/03-the-stranger-denzel/bg.png",
+      "pan": 0.15,
+      "zoom": 1.05,
+      "light": 0.85,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "But first, how lost he really was:"
+        },
+        {
+          "style": "big",
+          "size": 230,
+          "text": "*1.8 GPA."
+        },
+        {
+          "style": "body",
+          "text": "Pre-med. Then pre-law. Then journalism.|His college asked him to take time off."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "bg": "assets/examples/03-the-stranger-denzel/bg.png",
+      "pan": 0.3,
+      "zoom": 1.05,
+      "light": 0.92,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "So he was helping out at his mom's beauty shop…"
+        },
+        {
+          "style": "big",
+          "text": "when a woman|*kept staring."
+        },
+        {
+          "style": "body",
+          "text": "Every time he looked in the mirror,|her eyes were on him."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "bg": "assets/examples/03-the-stranger-denzel/bg.png",
+      "pan": 0.45,
+      "zoom": 1.05,
+      "light": 1.0,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "She pulled the dryer off her head and said:"
+        },
+        {
+          "style": "big",
+          "text": "“You will speak|*to millions.”"
+        },
+        {
+          "style": "body",
+          "text": "To a 20-year-old who'd just been|sent home from college."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "bg": "assets/examples/03-the-stranger-denzel/bg.png",
+      "pan": 0.6,
+      "zoom": 1.05,
+      "light": 1.1,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "That boy grew up to be"
+        },
+        {
+          "style": "big",
+          "text": "Denzel|*Washington."
+        },
+        {
+          "style": "body",
+          "text": "He travelled the world, and spoke to millions|through every film he ever made."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Action",
+      "bg": "assets/examples/03-the-stranger-denzel/bg.png",
+      "pan": 0.72,
+      "zoom": 1.05,
+      "light": 1.2,
+      "cta": "Save this for your lowest day",
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "So if you're 35, 40, 45 and feel lost…"
+        },
+        {
+          "style": "big",
+          "text": "This isn't|*your ending."
+        },
+        {
+          "style": "body",
+          "text": "Life is never a straight path.|Your turning point can come|on any ordinary day."
+        }
+      ]
+    }
+  ],
+  "source_video": "https://www.youtube.com/watch?v=tbnzAVRZ9Xc"
+}

@@ -1,0 +1,41 @@
+{
+  "video": "01_youtube_videos/denzel-washington-watch-this-everyday/video.mp4",
+  "_note": "v3: ONE continuous story. Every slide opens by picking up the previous one; the word 'fall' is the thread. One scene (empty room from the video), moving from dark to window light.",
+  "slides": [
+    {"type": "text", "aida": "Attention", "bg": "01_youtube_videos/denzel-washington-watch-this-everyday/frames/bg_room_clean.png",
+     "pan": 1.0, "light": 0.8, "swipe": "SWIPE", "blocks": [
+       {"style": "kicker", "text": "The worst advice Denzel Washington|was ever given:"},
+       {"style": "big", "text": "“Have a|*backup plan.”"},
+       {"style": "body", "text": "He ignored it. Here's why…"}]},
+
+    {"type": "text", "aida": "Interest", "bg": "01_youtube_videos/denzel-washington-watch-this-everyday/frames/bg_room_clean.png",
+     "pan": 0.8, "light": 0.75, "blocks": [
+       {"style": "kicker", "text": "“If I'm going to fall,|I don't want to fall back.”"},
+       {"style": "big", "text": "“I'll fall|*forward.”"},
+       {"style": "body", "text": "At least that way, he said,|you see what you're about to hit."}]},
+
+    {"type": "text", "aida": "Interest", "bg": "01_youtube_videos/denzel-washington-watch-this-everyday/frames/bg_room_clean.png",
+     "pan": 0.6, "light": 0.72, "blocks": [
+       {"style": "kicker", "text": "So at 20, he fell, hard."},
+       {"style": "big", "text": "Rejected."},
+       {"style": "body", "text": "His first Broadway audition.|He couldn't even sing.|But he didn't fall back…"}]},
+
+    {"type": "text", "aida": "Desire", "bg": "01_youtube_videos/denzel-washington-watch-this-everyday/frames/bg_room_clean.png",
+     "pan": 0.4, "light": 0.9, "blocks": [
+       {"style": "kicker", "text": "…he fell forward. Into the"},
+       {"style": "big", "text": "next.|next.|*next."},
+       {"style": "body", "text": "Audition after audition.|Rejection after rejection. For years."}]},
+
+    {"type": "text", "aida": "Desire", "bg": "01_youtube_videos/denzel-washington-watch-this-everyday/frames/bg_room_clean.png",
+     "pan": 0.18, "light": 1.05, "blocks": [
+       {"style": "kicker", "text": "Then, 30 years later, he walked back into…"},
+       {"style": "big", "text": "the same|*theatre."},
+       {"style": "body", "text": "The one that rejected him at 20.|This time, as the star of the show."}]},
+
+    {"type": "text", "aida": "Action", "bg": "01_youtube_videos/denzel-washington-watch-this-everyday/frames/bg_room_clean.png",
+     "pan": 0.0, "light": 1.2, "cta": "Save this for the day you want to quit", "blocks": [
+       {"style": "kicker", "text": "So if you're 35, 40, 45|and life knocked you down…"},
+       {"style": "big", "text": "You're not|falling back."},
+       {"style": "body", "size": 60, "text": "*You're falling forward.|Keep going."}]}
+  ]
+}

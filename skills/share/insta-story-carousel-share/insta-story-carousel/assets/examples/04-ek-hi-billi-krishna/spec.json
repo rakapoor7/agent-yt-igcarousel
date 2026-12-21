@@ -1,0 +1,270 @@
+{
+  "language": "Hinglish (Hindi in Roman letters)",
+  "_note": "One Krishna picture (krishna-pics/lordkrishna3) on every slide. Silhouette props tell the story: the black cat, the king's palace (doors shut when late, open and glowing when on time). Tone: split grey/gold cover, grey for fear, near-black for loss, gold for courage, glowing gold with sparkles for the reward, split again for the lesson.",
+  "slides": [
+    {
+      "type": "text",
+      "aida": "Attention",
+      "swipe": "SWIPE",
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Krishna ne ek kahani sunayi…"
+        },
+        {
+          "style": "big",
+          "text": "Ek hi billi.|*Do alag kismat.",
+          "size": 124
+        },
+        {
+          "style": "body",
+          "text": "Ek billi ne do vyapariyon ka raasta kaata.|Aage jo hua, wo aapki soch badal dega…"
+        }
+      ],
+      "ty": 0.555,
+      "scene": {
+        "split": [
+          {
+            "img": "assets/krishna-pics/lordkrishna3.jpeg",
+            "tone": "fear",
+            "props": [
+              {
+                "type": "cat",
+                "x": 230,
+                "h": 130,
+                "flip": false
+              }
+            ]
+          },
+          {
+            "img": "assets/krishna-pics/lordkrishna3.jpeg",
+            "tone": "gold",
+            "props": [
+              {
+                "type": "cat",
+                "x": 850,
+                "h": 130,
+                "flip": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Pehle vyapari ka raasta billi ne kaata…"
+        },
+        {
+          "style": "big",
+          "text": "Wo dar|*gaya.",
+          "size": 124
+        },
+        {
+          "style": "body",
+          "text": "Wapas ghar laut gaya,|aur shubh ghadi ka intezaar karne laga."
+        }
+      ],
+      "ty": 0.555,
+      "scene": {
+        "img": "assets/krishna-pics/lordkrishna3.jpeg",
+        "tone": "fear",
+        "props": [
+          {
+            "type": "cat",
+            "x": 290,
+            "h": 140,
+            "flip": true
+          },
+          {
+            "type": "palace",
+            "x": 900,
+            "w": 240,
+            "state": "closed"
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Jab tak wo dobara nikla, der ho chuki thi."
+        },
+        {
+          "style": "big",
+          "text": "Sab kho|*diya.",
+          "size": 124
+        },
+        {
+          "style": "body",
+          "text": "Raja naraz. Vyapaar band. Parivaar door.|Aur wo bas billi ko dosh deta raha…"
+        }
+      ],
+      "ty": 0.555,
+      "scene": {
+        "img": "assets/krishna-pics/lordkrishna3.jpeg",
+        "tone": "lost",
+        "props": [
+          {
+            "type": "cat",
+            "x": 210,
+            "h": 105,
+            "flip": false
+          },
+          {
+            "type": "palace",
+            "x": 850,
+            "w": 360,
+            "state": "closed"
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Doosre vyapari ka raasta bhi billi ne kaata."
+        },
+        {
+          "style": "big",
+          "text": "Par wo|*ruka nahi.",
+          "size": 124
+        },
+        {
+          "style": "body",
+          "text": "Thoda ghabraya, phir bhi aage badha.|Samay par Raja ke darbar pahuncha."
+        }
+      ],
+      "ty": 0.555,
+      "scene": {
+        "img": "assets/krishna-pics/lordkrishna3.jpeg",
+        "tone": "gold",
+        "props": [
+          {
+            "type": "cat",
+            "x": 290,
+            "h": 140,
+            "flip": true
+          },
+          {
+            "type": "palace",
+            "x": 890,
+            "w": 280,
+            "state": "open"
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Raja prasann hue, aur use mila…"
+        },
+        {
+          "style": "big",
+          "text": "Sona aur|*sammaan.",
+          "size": 124
+        },
+        {
+          "style": "body",
+          "text": "Patni ke liye gehne, bachchon ke liye kapde,|aur sabke chehre par muskaan."
+        }
+      ],
+      "ty": 0.555,
+      "scene": {
+        "img": "assets/krishna-pics/lordkrishna3.jpeg",
+        "tone": "glory",
+        "props": [
+          {
+            "type": "cat",
+            "x": 250,
+            "h": 110,
+            "flip": true
+          },
+          {
+            "type": "palace",
+            "x": 860,
+            "w": 360,
+            "state": "open"
+          }
+        ],
+        "sparkles": true
+      }
+    },
+    {
+      "type": "text",
+      "aida": "Action",
+      "cta": "Save karo • Share karo",
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Krishna kehte hain: ghatna dono ke saath ek thi."
+        },
+        {
+          "style": "big",
+          "text": "Farak tha|*soch ka.",
+          "size": 124
+        },
+        {
+          "style": "body",
+          "text": "Zindagi ki billi aapka raasta bhi kaategi.|Rukna ya aage badhna, aap tay karte ho."
+        }
+      ],
+      "ty": 0.555,
+      "scene": {
+        "split": [
+          {
+            "img": "assets/krishna-pics/lordkrishna3.jpeg",
+            "tone": "fear",
+            "props": [
+              {
+                "type": "palace",
+                "x": 180,
+                "w": 300,
+                "state": "closed"
+              },
+              {
+                "type": "cat",
+                "x": 395,
+                "h": 110,
+                "flip": false
+              }
+            ]
+          },
+          {
+            "img": "assets/krishna-pics/lordkrishna3.jpeg",
+            "tone": "gold",
+            "props": [
+              {
+                "type": "cat",
+                "x": 690,
+                "h": 110,
+                "flip": true
+              },
+              {
+                "type": "palace",
+                "x": 905,
+                "w": 300,
+                "state": "open"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "source_video": "https://www.youtube.com/watch?v=xC8wLBZ622M"
+}

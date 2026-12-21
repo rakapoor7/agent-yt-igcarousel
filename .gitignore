@@ -22,3 +22,17 @@ __pycache__/
 # The .skill file is a zip that bundles every Krishna picture, watermarked ones included.
 # Rebuild it locally from skills/insta-story-carousel/ when sharing.
 *.skill
+
+# Personal photos: never upload
+my-pics/
+# Carousel drafts and cover samples that were made from personal photos
+03_output/_cover_samples/
+03_output/01-fall-forward-denzel/_v1/
+03_output/01-fall-forward-denzel/_v2/
+
+# Krishna pictures #6 and #8 have other artists' watermarks: every copy stays off GitHub
+**/lordkrishna6.*
+**/lordkrishna8.*
+
+# Compiled helper; rebuild from tools/cutout.swift
+tools/cutout
