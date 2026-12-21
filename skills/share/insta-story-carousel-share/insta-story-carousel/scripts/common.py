@@ -27,15 +27,19 @@ def resolve(path, *extra_dirs):
 FONTS = {
     #        macOS (path, index)                                         fallbacks (Windows, Linux)
     "big":   [("/System/Library/Fonts/Supplemental/Futura.ttc", 4),       # Futura Condensed ExtraBold
+              (os.path.join(SKILL_DIR, "assets", "fonts", "Anton-Regular.ttf"), 0, None),
               ("C:/Windows/Fonts/impact.ttf", 0), ("/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf", 0),
               ("/usr/share/fonts/TTF/DejaVuSansCondensed-Bold.ttf", 0)],
     "kicker": [("/System/Library/Fonts/Avenir Next.ttc", 2),              # Avenir Next Demi Bold
+               (os.path.join(SKILL_DIR, "assets", "fonts", "NunitoSans-Variable.ttf"), 0, [650, 100, 12, 500]),
                ("C:/Windows/Fonts/seguisb.ttf", 0), ("C:/Windows/Fonts/arialbd.ttf", 0),
                ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 0), ("/usr/share/fonts/TTF/DejaVuSans-Bold.ttf", 0)],
     "body":  [("/System/Library/Fonts/Avenir Next.ttc", 5),               # Avenir Next Medium
+              (os.path.join(SKILL_DIR, "assets", "fonts", "NunitoSans-Variable.ttf"), 0, [550, 100, 12, 500]),
               ("C:/Windows/Fonts/segoeui.ttf", 0), ("C:/Windows/Fonts/arial.ttf", 0),
               ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 0), ("/usr/share/fonts/TTF/DejaVuSans.ttf", 0)],
     "label": [("/System/Library/Fonts/Avenir Next Condensed.ttc", 2),     # SWIPE / CTA
+              (os.path.join(SKILL_DIR, "assets", "fonts", "Oswald-Variable.ttf"), 0, [600]),
               ("C:/Windows/Fonts/arialnb.ttf", 0), ("C:/Windows/Fonts/arialbd.ttf", 0),
               ("/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf", 0),
               ("/usr/share/fonts/TTF/DejaVuSansCondensed-Bold.ttf", 0)],
@@ -44,12 +48,16 @@ _warned = set()
 
 
 def font(kind, size):
-    for path, index in FONTS[kind]:
+    for path, index, *axes in FONTS[kind]:
         if os.path.exists(path):
-            if index == 0 and kind not in _warned and not path.startswith("/System"):
+            if not path.startswith("/System") and kind not in _warned:
                 _warned.add(kind)
                 print(f"note: macOS font for '{kind}' not found, using {os.path.basename(path)}", file=sys.stderr)
-            return ImageFont.truetype(path, size, index=index)
+            f = ImageFont.truetype(path, size, index=index)
+            if axes and axes[0]:
+                f.set_variation_by_axes(axes[0])   # variable font: weight, width, ...
+                f._axes = axes[0]
+            return f
     if kind not in _warned:
         _warned.add(kind)
         print(f"warning: no font found for '{kind}', using Pillow's default", file=sys.stderr)
@@ -59,7 +67,11 @@ def font(kind, size):
 def smaller(f, step=2):
     """Same font, a little smaller (works for both file fonts and the default font)."""
     if getattr(f, "path", None):
-        return ImageFont.truetype(f.path, f.size - step, index=getattr(f, "index", 0))
+        g = ImageFont.truetype(f.path, f.size - step, index=getattr(f, "index", 0))
+        if getattr(f, "_axes", None):   # keep a variable font's weight
+            g.set_variation_by_axes(f._axes)
+            g._axes = f._axes
+        return g
     return ImageFont.load_default(f.size - step)
 
 

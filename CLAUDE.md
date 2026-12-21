@@ -25,4 +25,8 @@ The carousel is motivational and follows AIDA (Attention, Interest, Desire, Acti
 ## Cloud notes
 - YouTube downloads may be blocked by this environment's network. If so, ask the user
   to add the video file (or its transcript) to the repo instead.
-- Avenir Next is a macOS font. On Linux, find a close substitute and tell the user.
+- In the cloud, build slides with `skills/insta-story-carousel/scripts/` (set up with
+  `bash skills/insta-story-carousel/scripts/setup.sh`). The scripts in `tools/` only work on macOS.
+- macOS fonts (Futura, Avenir Next) aren't in the cloud. The scripts then use the free lookalikes in
+  `skills/insta-story-carousel/assets/fonts/` (Anton, Nunito Sans, Oswald). Tell the user the
+  cloud slides use these, and that re-rendering on the Mac gives the exact original fonts.
