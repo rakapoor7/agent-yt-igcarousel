@@ -51,7 +51,7 @@ A scheduled cloud session runs this every morning around 9 a.m. India time (IST)
       Upload `ig/01.jpg` … (`image/jpeg`) and `ig/caption.txt` (`text/plain`; the caption without its `# ...` heading:
       write it first). Use Google Drive `create_file` with `disableConversionToGoogleType: true`, and pass the file as
       a reference instead of typing base64: `base64Content: "sha256:<sha256sum of the file>:<absolute path>"`.
-      `ig/reel.mp4` is usually over the connector's ~7 MB limit: skip it (it is on GitHub; the evening run links it).
+      **Never upload Reels (`ig/reel.mp4`) to Drive** (the user's choice): they are on GitHub, and the evening run links them.
    9. Put the folder link(s) in column B of that row, comma-separated if there are several:
       `https://drive.google.com/drive/folders/<id1>, https://drive.google.com/drive/folders/<id2>`.
    10. **Queue it for Instagram:** `$PY -I skills/insta-story-carousel/scripts/publish_instagram.py prepare 03_output/<nn>-<slug>`
