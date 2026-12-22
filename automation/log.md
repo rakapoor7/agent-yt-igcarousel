@@ -2,6 +2,13 @@
 
 Newest first. One entry per run. Krishna pictures used are listed so they aren't repeated too often.
 
+## 2026-12-22 (manual, row 4 remade in the new style)
+- Row 4 https://youtu.be/FRTpI2Gu1KA (Gaur Gopal Das, Gita in 7 minutes): 2 carousels, 7 slides each, logo, silent Reels
+  - 09 "Ek Dushman Jaagta Hai" (alarm and the mind, Gita ch. 6): https://drive.google.com/drive/folders/11rZtFzQ4WmJL5sh452q_DLPMEfmq9Zrr
+  - 10 "Jalan Kiska Apmaan Hai?": https://drive.google.com/drive/folders/1a7z63WzCctB5ZVF4g64N2MNUA1Qd6LIz
+  - The Drive folders still hold the test run's older slides; the repo has the current ones (these are what get posted).
+- Krishna pictures used: none (video frames only).
+
 ## 2026-12-22 (manual run, set-up; A, B and D redone in Hinglish)
 - Row 2 https://youtu.be/Jq7ZSEEQrqo (Netflix India, Kurukshetra): 2 carousels
   - 05 "Sooraj Kabhi Dhala Hi Nahi": https://drive.google.com/drive/folders/1bnkmqzNb9Kd5Xj4M77r2zFTX6esC5Xj2

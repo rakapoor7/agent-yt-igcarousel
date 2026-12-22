@@ -1,0 +1,233 @@
+{
+  "source_video": "https://youtu.be/FRTpI2Gu1KA",
+  "language": "Hinglish (Hindi in Roman letters)",
+  "_note": "One complete story (03:30-05:00): the plan made at night, the alarm, the mind's two excuses, going back to sleep; Gita chapter 6: the mind is friend or enemy; how to befriend it (good company, good books, meditation); next morning the mind helps. One video frame (4:06, a hand reaching to morning light).",
+  "slides": [
+    {
+      "type": "text",
+      "aida": "Attention",
+      "art": {
+        "path": "frames/bg_hand.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.1,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Har subah alarm ke saath…"
+        },
+        {
+          "style": "big",
+          "text": "Ek dushman|*jaagta hai.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Aur wo bahar nahi, andar hai…"
+        }
+      ],
+      "swipe": "SWIPE"
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg_hand.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.15,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Raat ko aapne socha:"
+        },
+        {
+          "style": "big",
+          "text": "“Kal se subah|*walk karunga.”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Sehat ke liye. Alarm bhi laga diya."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg_hand.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.95,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Subah 5 baje alarm baja…"
+        },
+        {
+          "style": "big",
+          "text": "Mann bola:|*“Aaram karo.”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "“Raat late soye the na.”"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg_hand.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.85,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Phir mann ne ek aur bahana diya:"
+        },
+        {
+          "style": "big",
+          "text": "“Ye aapke|*bas ka nahi.”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Aur aap phir se so gaye…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "art": {
+        "path": "frames/bg_hand.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.1,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Gita ka chhatha adhyay kehta hai:"
+        },
+        {
+          "style": "big",
+          "text": "Mann dost bhi hai,|*dushman bhi.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Kaunsa banega, ye aap par hai."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "art": {
+        "path": "frames/bg_hand.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.25,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Mann ko dost kaise banayein?"
+        },
+        {
+          "style": "big",
+          "text": "Achhi sangat.|*Achhi baatein.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Roz thoda dhyan, ek achhi kitaab."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Action",
+      "art": {
+        "path": "frames/bg_hand.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.35,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Phir kal jab alarm bajega…"
+        },
+        {
+          "style": "big",
+          "text": "Mann bolega:|*“Utho, chalo!”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Mann ko dushman nahi, dost banao."
+        }
+      ],
+      "cta": "Save karo • Share karo"
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "source_video": "https://youtu.be/FRTpI2Gu1KA",
+  "language": "Hinglish (Hindi in Roman letters)",
+  "_note": "One complete lesson as a journey (05:10-06:40): someone in your own field does better; insecurity and envy; sometimes people even spoil that person's work; Gita: every talent is a gift from above; so envy insults the One who gave it; take inspiration instead. One video frame (5:32, the Milky Way).",
+  "slides": [
+    {
+      "type": "text",
+      "aida": "Attention",
+      "art": {
+        "path": "frames/bg_sky.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.0,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Jab koi aapse aage nikal jaaye…"
+        },
+        {
+          "style": "big",
+          "text": "Jalan|*kiska apmaan hai?",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Jawab sunkar chaunk jaoge…"
+        }
+      ],
+      "swipe": "SWIPE"
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg_sky.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.95,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Aapke hi kaam mein…"
+        },
+        {
+          "style": "big",
+          "text": "Koi aapse|*aage nikal gaya.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Office, business, ya rishtedaar…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg_sky.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.85,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Andar se aawaz aati hai:"
+        },
+        {
+          "style": "big",
+          "text": "“Wo mujhse|*aage kaise?”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Pehle darr. Phir jalan."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg_sky.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.75,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Aur kabhi kabhi log…"
+        },
+        {
+          "style": "big",
+          "text": "Uska kaam|*bigaad dete hain.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Ye duniya mein roz hota hai."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "art": {
+        "path": "frames/bg_sky.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.05,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Par Gita kehti hai:"
+        },
+        {
+          "style": "big",
+          "text": "Har hunar|*Bhagwan ka tohfa hai.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Upar wale ne use diya hai."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "art": {
+        "path": "frames/bg_sky.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.1,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "To jab hum jalte hain…"
+        },
+        {
+          "style": "big",
+          "text": "Hum dene wale ka|*apmaan karte hain.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Us Bhagwan ka, jisne tohfa diya."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Action",
+      "art": {
+        "path": "frames/bg_sky.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.2,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Jalan chhodo. Seekho."
+        },
+        {
+          "style": "big",
+          "text": "Uski jeet,|*aapki inspiration.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Har insaan mein Bhagwan dekho."
+        }
+      ],
+      "cta": "Save karo • Share karo"
+    }
+  ]
+}
