@@ -1,6 +1,6 @@
 # Instagram caption
 
-Overthinking aaj ki problem nahi hai.
+Zyada sochna aaj ki bimaari nahi hai.
 
 Kurukshetra mein Arjun ke haath mein Gandiv tha. Shakti bhi thi, gyaan bhi tha. Par mann shaant nahi tha.
 
