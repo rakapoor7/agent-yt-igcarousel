@@ -47,6 +47,8 @@ A scheduled cloud session runs this every morning at 9 a.m. Nobody is watching, 
 5. End with a short summary: which rows you did, carousel titles, Drive links, and anything skipped and why.
 
 ## Guardrails
+- In Drive, only create folders and upload files. Never move, rename or delete anything: those actions stop the
+  unattended run with an approval prompt, and the user wants the run fully automatic.
 - Only touch rows whose column B is empty. Never change column A or other rows.
 - If a step fails for one video, log it, put `ERROR: <short reason>` in column B, and go on with the next video.
 - Stay faithful to what the speaker says. Don't invent quotes.
