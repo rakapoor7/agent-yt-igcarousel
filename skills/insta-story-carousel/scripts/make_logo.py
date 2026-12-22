@@ -1,5 +1,5 @@
 """Draw the KARM PAATH logo (transparent PNGs) from code: a minimal peacock feather whose stem curves like a path,
-plus the wordmark. Run: python make_logo.py  -> assets/logo/*.png"""
+plus the wordmark (icon: a diya flame). Run: python make_logo.py  -> assets/logo/*.png"""
 import math, os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -9,39 +9,53 @@ OUT = os.path.join(HERE, "..", "assets", "logo")
 GOLD, WHITE, DEEP = (232, 181, 92, 255), (250, 246, 238, 255), (28, 70, 96, 255)
 
 
-def oswald(size, weight=500):
-    f = ImageFont.truetype(os.path.join(FONTS, "Oswald-Variable.ttf"), size)
+# The wordmark font (the user picks it). Options tried: Oswald (condensed), Cinzel, Marcellus, Montserrat.
+WORDMARK_FONT = ("Oswald-Variable.ttf", 500)
+
+
+def oswald(size, weight=None, file=None):
+    file, w = (file, weight) if file else WORDMARK_FONT
+    f = ImageFont.truetype(os.path.join(FONTS, file), size)
     try:
-        f.set_variation_by_axes([weight])
+        f.set_variation_by_axes([w])
     except Exception:
         pass
     return f
 
 
-def feather(h, color=GOLD, eye=WHITE, tilt=14):
-    """Feather icon, h px tall: a slim pointed vane with an eye, on a stem that curves like a path.
+def diya(h, color=GOLD, inner=WHITE):
+    """Modern line-art diya, h px tall: one slim gold outline for the bowl and a sleek flame with a light core.
     Drawn 4x and scaled down for smooth edges."""
-    S = 4; H = h * S; W = int(H * 0.56)
+    S = 4; H = h * S; W = int(H * 1.0)
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    lw = max(2, int(H * 0.04))
-    a = math.radians(tilt); ca, sa = math.cos(a), math.sin(a)
-    ox, oy = W * 0.50, H * 0.50
-    def P(x, y):  # local coords (0,0 = vane centre, y up is negative), rotated by tilt, placed in the canvas
-        return (ox + x * ca - y * sa, oy - H * 0.14 + x * sa + y * ca)
-    ry, rx = H * 0.30, H * 0.13
-    # vane: a pointed lens, x = rx * (1 - (y/ry)^2)
-    right = [P(rx * (1 - (y / ry) ** 2), y) for y in [ry * (i / 40 * 2 - 1) for i in range(41)]]
-    left = [P(-rx * (1 - (y / ry) ** 2), y) for y in [ry * (1 - i / 40 * 2) for i in range(41)]]
-    d.line(right + left + [right[0]], fill=color, width=lw, joint="curve")
-    # eye: a gold drop with a light centre, a little above the middle
-    ex, ey = P(0, -ry * 0.18); er = rx * 0.52
-    d.ellipse((ex - er, ey - er * 1.15, ex + er, ey + er), fill=color)
-    d.ellipse((ex - er * 0.40, ey - er * 0.40, ex + er * 0.40, ey + er * 0.40), fill=eye)
-    # stem: continues from the bottom tip and bends gently, like a path going forward
-    stem = [P(-H * 0.05 * math.sin(t * math.pi * 0.9) - H * 0.02 * t, ry + t * H * 0.36) for t in [i / 30 for i in range(31)]]
-    d.line(stem, fill=color, width=lw, joint="curve")
-    bb = im.getbbox(); im = im.crop((bb[0] - lw, bb[1] - lw, bb[2] + lw, bb[3] + lw))
+    lw = max(2, int(H * 0.05)); cx = W / 2
+
+    def flame(top, bottom, r):
+        """Pointed flame: round base, sides curving in to a sharp, slightly S-shaped tip."""
+        cy = bottom - r; pts = []
+        for i in range(161):
+            a = 2 * math.pi * i / 160
+            x, y = math.sin(a), -math.cos(a)
+            if y < 0:
+                k = -y
+                pts.append((cx + r * x * (1 - k) ** 1.6 + r * 0.12 * k ** 2, cy - (cy - top) * k))
+            else:
+                pts.append((cx + r * x, cy + r * y))
+        return pts
+
+    # bowl: a slim open crescent, drawn as one even line (outer curve + rim), like a modern icon
+    bx0, bx1, by = W * 0.08, W * 0.92, H * 0.62
+    d.arc((bx0, by - H * 0.26, bx1, by + H * 0.26), 0, 180, fill=color, width=lw)
+    d.line((bx0 + lw * 0.2, by, bx1 - lw * 0.2, by), fill=color, width=lw)
+    d.line((cx - W * 0.10, by + H * 0.26 + lw * 0.2, cx + W * 0.10, by + H * 0.26 + lw * 0.2), fill=color, width=lw)
+    # flame: sleek, filled gold, with a small light core; it sits just above the rim
+    d.polygon(flame(H * 0.06, by - lw * 1.6, W * 0.105), fill=color)
+    d.polygon(flame(H * 0.30, by - lw * 2.3, W * 0.045), fill=inner)
+    bb = im.getbbox(); im = im.crop((bb[0] - 2, bb[1] - 2, bb[2] + 2, bb[3] + 2))
     return im.resize((max(1, im.width * h // im.height), h), Image.LANCZOS)
+
+
+feather = diya  # the old name, kept so lockup() works unchanged
 
 
 def wordmark(size, track=0.14, karm=WHITE, paath=GOLD):
