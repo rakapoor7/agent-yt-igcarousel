@@ -9,12 +9,14 @@
 
 | # | AIDA | Text |
 |---|---|---|
-| 01 | Attention | *Ek ladki thi. Raat ko uske dimaag mein…* **EK AAWAZ RUKTI HI NAHI THI.** Phir ek din, ek buzurg ne usse ek sawaal poocha… → SWIPE |
-| 02 | Interest | *Din bhar sab normal dikhta tha. Par wo…* **HAR BAAT 100 BAAR SOCHTI.** Reply late? "Maine kuch galat bola." Serious chehra? "Wo naraz hai." |
-| 03 | Interest | *Aur raat ko wo aawaz kehti:* **"TU KABHI SUCCESSFUL NAHI HO PAYEGI."** Dheere dheere khud pe bharosa toota. Naye mauke lena chhod diya… |
-| 04 | Desire | *Park mein roti ladki se ek buzurg ne poocha:* **"KYA YE SAB SACH MEIN HUA HAI?"** Wo kuch pal chup ho gayi. Kyunki jawab tha… |
-| 05 | Desire | *Jin baaton ne uski neend chheen li thi…* **WO KABHI HUI HI NAHI THI.** Sirf dimaag ki kahaniyan thi. Dard haqeeqat ne nahi, kalpana ne diya. |
-| 06 | Action | *Krishna kehte hain: har soch sach nahi hoti.* **JO HUA HI NAHI, USKA DARD MAT JIYO.** Agli baar dimaag kahani banaye, poochna: "Kya ye sach mein hua hai?" / SAVE KARO • SHARE KARO |
+| 01 | Attention | *Har raat uske dimaag mein…* **EK AAWAZ RUKTI NAHI THI.** “Tu kuch nahi kar payegi.” → SWIPE |
+| 02 | Interest | *Din bhar wo…* **HAR BAAT 100 BAAR SOCHTI.** “Reply late hai? Wo naraz hai.” |
+| 03 | Interest | *Dheere dheere usne…* **KHUD PE BHAROSA CHHOD DIYA.** Khush rehna bhi chhod diya… |
+| 04 | Interest | *Ek din park mein…* **WO AKELI RO RAHI THI.** Tab ek buzurg uske paas aaye. |
+| 05 | Interest | *Buzurg ne poocha: “Kya hua beta?”* **“MERI ZINDAGI BAHUT MUSHKIL HAI.”** Aur usne sab bata diya… |
+| 06 | Desire | *Buzurg ne pyaar se poocha:* **“KYA YE SAB SACH MEIN HUA?”** Wo chup ho gayi. Sochne lagi… |
+| 07 | Desire | *Aur use samajh aaya:* **YE SAB KABHI HUA HI NAHI THA.** Sab uske dimaag ki kahani thi. |
+| 08 | Action | *Krishna kehte hain:* **HAR SOCH SACH NAHI HOTI.** Jo hua nahi, uska dard mat lo. / SAVE KARO • SHARE KARO |
 
 **Why it works:** slide 2's late reply and serious face are things every 20–35-year-old has felt this week. The question on slide 4 is simple enough to remember and use tonight.
 

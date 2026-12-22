@@ -9,12 +9,12 @@
 
 | # | AIDA | Text |
 |---|---|---|
-| 01 | Attention | *Sabse bada dhanurdhar, yuddh se theek pehle:* **“MERE HAATH KAANP RAHE HAIN.”** Tab Krishna ne jo kaha, wo aaj bhi utna hi sach hai… → SWIPE |
-| 02 | Interest | *Arjun ne dhanush neeche rakh diya:* **“MAIN YE YUDDH NAHI LAD SAKTA.”** “Jeet bhi gaya, to kya paaunga?” |
-| 03 | Interest | *Poore Kurukshetra mein sannata chha gaya.* **SAB HAIRAAN THE.** Pandav bhi, Kaurav bhi. Sabki nazrein Krishna par thi… |
-| 04 | Desire | *Krishna ne jeet ka vaada nahi kiya. Kaha:* **“LAABH AUR HAANI EK SAMAAN.”** “Sukh aur dukh. Jeet aur haar. Sab ek samaan samjho.” |
-| 05 | Desire | *Aur phir wo baat, jisne Arjun ko badal diya:* **“PHIR YUDDH KE LIYE TAIYAAR HO JAO.”** Darr jaane ka intezaar nahi. Jeet pakki hone ka intezaar nahi. Abhi. |
-| 06 | Action | *Interview ho, pariksha ho, ya naya kadam…* **“HAAR GAYA TO?” YE MAT SOCHO.** Jeet ho ya haar, dono ek samaan. Tumhara kaam bas maidan mein utarna hai. / SAVE KARO • SHARE KARO |
+| 01 | Attention | *Yuddh se theek pehle…* **ARJUN KE HAATH KAANPNE LAGE.** Saamne apne hi bhai aur guru the… → SWIPE |
+| 02 | Interest | *Arjun bole:* **“MAIN NAHI LADUNGA.”** Aur dhanush neeche rakh diya. |
+| 03 | Interest | *Sab chup ho gaye.* **SABKI NAZAR KRISHNA PAR.** Ab kya hoga? |
+| 04 | Desire | *Krishna bole:* **“JEET HO YA HAAR, DONO EK JAISE.”** Bas apna kaam karo. |
+| 05 | Desire | *Aur phir kaha:* **“UTHO. YUDDH KARO.”** Darr jaane ka intezaar mat karo. |
+| 06 | Action | *Aaj aapke haath kaanp rahe hain?* **PHIR BHI AAGE BADHO.** Jeet-haar baad mein dekhna. / SAVE KARO • SHARE KARO |
 
 **Why it works:** even the greatest warrior shook with fear, which gives the reader permission to be scared too. The twist is that Krishna doesn't promise victory. He takes the result off the table, and that's what frees Arjun to act.
 

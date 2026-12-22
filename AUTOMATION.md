@@ -27,7 +27,8 @@ A scheduled cloud session runs this every morning around 9 a.m. India time (IST)
    4. **Audience:** Indian viewers aged **30–60**. Very motivational, with a scroll-stopping cover.
       **Easy to read (the user's rule):** few words, big impact. Per slide: kicker ≤ 6 words, headline 2–5 words,
       one body line ≤ 8 words (never two body lines). Short sentences. Each slide ends with a small hook so people swipe.
-      Copy the look of `03_output/05`, `06` and `07` (rewritten this way). See `references/style-guide.md`.
+      **The story must be complete** (4–8 slides; never cut it short; every reply needs its question, every
+      character is introduced before speaking). Copy the look of `03_output/05`–`08` (rewritten this way). See `references/style-guide.md`.
    5. **Language: always Hinglish**, even for English videos: Hindi in Roman letters (never Devanagari), the way people
       talk at home. Everyday Hindi ("subah", "darr", "pareshani") plus the English words everyone uses (phone, reply,
       tension, result). No difficult or "shuddh" words (not "pran", "agni", "parinaam", "kalpana", "dhanurdhar").
@@ -58,6 +59,13 @@ A scheduled cloud session runs this every morning around 9 a.m. India time (IST)
    (A folder name, B Drive link, C `queued`, F `queued`; see `POSTING.md` for all columns). The posting runs (see `POSTING.md`) post them. If the push fails,
    add the rows with status `needs push` instead and say so in the summary.
 5. End with a short summary: which rows you did, carousel titles, Drive links, and anything skipped and why.
+
+## Weekly trend check (Mondays only)
+Before step 1 on Mondays, spend a few minutes on what's working right now for Indian devotional/motivational pages:
+web-search recent articles about Instagram trends in India (Reels formats, hooks, hashtags) and the festivals and
+observances of the next 2 weeks (Ekadashi, Janmashtami, Gita Jayanti, Navratri, Diwali, ...). Write 5–10 short
+bullet points to `automation/trends.md` (newest on top, dated) and use them when choosing stories, hooks, captions
+and hashtags that week. Never copy another page's content.
 
 ## Guardrails
 - In Drive, only create folders and upload files. Never move, rename or delete anything: those actions stop the

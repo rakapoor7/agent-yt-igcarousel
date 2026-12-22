@@ -1,6 +1,7 @@
 > **Readability rule (latest, overrides longer examples below):** audience is Indian, aged 30–60. Few words, big impact.
 > Per slide: kicker ≤ 6 words, headline 2–5 words, ONE body line ≤ 8 words. Short, everyday Hinglish. Every slide
-> ends with a small hook. Captions short, no credit line. See `03_output/05`–`07` for the current look.
+> ends with a small hook. The story must be complete (4–8 slides; every reply needs its question; introduce
+> anyone before they speak). Captions short, no credit line. See `03_output/05`–`07` for the current look.
 
 # Style guide
 

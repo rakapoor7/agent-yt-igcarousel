@@ -1,6 +1,6 @@
 {
   "source_video": "https://youtu.be/Jq7ZSEEQrqo",
-  "_note": "One story (00:20-02:40): Arjun's sunset vow, the sky goes dark, enemies celebrate, Krishna says 'Ask no questions. Just act.', the sun never set. One shot from the video (the eclipse over red clouds), played backwards across the slides so the sun slowly returns. Text sits in the dark sky above the sun.",
+  "_note": "One complete story: why Arjun made the vow (Abhimanyu), the vow and its price, the sky goes dark, Jayadrath comes out laughing, Krishna: no questions, shoot; the sun had never set; lesson.",
   "slides": [
     {
       "type": "text",
@@ -9,19 +9,41 @@
       "pan": 0.38,
       "light": 0.95,
       "cy": 0.36,
-      "swipe": "SWIPE",
       "blocks": [
         {
           "style": "kicker",
-          "text": "Arjun ne kasam khaayi:"
+          "text": "Abhimanyu ki maut ke baad…"
         },
         {
           "style": "big",
-          "text": "Shaam se pehle|*Jayadrath khatam."
+          "text": "Arjun ne|*kasam khaayi."
         },
         {
           "style": "body",
-          "text": "Warna main jaan de dunga."
+          "text": "“Kal shaam se pehle Jayadrath khatam.”"
+        }
+      ],
+      "swipe": "SWIPE"
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "bg": "frames/eclipse_23.png",
+      "pan": 0.38,
+      "light": 0.95,
+      "cy": 0.36,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "“Warna…”"
+        },
+        {
+          "style": "big",
+          "text": "“Main khud ko|*aag mein de dunga.”"
+        },
+        {
+          "style": "body",
+          "text": "Agle din, poora din yuddh chala…"
         }
       ]
     },
@@ -57,7 +79,7 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "Dushman hansne laga:"
+          "text": "Jayadrath hansta hua bahar aaya:"
         },
         {
           "style": "big",
@@ -65,7 +87,7 @@
         },
         {
           "style": "body",
-          "text": "Arjun ko bhi yahi laga…"
+          "text": "Arjun bhi ghabra gaya…"
         }
       ]
     },
@@ -101,7 +123,7 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "Aur tab pata chala:"
+          "text": "Aur tab sabne dekha:"
         },
         {
           "style": "big",
@@ -120,7 +142,6 @@
       "pan": 0.42,
       "light": 1.15,
       "cy": 0.36,
-      "cta": "Save karo • Share karo",
       "blocks": [
         {
           "style": "kicker",
@@ -134,7 +155,8 @@
           "style": "body",
           "text": "Haar mat maano."
         }
-      ]
+      ],
+      "cta": "Save karo • Share karo"
     }
   ],
   "language": "Hinglish (Hindi in Roman letters)"

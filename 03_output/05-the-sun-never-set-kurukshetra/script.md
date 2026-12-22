@@ -9,12 +9,13 @@
 
 | # | AIDA | Text |
 |---|---|---|
-| 01 | Attention | *Arjun ne kasam khaayi thi: shaam se pehle.* **PHIR AASMAAN KAALA HO GAYA.** Dushman jashn manane lage. Aage jo hua, sab dang reh gaye… → SWIPE |
-| 02 | Interest | *Ek din pehle Arjun ne pran liya tha:* **SHAAM SE PEHLE JAYADRATH KHATAM.** “Warna main khud ko agni mein de dunga.” Aur ab sooraj gaayab tha… |
-| 03 | Interest | *Jayadrath hanste hue bahar aaya:* **“TERI KASAM TOOT GAYI.”** “Sooraj dhal gaya. Aur main zinda hoon.” Arjun ko bhi laga, sab khatam… |
-| 04 | Desire | *“Par Keshav, sooraj to dhal gaya—”* **“SAWAAL NAHI. SIRF KARM.”** Arjun ne aakhri baar dhanush uthaya, aur teer chala diya… |
-| 05 | Desire | *Aur tab sach saamne aaya:* **SOORAJ KABHI DHALA HI NAHI THA.** Wo bas chhup gaya tha. Jo ‘ant’ sabne dekha, wo jhooth tha. |
-| 06 | Action | *To agar aaj aapka aasmaan kaala hai…* **ABHI SHAAM NAHI HUI HAI.** Khud se kiya vaada mat todo. Sawaal kam. Karm zyada. / SAVE KARO • SHARE KARO |
+| 01 | Attention | *Abhimanyu ki maut ke baad…* **ARJUN NE KASAM KHAAYI.** “Kal shaam se pehle Jayadrath khatam.” → SWIPE |
+| 02 | Interest | *“Warna…”* **“MAIN KHUD KO AAG MEIN DE DUNGA.”** Agle din, poora din yuddh chala… |
+| 03 | Interest | *Par shaam se pehle hi…* **AASMAAN KAALA HO GAYA.** Sooraj gaayab ho gaya. |
+| 04 | Interest | *Jayadrath hansta hua bahar aaya:* **“TU HAAR GAYA.”** Arjun bhi ghabra gaya… |
+| 05 | Desire | *Tab Krishna bole:* **“SAWAAL MAT KARO. TEER CHALAO.”** Arjun ne teer chala diya… |
+| 06 | Desire | *Aur tab sabne dekha:* **SOORAJ DOOBA HI NAHI THA.** Wo bas chhup gaya tha. |
+| 07 | Action | *Aaj aapka aasmaan kaala hai?* **ABHI SHAAM NAHI HUI.** Haar mat maano. / SAVE KARO • SHARE KARO |
 
 **Why it works:** a public promise, a deadline and a crowd laughing at you are fears every 20–40-year-old knows. The reveal (the sun only hid) lands as relief, and the last slide hands the reader permission to keep going.
 

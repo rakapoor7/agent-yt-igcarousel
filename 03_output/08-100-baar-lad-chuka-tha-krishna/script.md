@@ -9,12 +9,13 @@
 
 | # | AIDA | Text |
 |---|---|---|
-| 01 | Attention | *Zyada sochna aaj ki bimaari nahi hai…* **ARJUN BHI ISSE HAAR RAHA THA.** Kurukshetra mein, yuddh se pehle. Uske haath kaanpne lage the… → SWIPE |
-| 02 | Interest | *Haath mein Gandiv tha. Shakti thi, gyaan tha.* **PAR MANN SHAANT NAHI THA.** Wo bhavishya ke baare mein itna sochne laga ki… |
-| 03 | Interest | *…har pal ek hi sawaal:* **“AGAR MAIN HAAR GAYA TO?”** “Agar apno ko kuch ho gaya to? Agar mera faisla galat nikla to?” |
-| 04 | Desire | *Yuddh abhi shuru bhi nahi hua tha. Lekin…* **ARJUN USE 100 BAAR LAD CHUKA THA.** Apne mann mein. Aur isi se uski shakti kamzor pad gayi… |
-| 05 | Desire | *Tab Krishna ne kaha:* **“KARMANYE VADHIKARASTE.”** Tumhara adhikaar sirf karm par hai. Har parinaam ko baar baar sochne par nahi. |
-| 06 | Action | *Jab dimaag har bura nateeja dikhaye…* **YUDDH EK BAAR LADO. 100 BAAR NAHI.** Har bure parinaam ki kalpana karoge, to kabhi chal hi nahi paoge. / SAVE KARO • SHARE KARO |
+| 01 | Attention | *Yuddh shuru bhi nahi hua tha…* **PAR ARJUN THAK CHUKA THA.** Kyun? Kyunki wo bas soch raha tha… → SWIPE |
+| 02 | Interest | *Har pal ek hi sawaal:* **“AGAR MAIN HAAR GAYA TO?”** “Agar apno ko kuch ho gaya to?” |
+| 03 | Interest | *Haath mein Gandiv tha. Phir bhi…* **MANN SHAANT NAHI THA.** Wo sochta raha, sochta raha… |
+| 04 | Interest | *Yuddh ek baar bhi nahi hua…* **PAR MANN MEIN 100 BAAR LAD LIYA.** Isi se uski taakat kam ho gayi. |
+| 05 | Desire | *Tab Krishna ne kaha:* **“BAS APNA KARM KARO.”** “Nateeje ki chinta mat karo.” |
+| 06 | Desire | *Hum bhi yahi karte hain:* **KAL KI CHINTA AAJ JEETE HAIN.** Naukri, sehat, ghar, bachche… |
+| 07 | Action | *Krishna ki seekh:* **YUDDH EK BAAR LADO. 100 BAAR NAHI.** Jo aaya nahi, uski chinta mat karo. / SAVE KARO • SHARE KARO |
 
 **Why it works:** the reader sees themselves in the girl at the top of the picture, and the greatest warrior in the Mahabharata had the same problem. "100 baar lad chuka tha" is the reveal people will remember and share.
 

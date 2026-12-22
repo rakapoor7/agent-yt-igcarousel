@@ -17,7 +17,8 @@ Two posting sessions post one item each: about 7:25 a.m. IST a carousel, about 8
 - `skills/insta-story-carousel/`: the same workflow packaged as a shareable skill.
 
 ## Rules the user set
-- 4–6 slides. Never more than 6.
+- 4–8 slides (Instagram allows 10). **A complete story comes first**: add a slide or two rather than cut the story short.
+  Every step must make sense: if someone answers, show what they were asked; if someone speaks, show who and why.
 - One continuous, **complete** story: each slide picks up where the last one ended. One lesson only. Never let a new
   character appear out of nowhere: introduce anyone who speaks one slide before ("Tab ek buzurg paas aaye…").
 - One visual world. No mix of different people, and not lots of different images.

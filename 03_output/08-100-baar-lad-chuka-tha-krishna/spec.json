@@ -1,13 +1,13 @@
 {
   "source_video": "https://youtu.be/aWCs3D-pwls",
   "language": "Hinglish (Hindi in Roman letters)",
-  "_note": "One story (03:58-06:20): Arjun's trembling hands, the 'what ifs', the war he had already fought 100 times in his mind, then Krishna's karmanye vadhikaraste. One frame from the video (Krishna's light reaching into dark clouds toward a frightened girl): slides 1-4 stay in the dark clouds, slides 5-6 move into Krishna's light. Thread: 'yuddh' / fight it once.",
+  "_note": "One complete story: before the war Arjun is already exhausted by his own thoughts (what if I lose, what if my people get hurt); Krishna: do your karma, don't worry about the result; how we do the same; lesson. Visual: the user's own picture #14 (Krishna and a kneeling Arjun), since the video's frame shows a girl, not Arjun.",
   "slides": [
     {
       "type": "text",
       "aida": "Attention",
       "art": {
-        "path": "frames/bg_dark.png",
+        "path": "frames/bg_k14.png",
         "fx": 0.5,
         "fy": 0.5,
         "zoom": 1.0,
@@ -19,28 +19,28 @@
       },
       "light": 1.0,
       "ty": 0.535,
-      "swipe": "SWIPE",
       "blocks": [
         {
           "style": "kicker",
-          "text": "Zyada sochna aaj ki bimaari nahi hai…"
+          "text": "Yuddh shuru bhi nahi hua tha…"
         },
         {
           "style": "big",
-          "text": "Arjun bhi|*isse haar raha tha.",
+          "text": "Par Arjun|*thak chuka tha.",
           "size": 108
         },
         {
           "style": "body",
-          "text": "Kurukshetra mein, yuddh se pehle.|Uske haath kaanpne lage the…"
+          "text": "Kyun? Kyunki wo bas soch raha tha…"
         }
-      ]
+      ],
+      "swipe": "SWIPE"
     },
     {
       "type": "text",
       "aida": "Interest",
       "art": {
-        "path": "frames/bg_dark.png",
+        "path": "frames/bg_k14.png",
         "fx": 0.5,
         "fy": 0.5,
         "zoom": 1.0,
@@ -55,16 +55,16 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "Haath mein Gandiv tha. Shakti thi, gyaan tha."
+          "text": "Har pal ek hi sawaal:"
         },
         {
           "style": "big",
-          "text": "Par mann|*shaant nahi tha.",
+          "text": "“Agar main|*haar gaya to?”",
           "size": 108
         },
         {
           "style": "body",
-          "text": "Wo bhavishya ke baare mein|itna sochne laga ki…"
+          "text": "“Agar apno ko kuch ho gaya to?”"
         }
       ]
     },
@@ -72,7 +72,7 @@
       "type": "text",
       "aida": "Interest",
       "art": {
-        "path": "frames/bg_dark.png",
+        "path": "frames/bg_k14.png",
         "fx": 0.5,
         "fy": 0.5,
         "zoom": 1.0,
@@ -87,24 +87,24 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "…har pal ek hi sawaal:"
+          "text": "Haath mein Gandiv tha. Phir bhi…"
         },
         {
           "style": "big",
-          "text": "“Agar main|*haar gaya to?”",
+          "text": "Mann|*shaant nahi tha.",
           "size": 108
         },
         {
           "style": "body",
-          "text": "“Agar apno ko kuch ho gaya to?|Agar mera faisla galat nikla to?”"
+          "text": "Wo sochta raha, sochta raha…"
         }
       ]
     },
     {
       "type": "text",
-      "aida": "Desire",
+      "aida": "Interest",
       "art": {
-        "path": "frames/bg_dark.png",
+        "path": "frames/bg_k14.png",
         "fx": 0.5,
         "fy": 0.5,
         "zoom": 1.0,
@@ -119,16 +119,16 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "Yuddh abhi shuru bhi nahi hua tha. Lekin…"
+          "text": "Yuddh ek baar bhi nahi hua…"
         },
         {
           "style": "big",
-          "text": "Arjun use 100 baar|*lad chuka tha.",
+          "text": "Par mann mein|*100 baar lad liya.",
           "size": 108
         },
         {
           "style": "body",
-          "text": "Apne mann mein.|Aur isi se uski shakti kamzor pad gayi…"
+          "text": "Isi se uski taakat kam ho gayi."
         }
       ]
     },
@@ -136,7 +136,7 @@
       "type": "text",
       "aida": "Desire",
       "art": {
-        "path": "frames/bg_light.png",
+        "path": "frames/bg_k14_wide.png",
         "fx": 0.5,
         "fy": 0.5,
         "zoom": 1.0,
@@ -155,20 +155,20 @@
         },
         {
           "style": "big",
-          "text": "“Karmanye|*vadhikaraste.”",
+          "text": "“Bas apna|*karm karo.”",
           "size": 108
         },
         {
           "style": "body",
-          "text": "Tumhara adhikaar sirf karm par hai.|Har parinaam ko baar baar sochne par nahi."
+          "text": "“Nateeje ki chinta mat karo.”"
         }
       ]
     },
     {
       "type": "text",
-      "aida": "Action",
+      "aida": "Desire",
       "art": {
-        "path": "frames/bg_light.png",
+        "path": "frames/bg_k14_wide.png",
         "fx": 0.5,
         "fy": 0.5,
         "zoom": 1.0,
@@ -180,11 +180,42 @@
       },
       "light": 1.15,
       "ty": 0.535,
-      "cta": "Save karo • Share karo",
       "blocks": [
         {
           "style": "kicker",
-          "text": "Jab dimaag har bura nateeja dikhaye…"
+          "text": "Hum bhi yahi karte hain:"
+        },
+        {
+          "style": "big",
+          "text": "Kal ki chinta|*aaj jeete hain.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Naukri, sehat, ghar, bachche…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Action",
+      "art": {
+        "path": "frames/bg_k14_wide.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.15,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Krishna ki seekh:"
         },
         {
           "style": "big",
@@ -193,9 +224,10 @@
         },
         {
           "style": "body",
-          "text": "Har bure parinaam ki kalpana karoge,|to kabhi chal hi nahi paoge."
+          "text": "Jo aaya nahi, uski chinta mat karo."
         }
-      ]
+      ],
+      "cta": "Save karo • Share karo"
     }
   ]
 }

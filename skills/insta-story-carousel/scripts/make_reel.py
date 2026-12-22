@@ -8,7 +8,7 @@
   (same top-left spot), so it is on the Reel too.
 - The last slide stays a little longer.
 - Music: a licensed track from assets/music/ (mp3/m4a/wav the user added and may use), chosen in turn by the
-  carousel number; if there is none, a soft tanpura-style drone is synthesised here from sine waves
+  carousel number; if there is none, a bansuri (Krishna's flute) melody in Raag Bhupali over a tanpura drone is synthesised here
   (no samples, no AI), so there is never a copyright problem.
 """
 import argparse, glob, os, re, subprocess, sys, tempfile, wave
@@ -51,6 +51,69 @@ def tanpura(seconds, path, sr=44100):
     with wave.open(path, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr)
         w.writeframes((st * 32767).astype(np.int16).tobytes())
+
+
+# Raag Bhupali (Sa Re Ga Pa Dha): calm, devotional, often heard on the bansuri. (ratio to Sa, beats)
+BHUPALI = [
+    [(5/4, 2), (9/8, .75), (1, 2), (5/6, 1), (1, 1), (9/8, 2.5), (0, .75)],
+    [(5/4, 1), (3/2, 1), (5/3, 2), (3/2, .75), (5/4, .75), (9/8, 1), (5/4, 3), (0, .75)],
+    [(3/2, 1), (5/3, 1), (2, 2.5), (5/3, .75), (3/2, .75), (5/4, 1.5), (0, .5)],
+    [(5/4, 1), (9/8, 1), (1, 1), (5/6, 1), (1, 4), (0, 1)],
+]
+
+
+def bansuri(seconds, sr=44100, sa=277.18, beat=0.62, seed=7):
+    """A soft bamboo-flute line: breathy tone, gentle vibrato, gliding (meend) between notes, room echo."""
+    rng = np.random.default_rng(seed)
+    n = int(seconds * sr)
+    f_t = np.zeros(n); a_t = np.zeros(n); since = np.zeros(n)
+    pos, k = int(sr * 0.8), 0
+    while pos < n:
+        for ratio, b in BHUPALI[k % len(BHUPALI)]:
+            m = int(b * beat * sr); end = min(n, pos + m)
+            if ratio:
+                f_t[pos:end] = sa * ratio; a_t[pos:end] = 1.0
+                since[pos:end] = np.arange(end - pos) / sr
+            else:
+                f_t[pos:end] = f_t[pos - 1] if pos else sa
+            pos = end
+            if pos >= n:
+                break
+        k += 1
+    f_t[f_t == 0] = sa
+
+    def smooth(x, tau):
+        a = np.exp(-1 / (tau * sr)); y = np.empty_like(x); acc = x[0]
+        for i in range(0, len(x), 64):  # blockwise one-pole smoothing (fast enough)
+            blk = x[i:i + 64]; acc = acc * a ** len(blk) + blk.mean() * (1 - a ** len(blk)); y[i:i + 64] = acc
+        return y
+    f = smooth(f_t, 0.06)           # meend: glide between notes
+    amp = smooth(a_t, 0.09)         # soft tonguing, legato
+    vib = 1 + 0.006 * np.minimum(1, since / 0.5) * np.sin(2 * np.pi * 5.2 * np.arange(n) / sr)
+    ph = 2 * np.pi * np.cumsum(f * vib) / sr
+    tone = np.sin(ph) + 0.18 * np.sin(2 * ph) + 0.06 * np.sin(3 * ph)
+    breath = rng.standard_normal(n); breath = np.convolve(breath, np.ones(40) / 40, "same")
+    out = amp * (tone * 0.9 + breath * 0.10 * (0.5 + 0.5 * np.sin(ph)))
+    ir_len = int(sr * 2.0); t = np.arange(ir_len) / sr   # simple hall echo
+    ir = rng.standard_normal(ir_len) * np.exp(-t * 3.2) * 0.007; ir[0] = 1
+    L = 1 << int(np.ceil(np.log2(n + ir_len)))
+    wet = np.fft.irfft(np.fft.rfft(out, L) * np.fft.rfft(ir, L), L)[:n]
+    return wet / (np.abs(wet).max() + 1e-9)
+
+
+def krishna_music(seconds, path, sr=44100):
+    """Bansuri melody over the tanpura drone, written to a stereo wav."""
+    tmp = path + ".tanpura.wav"; tanpura(seconds, tmp, sr)
+    with wave.open(tmp) as w:
+        tp = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, 2).astype(float) / 32767
+    os.remove(tmp)
+    fl = bansuri(seconds, sr)[: len(tp)]
+    fade = np.minimum(1, np.minimum(np.arange(len(fl)) / (sr * 1.0), (len(fl) - np.arange(len(fl))) / (sr * 2.5)))
+    mix = tp * 0.55 + np.stack([fl, np.roll(fl, int(sr * 0.015))], 1)[: len(tp)] * 0.42 * fade[:, None]
+    mix = mix / (np.abs(mix).max() + 1e-9) * 0.8
+    with wave.open(path, "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes((mix * 32767).astype(np.int16).tobytes())
 
 
 def pick_music(folder):
@@ -103,12 +166,12 @@ def main(folder, sec):
     enc.stdin.close(); enc.wait()
     music = pick_music(folder)
     if music is None:
-        music = os.path.join(tmp, "a.wav"); tanpura(total + 1, music)
+        music = os.path.join(tmp, "a.wav"); krishna_music(total + 1, music)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(tmp, "v.mp4"), "-i", music,
                     "-filter_complex", f"[1:a]afade=t=in:d=1,afade=t=out:st={total - 2:.2f}:d=2,volume=0.9[a]",
                     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "44100",
                     "-shortest", "-movflags", "+faststart", out], check=True)
-    print(out, f"{total:.1f}s", "music:", os.path.basename(music) if MUSIC_DIR in music else "synth tanpura")
+    print(out, f"{total:.1f}s", "music:", os.path.basename(music) if MUSIC_DIR in music else "bansuri + tanpura (synthesised)")
 
 
 if __name__ == "__main__":
