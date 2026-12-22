@@ -45,9 +45,13 @@ A scheduled cloud session runs this every morning around 9 a.m. India time (IST)
       - Never use the user's personal photos. Never use AI-generated art.
    7. Build each carousel in `03_output/<nn>-<slug>/` (next free number) with `spec.json`, `script.md`, `caption.md`.
       Open `_preview.jpg` and fix any overlap before going on (see SKILL.md §5).
-   8. **Upload to Drive: slide images only** (`01.png` … `06.png`). No Google Docs, captions or scripts in Drive.
-      Make one folder per carousel inside "IG Carousels", named `<Video title, short> - <Carousel title>`.
-      Upload with Google Drive `create_file`, `contentMimeType: image/png`, `disableConversionToGoogleType: true`.
+   8. **Upload to Drive exactly what gets posted** (do step 10 first, so `ig/` exists). No Google Docs.
+      Parent folder: "KARM PAATH - latest style", id `1nEgyr0Wc1Ag3A5nhPd6raznB13MKfkYo`. Make one folder per
+      carousel in it, named `<YYYY-MM-DD today, IST> · <nn> <Carousel title>` (e.g. `2026-12-22 · 07 Kya Ye Sach Mein Hua`).
+      Upload `ig/01.jpg` … (`image/jpeg`) and `ig/caption.txt` (`text/plain`; the caption without its `# ...` heading:
+      write it first). Use Google Drive `create_file` with `disableConversionToGoogleType: true`, and pass the file as
+      a reference instead of typing base64: `base64Content: "sha256:<sha256sum of the file>:<absolute path>"`.
+      `ig/reel.mp4` is usually over the connector's ~7 MB limit: skip it (it is on GitHub; the evening run links it).
    9. Put the folder link(s) in column B of that row, comma-separated if there are several:
       `https://drive.google.com/drive/folders/<id1>, https://drive.google.com/drive/folders/<id2>`.
    10. **Queue it for Instagram:** `$PY -I skills/insta-story-carousel/scripts/publish_instagram.py prepare 03_output/<nn>-<slug>`

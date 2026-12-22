@@ -6,7 +6,9 @@ Newest first. One entry per run. Krishna pictures used are listed so they aren't
 - Row 4 https://youtu.be/FRTpI2Gu1KA (Gaur Gopal Das, Gita in 7 minutes): 2 carousels, 7 slides each, logo, silent Reels
   - 09 "Ek Dushman Jaagta Hai" (alarm and the mind, Gita ch. 6): https://drive.google.com/drive/folders/11rZtFzQ4WmJL5sh452q_DLPMEfmq9Zrr
   - 10 "Jalan Kiska Apmaan Hai?": https://drive.google.com/drive/folders/1a7z63WzCctB5ZVF4g64N2MNUA1Qd6LIz
-  - The Drive folders still hold the test run's older slides; the repo has the current ones (these are what get posted).
+- Drive: new parent "KARM PAATH - latest style" (https://drive.google.com/drive/folders/1nEgyr0Wc1Ag3A5nhPd6raznB13MKfkYo)
+  with dated folders for 05–10: the posted JPGs and caption.txt. Reels were too big for the Drive connector (7–17 MB).
+  Sheet links (Sheet1 B and Post queue B) now point to these folders. The older folders are left untouched.
 - Krishna pictures used: none (video frames only).
 
 ## 2026-12-22 (manual run, set-up; A, B and D redone in Hinglish)
