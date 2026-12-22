@@ -36,3 +36,6 @@ my-pics/
 
 # Compiled helper; rebuild from tools/cutout.swift
 tools/cutout
+
+# Reels must be public on GitHub so Instagram can fetch them
+!03_output/*/ig/reel.mp4
