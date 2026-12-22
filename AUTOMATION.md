@@ -52,7 +52,7 @@ A scheduled cloud session runs this every morning around 9 a.m. India time (IST)
       `https://drive.google.com/drive/folders/<id1>, https://drive.google.com/drive/folders/<id2>`.
    10. **Queue it for Instagram:** `$PY -I skills/insta-story-carousel/scripts/publish_instagram.py prepare 03_output/<nn>-<slug>`
        (writes `ig/01.jpg`…), then make the Reel: `$PY -I skills/insta-story-carousel/scripts/make_reel.py 03_output/<nn>-<slug>`
-       (writes `ig/reel.mp4`). Both must be pushed before posting (step 4): Instagram fetches them from GitHub.
+       (writes `ig/reel.mp4`, silent: the user adds music in the Instagram app). Both must be pushed (step 4).
        The KARM PAATH logo is stamped on every slide automatically (top-left, same place on every image and Reel).
 4. Commit everything (carousels, `ig/` JPEGs, transcripts, log; video files are git-ignored) and push to `main`.
    **Only after the push succeeds**, add one row per new carousel to the sheet tab `Post queue`

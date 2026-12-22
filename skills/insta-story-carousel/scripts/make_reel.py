@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Turn a finished carousel folder into a 9:16 Instagram Reel with soft music: <folder>/ig/reel.mp4
+"""Turn a finished carousel folder into a 9:16 Instagram Reel: <folder>/ig/reel.mp4
+By default the Reel has NO music: the user adds a song from Instagram's library in the app. --music adds one.
 
   python make_reel.py 03_output/07-some-slug [--sec 3.4]
 
@@ -125,7 +126,7 @@ def pick_music(folder):
     return tracks[(int(m.group(1)) if m else 0) % len(tracks)]
 
 
-def main(folder, sec):
+def main(folder, sec, with_music=False):
     slides = [Image.open(p).convert("RGB") for p in sorted(glob.glob(os.path.join(folder, "[0-9][0-9].png")))]
     if not slides:
         sys.exit("no slides found")
@@ -164,6 +165,11 @@ def main(folder, sec):
                 fr = Image.blend(fr, compose(i + 1, 0), a)
             enc.stdin.write(fr.tobytes())
     enc.stdin.close(); enc.wait()
+    if not with_music:  # default: no music; the user adds a song from Instagram's library in the app
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(tmp, "v.mp4"), "-c:v", "copy", "-an",
+                        "-movflags", "+faststart", out], check=True)
+        print(out, f"{total:.1f}s", "no music (add it in the Instagram app)")
+        return
     music = pick_music(folder)
     if music is None:
         music = os.path.join(tmp, "a.wav"); krishna_music(total + 1, music)
@@ -173,8 +179,8 @@ def main(folder, sec):
                     "-shortest", "-movflags", "+faststart", out], check=True)
     print(out, f"{total:.1f}s", "music:", os.path.basename(music) if MUSIC_DIR in music else "bansuri + tanpura (synthesised)")
 
-
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("folder"); ap.add_argument("--sec", type=float, default=3.4)
-    a = ap.parse_args(); main(a.folder, a.sec)
+    ap.add_argument("--music", action="store_true", help="add music (default: silent, the user adds a song in the app)")
+    a = ap.parse_args(); main(a.folder, a.sec, a.music)

@@ -5,7 +5,8 @@ The carousel is motivational and follows AIDA (Attention, Interest, Desire, Acti
 
 ## Daily automation
 A scheduled session runs every morning (about 8:30 a.m. India time): read `AUTOMATION.md` and follow it exactly.
-Two posting sessions post one item each: about 7:25 a.m. IST a carousel, about 8:45 p.m. IST its Reel (`POSTING.md`).
+About 7:25 a.m. IST a session posts the next carousel; about 8:45 p.m. IST a session gets its Reel ready (silent video +
+caption in the sheet). The user adds a song from Instagram's library and posts the Reel by hand (`POSTING.md`).
 - Brand: the page is **KARM PAATH** (@karmpaath). Always write it as "KARM PAATH". The logo (`skills/insta-story-carousel/assets/logo/`)
   is stamped top-left on every slide and Reel by the builder; keep it the same place everywhere.
 
