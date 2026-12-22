@@ -1,10 +1,11 @@
 # Instagram story carousels from YouTube videos
 
-Turn a YouTube video the user gives into an Instagram carousel for people aged 20–40.
+Turn a YouTube video the user gives into an Instagram carousel for Indian viewers aged 30–60, posted to @karmpaath.
 The carousel is motivational and follows AIDA (Attention, Interest, Desire, Action).
 
 ## Daily automation
-A scheduled session runs every morning (about 9 a.m. India time): read `AUTOMATION.md` and follow it exactly.
+A scheduled session runs every morning (about 8:30 a.m. India time): read `AUTOMATION.md` and follow it exactly.
+Two posting sessions (about 7:30 a.m. and 8:45 p.m. IST) each post one queued carousel: see `POSTING.md`.
 
 ## Folders
 - `01_*`: source videos. Video files are git-ignored, so download them again from the link.
@@ -25,10 +26,12 @@ A scheduled session runs every morning (about 9 a.m. India time): read `AUTOMATI
 - Krishna pictures #6 and #8 carry other artists' watermarks or signatures. They are kept out of
   this public repo. Don't add or use them unless the user credits the artist or gets permission.
 - The cover should make people curious. Text is big, bold, white and gold. Small text uses Avenir Next.
-- **Always Hinglish, in simple everyday Hindi words**, for every carousel and caption, even when the video is in English.
-  Write Hindi in Roman letters, never Devanagari. Prefer the Hindi word over the English one: "subah" not "morning",
-  "pariksha" not "exam", "nateeja" not "result", "darr" not "fear". Keep only English words everyone uses daily
-  (interview, phone, reply, save, share). No rich or difficult English words: the audience reads Hindi more easily.
+- **Always Hinglish** for every carousel and caption, even when the video is in English: Hindi in Roman letters,
+  never Devanagari, the way people talk at home. Everyday Hindi ("subah", "darr") plus English words everyone uses
+  (phone, reply, tension, result). No difficult English and no "shuddh" Hindi ("pran", "agni", "parinaam").
+- **Easy to read, few words, big impact.** Per slide: kicker ≤ 6 words, headline 2–5 words, one body line ≤ 8 words.
+  Each slide ends with a small hook so people swipe. Carousels 05–07 show the style.
+- Captions are short and have **no credit line**.
 
 ## Cloud notes
 - YouTube downloads may be blocked by this environment's network. If so, ask the user

@@ -23,16 +23,16 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "Ek ladki thi. Raat ko uske dimaag mein…"
+          "text": "Raat ko uske dimaag mein…"
         },
         {
           "style": "big",
-          "text": "Ek aawaz|*rukti hi nahi thi.",
+          "text": "Ek aawaz|*rukti nahi thi.",
           "size": 108
         },
         {
           "style": "body",
-          "text": "Phir ek din, ek buzurg ne usse|ek sawaal poocha…"
+          "text": "Phir ek buzurg ne kuch poocha…"
         }
       ]
     },
@@ -55,7 +55,7 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "Din bhar sab normal dikhta tha. Par wo…"
+          "text": "Din bhar wo…"
         },
         {
           "style": "big",
@@ -64,7 +64,7 @@
         },
         {
           "style": "body",
-          "text": "Reply late? “Maine kuch galat bola.”|Serious chehra? “Wo naraz hai.”"
+          "text": "“Reply late hai? Wo naraz hai.”"
         }
       ]
     },
@@ -87,16 +87,16 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "Aur raat ko wo aawaz kehti:"
+          "text": "Raat ko aawaz kehti:"
         },
         {
           "style": "big",
-          "text": "“Tu kabhi successful|*nahi ho payegi.”",
+          "text": "“Tu kuch|*nahi kar payegi.”",
           "size": 108
         },
         {
           "style": "body",
-          "text": "Dheere dheere khud pe bharosa toota.|Naye mauke lena chhod diya…"
+          "text": "Usne koshish chhod di…"
         }
       ]
     },
@@ -119,16 +119,16 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "Park mein roti ladki se ek buzurg ne poocha:"
+          "text": "Park mein buzurg ne poocha:"
         },
         {
           "style": "big",
-          "text": "“Kya ye sab|*sach mein hua hai?”",
+          "text": "“Kya ye sach|*mein hua?”",
           "size": 108
         },
         {
           "style": "body",
-          "text": "Wo kuch pal chup ho gayi.|Kyunki jawab tha…"
+          "text": "Wo chup ho gayi…"
         }
       ]
     },
@@ -151,16 +151,16 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "Jin baaton ne uski neend chheen li thi…"
+          "text": "Kyunki sach ye tha:"
         },
         {
           "style": "big",
-          "text": "Wo kabhi|*hui hi nahi thi.",
+          "text": "Wo kabhi|*hua hi nahi.",
           "size": 108
         },
         {
           "style": "body",
-          "text": "Sirf dimaag ki kahaniyan thi.|Dard haqeeqat ne nahi, kalpana ne diya."
+          "text": "Sab dimaag ki kahani thi."
         }
       ]
     },
@@ -184,16 +184,16 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "Krishna kehte hain: har soch sach nahi hoti."
+          "text": "Krishna kehte hain:"
         },
         {
           "style": "big",
-          "text": "Jo hua hi nahi,|*uska dard mat jiyo.",
+          "text": "Har soch|*sach nahi hoti.",
           "size": 108
         },
         {
           "style": "body",
-          "text": "Agli baar dimaag kahani banaye, poochna:|“Kya ye sach mein hua hai?”"
+          "text": "Jo hua nahi, uska dard mat lo."
         }
       ]
     }

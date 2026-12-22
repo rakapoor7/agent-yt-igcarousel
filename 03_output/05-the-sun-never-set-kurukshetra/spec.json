@@ -13,15 +13,15 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "Arjun ne kasam khaayi thi: shaam se pehle."
+          "text": "Arjun ne kasam khaayi:"
         },
         {
           "style": "big",
-          "text": "Phir aasmaan|*kaala ho gaya."
+          "text": "Shaam se pehle|*Jayadrath khatam."
         },
         {
           "style": "body",
-          "text": "Dushman jashn manane lage.|Aage jo hua, sab dang reh gaye…"
+          "text": "Warna main jaan de dunga."
         }
       ]
     },
@@ -35,15 +35,15 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "Ek din pehle Arjun ne pran liya tha:"
+          "text": "Par shaam se pehle hi…"
         },
         {
           "style": "big",
-          "text": "Shaam se pehle|*Jayadrath khatam."
+          "text": "Aasmaan|*kaala ho gaya."
         },
         {
           "style": "body",
-          "text": "“Warna main khud ko agni mein de dunga.”|Aur ab sooraj gaayab tha…"
+          "text": "Sooraj gaayab ho gaya."
         }
       ]
     },
@@ -57,15 +57,15 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "Jayadrath hanste hue bahar aaya:"
+          "text": "Dushman hansne laga:"
         },
         {
           "style": "big",
-          "text": "“Teri kasam|*toot gayi.”"
+          "text": "“Tu|*haar gaya.”"
         },
         {
           "style": "body",
-          "text": "“Sooraj dhal gaya. Aur main zinda hoon.”|Arjun ko bhi laga, sab khatam…"
+          "text": "Arjun ko bhi yahi laga…"
         }
       ]
     },
@@ -79,15 +79,15 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "“Par Keshav, sooraj to dhal gaya—”"
+          "text": "Tab Krishna bole:"
         },
         {
           "style": "big",
-          "text": "“Sawaal nahi.|*Sirf karm.”"
+          "text": "“Sawaal mat karo.|*Teer chalao.”"
         },
         {
           "style": "body",
-          "text": "Arjun ne aakhri baar dhanush uthaya,|aur teer chala diya…"
+          "text": "Arjun ne teer chala diya…"
         }
       ]
     },
@@ -101,15 +101,15 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "Aur tab sach saamne aaya:"
+          "text": "Aur tab pata chala:"
         },
         {
           "style": "big",
-          "text": "Sooraj kabhi|*dhala hi nahi tha."
+          "text": "Sooraj dooba|*hi nahi tha."
         },
         {
           "style": "body",
-          "text": "Wo bas chhup gaya tha.|Jo ‘ant’ sabne dekha, wo jhooth tha."
+          "text": "Wo bas chhup gaya tha."
         }
       ]
     },
@@ -124,15 +124,15 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "To agar aaj aapka aasmaan kaala hai…"
+          "text": "Aaj aapka aasmaan kaala hai?"
         },
         {
           "style": "big",
-          "text": "Abhi shaam|*nahi hui hai."
+          "text": "Abhi shaam|*nahi hui."
         },
         {
           "style": "body",
-          "text": "Khud se kiya vaada mat todo.|Sawaal kam. Karm zyada."
+          "text": "Haar mat maano."
         }
       ]
     }

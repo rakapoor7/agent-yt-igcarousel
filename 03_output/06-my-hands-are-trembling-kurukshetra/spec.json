@@ -13,15 +13,15 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "Sabse bada dhanurdhar, yuddh se theek pehle:"
+          "text": "Yuddh se theek pehle…"
         },
         {
           "style": "big",
-          "text": "“Mere haath|*kaanp rahe hain.”"
+          "text": "Arjun ke haath|*kaanpne lage."
         },
         {
           "style": "body",
-          "text": "Tab Krishna ne jo kaha,|wo aaj bhi utna hi sach hai…"
+          "text": "Tab Krishna ne kya kaha?"
         }
       ]
     },
@@ -35,15 +35,15 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "Arjun ne dhanush neeche rakh diya:"
+          "text": "Arjun bole:"
         },
         {
           "style": "big",
-          "text": "“Main ye yuddh|*nahi lad sakta.”"
+          "text": "“Main nahi|*ladunga.”"
         },
         {
           "style": "body",
-          "text": "“Jeet bhi gaya,|to kya paaunga?”"
+          "text": "Aur dhanush neeche rakh diya."
         }
       ]
     },
@@ -57,15 +57,15 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "Poore Kurukshetra mein sannata chha gaya."
+          "text": "Sab chup ho gaye."
         },
         {
           "style": "big",
-          "text": "Sab|*hairaan the."
+          "text": "Sabki nazar|*Krishna par."
         },
         {
           "style": "body",
-          "text": "Pandav bhi, Kaurav bhi.|Sabki nazrein Krishna par thi…"
+          "text": "Ab kya hoga?"
         }
       ]
     },
@@ -79,15 +79,15 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "Krishna ne jeet ka vaada nahi kiya. Kaha:"
+          "text": "Krishna bole:"
         },
         {
           "style": "big",
-          "text": "“Laabh aur haani|*ek samaan.”"
+          "text": "“Jeet ho ya haar,|*dono ek jaise.”"
         },
         {
           "style": "body",
-          "text": "“Sukh aur dukh. Jeet aur haar.|Sab ek samaan samjho.”"
+          "text": "Bas apna kaam karo."
         }
       ]
     },
@@ -101,15 +101,15 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "Aur phir wo baat, jisne Arjun ko badal diya:"
+          "text": "Aur phir kaha:"
         },
         {
           "style": "big",
-          "text": "“Phir yuddh ke liye|*taiyaar ho jao.”"
+          "text": "“Utho.|*Yuddh karo.”"
         },
         {
           "style": "body",
-          "text": "Darr jaane ka intezaar nahi.|Jeet pakki hone ka intezaar nahi. Abhi."
+          "text": "Darr jaane ka intezaar mat karo."
         }
       ]
     },
@@ -124,15 +124,15 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "Interview ho, pariksha ho, ya naya kadam…"
+          "text": "Aaj aapke haath kaanp rahe hain?"
         },
         {
           "style": "big",
-          "text": "“Haar gaya to?”|*Ye mat socho."
+          "text": "Phir bhi|*aage badho."
         },
         {
           "style": "body",
-          "text": "Jeet ho ya haar, dono ek samaan.|Tumhara kaam bas maidan mein utarna hai."
+          "text": "Jeet-haar baad mein dekhna."
         }
       ]
     }

@@ -16,6 +16,5 @@ Interview ho, pariksha ho, ya koi naya kadam: yuddh ek baar lado. 100 baar nahi.
 📩 Share karo us dost ke saath jo sab kuch pehle se soch leta hai.
 💬 Comment karo "Ek baar" agar aap ab overthinking chhodoge.
 
-🎬 Visual: Krishyukti_19 (YouTube)
 
 #krishna #arjun #bhagavadgita #karmanyevadhikaraste #overthinking #geetagyan #hindimotivation #krishnavani #jaishrikrishna #motivation

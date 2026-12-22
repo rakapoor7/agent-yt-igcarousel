@@ -1,22 +1,13 @@
 # Instagram caption
 
-Mahabharat ka yuddh shuru hone wala tha. Aur duniya ke sabse bade dhanurdhar ne dhanush neeche rakh diya.
+Sabse bada yoddha bhi darr gaya tha. 🏹
 
-"Keshav, mere haath kaanp rahe hain. Main ye yuddh nahi lad sakta. Jeet bhi gaya, to kya paaunga?"
+Yuddh se pehle Arjun ke haath kaanpne lage.
+Krishna bole: "Jeet ho ya haar, dono ek jaise. Utho. Apna kaam karo."
 
-Poore Kurukshetra mein sannata chha gaya.
+Darr jaane ka intezaar mat karo. Darr ke saath hi aage badho. 🙏
 
-Krishna ne jeet ka vaada nahi kiya. Unhone kaha:
-"Sukh aur dukh, laabh aur haani, jeet aur haar, sab ek samaan samjho. Phir yuddh ke liye taiyaar ho jao."
+💬 Comment mein likho: "Main taiyaar hoon"
+📩 Us apne ko bhejo jo aaj ghabraya hua hai.
 
-Yahi raaz hai. Darr jaane ka intezaar mat karo. Nateeje ko apni poori duniya mat banao. Bas maidan mein utro.
-
-Interview ho, pariksha ho, apna kaam ho, ya koi mushkil baat: jeet ho ya haar, aage badho. 🙏
-
-💾 Save karo, us raat ke liye jab kal bada din ho.
-📩 Share karo us dost ke saath jiske haath aaj kaanp rahe hain.
-💬 Comment karo "Taiyaar hoon" agar aap darr ke saath bhi aage badhoge.
-
-🎬 Kahani aur drishya: Kurukshetra, Netflix India
-
-#krishna #arjun #bhagavadgita #geetagyan #kurukshetra #mahabharat #hindimotivation #krishnavani #jaishrikrishna #motivation
+#krishna #arjun #bhagavadgita #geetagyan #mahabharat #jaishrikrishna #hindimotivation #krishnavani #sanatandharma #motivation

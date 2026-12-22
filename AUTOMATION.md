@@ -1,4 +1,4 @@
-# Daily run: YouTube links from the sheet → carousels in Google Drive
+# Daily run: YouTube links from the sheet → carousels in Google Drive → Instagram queue
 
 A scheduled cloud session runs this every morning around 9 a.m. India time (IST). Nobody is watching, so it works alone and finishes.
 `.claude/settings.json` pre-approves the Sheets, Drive upload and git steps so the run never waits for a prompt.
@@ -24,10 +24,15 @@ A scheduled cloud session runs this every morning around 9 a.m. India time (IST)
    2. Read the whole transcript, then follow `skills/insta-story-carousel/SKILL.md` and `references/style-guide.md`.
    3. **How many carousels:** one per strong, separate story. A video with two or more strong stories gets 2 (at most 3).
       Weak or list-only videos get one.
-   4. **Audience:** ages 20–40 (20–30 and 30–40). The writing should be very motivational, with a scroll-stopping cover.
-   5. **Language: always Hinglish**, even for English videos. Simple everyday Hindi in Roman letters (never Devanagari):
-      "subah" not "morning", "pariksha" not "exam", "nateeja" not "result". Keep only English words everyone uses daily
-      (interview, phone, reply, save, share). Read English transcripts and retell them in this Hinglish. Captions too.
+   4. **Audience:** Indian viewers aged **30–60**. Very motivational, with a scroll-stopping cover.
+      **Easy to read (the user's rule):** few words, big impact. Per slide: kicker ≤ 6 words, headline 2–5 words,
+      one body line ≤ 8 words (never two body lines). Short sentences. Each slide ends with a small hook so people swipe.
+      Copy the look of `03_output/05`, `06` and `07` (rewritten this way). See `references/style-guide.md`.
+   5. **Language: always Hinglish**, even for English videos: Hindi in Roman letters (never Devanagari), the way people
+      talk at home. Everyday Hindi ("subah", "darr", "pareshani") plus the English words everyone uses (phone, reply,
+      tension, result). No difficult or "shuddh" words (not "pran", "agni", "parinaam", "kalpana", "dhanurdhar").
+   5b. **Caption:** short. A one-line hook, 2–4 short lines of story, the lesson, one comment prompt, one share prompt,
+      ~10 hashtags. **No credit line** (the user asked for none).
    6. **Visuals (one visual world per carousel):**
       - Default: one frame from the video. Frames with people go through `scripts/topframe.py` and use the `art` layout,
         so faces stay above the text. Empty atmospheric frames use the `bg` layout.
@@ -44,7 +49,12 @@ A scheduled cloud session runs this every morning around 9 a.m. India time (IST)
       Upload with Google Drive `create_file`, `contentMimeType: image/png`, `disableConversionToGoogleType: true`.
    9. Put the folder link(s) in column B of that row, comma-separated if there are several:
       `https://drive.google.com/drive/folders/<id1>, https://drive.google.com/drive/folders/<id2>`.
-4. Commit everything (carousels, transcripts, log; video files are git-ignored) and push to `main`.
+   10. **Queue it for Instagram:** `$PY -I skills/insta-story-carousel/scripts/publish_instagram.py prepare 03_output/<nn>-<slug>`
+       (writes `ig/01.jpg`…). These must be pushed before posting (step 4), because Instagram fetches them from GitHub.
+4. Commit everything (carousels, `ig/` JPEGs, transcripts, log; video files are git-ignored) and push to `main`.
+   **Only after the push succeeds**, add one row per new carousel to the sheet tab `Post queue`
+   (columns: folder name, Drive link, `queued`). The posting runs (see `POSTING.md`) post them. If the push fails,
+   add the rows with status `needs push` instead and say so in the summary.
 5. End with a short summary: which rows you did, carousel titles, Drive links, and anything skipped and why.
 
 ## Guardrails

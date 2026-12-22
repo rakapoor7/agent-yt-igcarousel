@@ -57,7 +57,7 @@ def art_backdrop(path, fx, fy, zoom, light, y=None, warm=0.35, fade=(0.27, 0.53)
 
 def block_font(b):
     st = b.get("style", "body")
-    return font("kicker", b.get("size", 48)) if st == "kicker" else font("body", b.get("size", 50))
+    return font("kicker", b.get("size", 54)) if st == "kicker" else font("body", b.get("size", 58))
 
 
 def text_slide(s, spec_dir):
