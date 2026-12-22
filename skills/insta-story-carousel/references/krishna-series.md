@@ -3,7 +3,9 @@
 ## Language: Hinglish
 Hindi written in **Roman letters**, so both Hindi and English readers can follow it: "Usne ye bola", "Wo ruka nahi", "Krishna kehte hain…".
 - Don't translate fully into English, and don't use Devanagari.
-- Simple English words are fine where people actually use them (reaction, save, share).
+- Prefer the everyday Hindi word over the English one ("subah" not "morning", "pariksha" not "exam", "nateeja" not "result").
+  Keep only English words everyone uses daily (interview, phone, reply, save, share). No rich or difficult English words.
+- This applies to English source videos too: retell them in Hinglish.
 - Keep Krishna's key line close to the original: *"prarabdh ka apna sthaan hai, par usse kahin zyada zaroori hai aapki pratikriya."*
 
 ## Picking the story

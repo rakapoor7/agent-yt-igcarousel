@@ -24,7 +24,9 @@ A scheduled cloud session runs this every morning at 9 a.m. Nobody is watching, 
    3. **How many carousels:** one per strong, separate story. A video with two or more strong stories gets 2 (at most 3).
       Weak or list-only videos get one.
    4. **Audience:** ages 20–40 (20–30 and 30–40). The writing should be very motivational, with a scroll-stopping cover.
-   5. **Language:** English sources in English. Hindi sources in Hinglish (Roman letters, never Devanagari).
+   5. **Language: always Hinglish**, even for English videos. Simple everyday Hindi in Roman letters (never Devanagari):
+      "subah" not "morning", "pariksha" not "exam", "nateeja" not "result". Keep only English words everyone uses daily
+      (interview, phone, reply, save, share). Read English transcripts and retell them in this Hinglish. Captions too.
    6. **Visuals (one visual world per carousel):**
       - Default: one frame from the video. Frames with people go through `scripts/topframe.py` and use the `art` layout,
         so faces stay above the text. Empty atmospheric frames use the `bg` layout.

@@ -1,22 +1,22 @@
 # Instagram caption
 
-Arjun made a vow: Jayadrath dies before sunset, or I walk into the fire.
+Arjun ne kasam khaayi thi: shaam se pehle Jayadrath khatam, warna main khud ko agni mein de dunga.
 
-The whole day went by. Then the sky went dark.
+Poora din beet gaya. Phir aasmaan kaala ho gaya.
 
-His enemies celebrated. Jayadrath stepped out laughing: "Your vow has failed."
+Dushman jashn manane lage. Jayadrath hanste hue bahar aaya: "Teri kasam toot gayi."
 
-Arjun said, "But Keshav, the sun has set—"
-Krishna said, "Ask no questions. Just act."
+Arjun bole, "Par Keshav, sooraj to dhal gaya—"
+Krishna bole, "Sawaal nahi. Sirf karm."
 
-He let the arrow fly. And then the truth came out: the sun never set. It had only hidden.
+Arjun ne teer chala diya. Aur tab sach saamne aaya: sooraj kabhi dhala hi nahi tha. Wo bas chhup gaya tha.
 
-If your sky looks dark right now (the exam, the job, the dream, the deadline), it's not sunset yet. Don't break the promise you made to yourself.
+Agar aaj aapka aasmaan kaala lag raha hai (pariksha, naukri, sapna, koi bhi), to yaad rakho: abhi shaam nahi hui hai. Khud se kiya vaada mat todo. 🙏
 
-💾 Save this for your darkest day.
-📩 Send it to someone who thinks it's too late.
-💬 Comment "Not yet" if you're still in the fight.
+💾 Save karo, us din ke liye jab sab khatam lage.
+📩 Share karo us dost ke saath jo sochta hai ab der ho gayi.
+💬 Comment karo "Abhi nahi" agar aap abhi bhi lad rahe ho.
 
-🎬 Story & visuals: Kurukshetra, Netflix India
+🎬 Kahani aur drishya: Kurukshetra, Netflix India
 
-#krishna #arjun #mahabharat #kurukshetra #bhagavadgita #motivation #dontgiveup #mindset #keepgoing #jaishrikrishna
+#krishna #arjun #mahabharat #kurukshetra #bhagavadgita #geetagyan #hindimotivation #krishnavani #jaishrikrishna #motivation

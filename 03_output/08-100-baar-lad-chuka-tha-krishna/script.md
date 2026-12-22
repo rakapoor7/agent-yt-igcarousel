@@ -9,12 +9,12 @@
 
 | # | AIDA | Text |
 |---|---|---|
-| 01 | Attention | *Overthinking aaj ki problem nahi hai…* **ARJUN BHI ISSE HAAR RAHA THA.** Kurukshetra mein, yuddh se pehle. Uske haath kaanpne lage the… → SWIPE |
+| 01 | Attention | *Zyada sochna aaj ki bimaari nahi hai…* **ARJUN BHI ISSE HAAR RAHA THA.** Kurukshetra mein, yuddh se pehle. Uske haath kaanpne lage the… → SWIPE |
 | 02 | Interest | *Haath mein Gandiv tha. Shakti thi, gyaan tha.* **PAR MANN SHAANT NAHI THA.** Wo bhavishya ke baare mein itna sochne laga ki… |
-| 03 | Interest | *…har pal ek hi sawaal:* **"AGAR MAIN HAAR GAYA TO?"** "Agar apno ko kuch ho gaya to? Agar mera faisla galat nikla to?" |
+| 03 | Interest | *…har pal ek hi sawaal:* **“AGAR MAIN HAAR GAYA TO?”** “Agar apno ko kuch ho gaya to? Agar mera faisla galat nikla to?” |
 | 04 | Desire | *Yuddh abhi shuru bhi nahi hua tha. Lekin…* **ARJUN USE 100 BAAR LAD CHUKA THA.** Apne mann mein. Aur isi se uski shakti kamzor pad gayi… |
-| 05 | Desire | *Tab Krishna ne kaha:* **"KARMANYE VADHIKARASTE."** Tumhara adhikaar sirf karm par hai. Har parinaam ko baar baar sochne par nahi. |
-| 06 | Action | *Agli baar dimaag har bura result dikhaye…* **YUDDH EK BAAR LADO. 100 BAAR NAHI.** Har bure parinaam ki kalpana karoge, to kabhi chal hi nahi paoge. / SAVE KARO • SHARE KARO |
+| 05 | Desire | *Tab Krishna ne kaha:* **“KARMANYE VADHIKARASTE.”** Tumhara adhikaar sirf karm par hai. Har parinaam ko baar baar sochne par nahi. |
+| 06 | Action | *Jab dimaag har bura nateeja dikhaye…* **YUDDH EK BAAR LADO. 100 BAAR NAHI.** Har bure parinaam ki kalpana karoge, to kabhi chal hi nahi paoge. / SAVE KARO • SHARE KARO |
 
 **Why it works:** the reader sees themselves in the girl at the top of the picture, and the greatest warrior in the Mahabharata had the same problem. "100 baar lad chuka tha" is the reveal people will remember and share.
 

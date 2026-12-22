@@ -45,7 +45,7 @@ $PY -I SKILL/scripts/fetch_video.py "<url>" videos/<slug> --langs hi-orig,hi    
 - Each slide = `kicker` (lead-in) + `big` (the beat, 1–2 lines, the second line amber with `*`) + `body` (1–2 short lines, often ending in "…").
 - Slide 1 is a curiosity hook with an open loop, plus `"swipe": "SWIPE"`.
 - The last slide turns the lesson to the reader, plus a `cta`.
-- **Hindi sources → Hinglish** (Hindi in Roman letters: "Wo ruka nahi"). Read `references/krishna-series.md`.
+- **Language: Hinglish for every carousel, even English videos** (Hindi in Roman letters: "Wo ruka nahi"), with simple everyday Hindi words over English ones ("subah" not "morning"). Read `references/krishna-series.md`.
 - Check: read only the slide text in order. It should sound like one paragraph. If any slide could stand alone as a quote, rewrite it.
 
 ## 4. Choose ONE visual world
@@ -83,7 +83,7 @@ Write `script.md` (each slide's copy, its AIDA stage, and why it works) and `cap
 - add a save / share / comment prompt;
 - end with 5–10 hashtags.
 
-For Hindi sources, write it in Hinglish. Copy the format from the examples. Then show the user the preview, and ask what to change.
+Write it in Hinglish (always, whatever the video's language). Copy the format from the examples. Then show the user the preview, and ask what to change.
 
 ## When the user gives feedback
 They are the editor. Change what they ask, then check the change still respects the house rules. If a request would break one (for example "add 10 more slides"), say what the rule protects and suggest an alternative. Do it their way if they insist.

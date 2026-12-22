@@ -1,6 +1,7 @@
 # The Sun Never Set: Kurukshetra (one continuous story)
 
 **Source:** https://youtu.be/Jq7ZSEEQrqo ("Top 7 Ultimate Life Lessons by Lord Krishna | Kurukshetra | Netflix India"), 00:20–02:40.
+**Language:** Hinglish (simple Hindi in Roman letters; Hindi words over English ones).
 **Audience:** 20–40. Anyone who feels they've already run out of time: the exam, the job hunt, the business, the deadline.
 **Core message:** what looks like the end often isn't. Don't break your promise to yourself; stop asking "what's the point?" and act.
 **How the slides connect:** slide 1 opens a loop ("what happened next stunned them all…"), slide 2 flashes back to the vow, then each slide finishes the one before it. The thread word is **sunset**.
@@ -8,12 +9,12 @@
 
 | # | AIDA | Text |
 |---|---|---|
-| 01 | Attention | *He swore to win before sunset.* **THEN THE SKY WENT DARK.** His enemies began to celebrate. What happened next stunned them all… → SWIPE |
-| 02 | Interest | *Because the day before, Arjun had vowed:* **JAYADRATH DIES BEFORE SUNSET.** "Or I will sacrifice myself to the fire." And now the sun was gone… |
-| 03 | Interest | *Jayadrath stepped out, laughing:* **"YOUR VOW HAS FAILED."** "The sun has set. And I am still alive." Even Arjun believed it was over… |
-| 04 | Desire | *"But Keshav, the sun has set—"* **"ASK NO QUESTIONS. JUST ACT."** So Arjun lifted his bow one last time, and let the arrow fly… |
-| 05 | Desire | *And then the truth came out:* **THE SUN NEVER SET.** It had only hidden. The "ending" everyone saw was never real. |
-| 06 | Action | *So if your sky looks dark right now…* **IT'S NOT SUNSET YET.** Don't break your vow to yourself. Ask fewer questions. Just act. / SAVE THIS FOR YOUR DARKEST DAY |
+| 01 | Attention | *Arjun ne kasam khaayi thi: shaam se pehle.* **PHIR AASMAAN KAALA HO GAYA.** Dushman jashn manane lage. Aage jo hua, sab dang reh gaye… → SWIPE |
+| 02 | Interest | *Ek din pehle Arjun ne pran liya tha:* **SHAAM SE PEHLE JAYADRATH KHATAM.** “Warna main khud ko agni mein de dunga.” Aur ab sooraj gaayab tha… |
+| 03 | Interest | *Jayadrath hanste hue bahar aaya:* **“TERI KASAM TOOT GAYI.”** “Sooraj dhal gaya. Aur main zinda hoon.” Arjun ko bhi laga, sab khatam… |
+| 04 | Desire | *“Par Keshav, sooraj to dhal gaya—”* **“SAWAAL NAHI. SIRF KARM.”** Arjun ne aakhri baar dhanush uthaya, aur teer chala diya… |
+| 05 | Desire | *Aur tab sach saamne aaya:* **SOORAJ KABHI DHALA HI NAHI THA.** Wo bas chhup gaya tha. Jo ‘ant’ sabne dekha, wo jhooth tha. |
+| 06 | Action | *To agar aaj aapka aasmaan kaala hai…* **ABHI SHAAM NAHI HUI HAI.** Khud se kiya vaada mat todo. Sawaal kam. Karm zyada. / SAVE KARO • SHARE KARO |
 
 **Why it works:** a public promise, a deadline and a crowd laughing at you are fears every 20–40-year-old knows. The reveal (the sun only hid) lands as relief, and the last slide hands the reader permission to keep going.
 

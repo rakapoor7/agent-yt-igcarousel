@@ -25,7 +25,10 @@ A scheduled session runs every day at 9 a.m.: read `AUTOMATION.md` and follow it
 - Krishna pictures #6 and #8 carry other artists' watermarks or signatures. They are kept out of
   this public repo. Don't add or use them unless the user credits the artist or gets permission.
 - The cover should make people curious. Text is big, bold, white and gold. Small text uses Avenir Next.
-- Hindi/Hinglish goes in English letters ("usne ye bola"), never in Hindi script.
+- **Always Hinglish, in simple everyday Hindi words**, for every carousel and caption, even when the video is in English.
+  Write Hindi in Roman letters, never Devanagari. Prefer the Hindi word over the English one: "subah" not "morning",
+  "pariksha" not "exam", "nateeja" not "result", "darr" not "fear". Keep only English words everyone uses daily
+  (interview, phone, reply, save, share). No rich or difficult English words: the audience reads Hindi more easily.
 
 ## Cloud notes
 - YouTube downloads may be blocked by this environment's network. If so, ask the user

@@ -1,22 +1,22 @@
 # Instagram caption
 
-Minutes before the biggest war in history, the greatest archer alive put down his bow.
+Mahabharat ka yuddh shuru hone wala tha. Aur duniya ke sabse bade dhanurdhar ne dhanush neeche rakh diya.
 
-"My hands are trembling, Keshav. I cannot fight this war. Even if I win, what will I have gained?"
+"Keshav, mere haath kaanp rahe hain. Main ye yuddh nahi lad sakta. Jeet bhi gaya, to kya paaunga?"
 
-The whole battlefield went silent.
+Poore Kurukshetra mein sannata chha gaya.
 
-Krishna didn't tell him he would win. He said:
-"Treat pleasure and pain, gain and loss, victory and defeat alike. Then prepare for battle."
+Krishna ne jeet ka vaada nahi kiya. Unhone kaha:
+"Sukh aur dukh, laabh aur haani, jeet aur haar, sab ek samaan samjho. Phir yuddh ke liye taiyaar ho jao."
 
-That's the secret. You don't wait for the fear to go away. You stop making the result your whole world, and then you fight.
+Yahi raaz hai. Darr jaane ka intezaar mat karo. Nateeje ko apni poori duniya mat banao. Bas maidan mein utro.
 
-The interview, the exam, the business, the conversation you keep avoiding: win or lose, show up.
+Interview ho, pariksha ho, apna kaam ho, ya koi mushkil baat: jeet ho ya haar, aage badho. 🙏
 
-💾 Save this for the night before.
-📩 Send it to someone whose hands are trembling right now.
-💬 Comment "Ready" if you're showing up anyway.
+💾 Save karo, us raat ke liye jab kal bada din ho.
+📩 Share karo us dost ke saath jiske haath aaj kaanp rahe hain.
+💬 Comment karo "Taiyaar hoon" agar aap darr ke saath bhi aage badhoge.
 
-🎬 Story & visuals: Kurukshetra, Netflix India
+🎬 Kahani aur drishya: Kurukshetra, Netflix India
 
-#krishna #arjun #bhagavadgita #gita #kurukshetra #mahabharat #motivation #fear #courage #jaishrikrishna
+#krishna #arjun #bhagavadgita #geetagyan #kurukshetra #mahabharat #hindimotivation #krishnavani #jaishrikrishna #motivation
