@@ -50,10 +50,12 @@ A scheduled cloud session runs this every morning around 9 a.m. India time (IST)
    9. Put the folder link(s) in column B of that row, comma-separated if there are several:
       `https://drive.google.com/drive/folders/<id1>, https://drive.google.com/drive/folders/<id2>`.
    10. **Queue it for Instagram:** `$PY -I skills/insta-story-carousel/scripts/publish_instagram.py prepare 03_output/<nn>-<slug>`
-       (writes `ig/01.jpg`…). These must be pushed before posting (step 4), because Instagram fetches them from GitHub.
+       (writes `ig/01.jpg`…), then make the Reel: `$PY -I skills/insta-story-carousel/scripts/make_reel.py 03_output/<nn>-<slug>`
+       (writes `ig/reel.mp4`). Both must be pushed before posting (step 4): Instagram fetches them from GitHub.
+       The KARM PAATH logo is stamped on every slide automatically (top-left, same place on every image and Reel).
 4. Commit everything (carousels, `ig/` JPEGs, transcripts, log; video files are git-ignored) and push to `main`.
    **Only after the push succeeds**, add one row per new carousel to the sheet tab `Post queue`
-   (columns: folder name, Drive link, `queued`). The posting runs (see `POSTING.md`) post them. If the push fails,
+   (A folder name, B Drive link, C `queued`, F `queued`; see `POSTING.md` for all columns). The posting runs (see `POSTING.md`) post them. If the push fails,
    add the rows with status `needs push` instead and say so in the summary.
 5. End with a short summary: which rows you did, carousel titles, Drive links, and anything skipped and why.
 

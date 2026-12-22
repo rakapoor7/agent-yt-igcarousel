@@ -5,7 +5,9 @@ The carousel is motivational and follows AIDA (Attention, Interest, Desire, Acti
 
 ## Daily automation
 A scheduled session runs every morning (about 8:30 a.m. India time): read `AUTOMATION.md` and follow it exactly.
-Two posting sessions (about 7:30 a.m. and 8:45 p.m. IST) each post one queued carousel: see `POSTING.md`.
+Two posting sessions post one item each: about 7:25 a.m. IST a carousel, about 8:45 p.m. IST its Reel (`POSTING.md`).
+- Brand: the page is **KARM PAATH** (@karmpaath). Always write it as "KARM PAATH". The logo (`skills/insta-story-carousel/assets/logo/`)
+  is stamped top-left on every slide and Reel by the builder; keep it the same place everywhere.
 
 ## Folders
 - `01_*`: source videos. Video files are git-ignored, so download them again from the link.
@@ -16,7 +18,8 @@ Two posting sessions (about 7:30 a.m. and 8:45 p.m. IST) each post one queued ca
 
 ## Rules the user set
 - 4–6 slides. Never more than 6.
-- One continuous story: each slide picks up where the last one ended. One lesson only.
+- One continuous, **complete** story: each slide picks up where the last one ended. One lesson only. Never let a new
+  character appear out of nowhere: introduce anyone who speaks one slide before ("Tab ek buzurg paas aaye…").
 - One visual world. No mix of different people, and not lots of different images.
 - Visuals come from the video's own frames. No AI-generated art.
 - If there are only a few pictures, use one picture across all slides, with drawn props for the story.

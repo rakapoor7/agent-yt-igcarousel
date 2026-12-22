@@ -120,13 +120,35 @@ def text_slide(s, spec_dir):
     return im.convert("RGB")
 
 
+LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "logo", "karmpaath-watermark.png")
+LOGO_POS = (22, 18)  # top-left, the same on every slide and every Reel (the user's rule)
+
+
+def add_logo(im):
+    """Stamp the transparent KARM PAATH watermark at the fixed top-left position."""
+    if not os.path.exists(LOGO):
+        return im
+    logo = Image.open(LOGO).convert("RGBA")
+    # soft dark patch behind the logo, so it reads on bright frames (moon, sun) too
+    m = Image.new("L", im.size, 0)
+    ImageDraw.Draw(m).rounded_rectangle((LOGO_POS[0] + 6, LOGO_POS[1] + 6, LOGO_POS[0] + logo.width - 6,
+                                         LOGO_POS[1] + logo.height - 6), radius=30, fill=150)
+    im = Image.composite(Image.new("RGB", im.size, (8, 5, 3)), im.convert("RGB"), m.filter(ImageFilter.GaussianBlur(22)))
+    out = im.convert("RGBA")
+    out.alpha_composite(logo, LOGO_POS)
+    return out.convert("RGB")
+
+
 def main(spec_path):
     spec = json.load(open(spec_path, encoding="utf-8"))
     out_dir = os.path.dirname(os.path.abspath(spec_path))
     outs = []
     for i, s in enumerate(spec["slides"], 1):
         out = os.path.join(out_dir, f"{i:02d}.png")
-        grain(text_slide(s, out_dir)).save(out)
+        im = grain(text_slide(s, out_dir))
+        if spec.get("logo", True):
+            im = add_logo(im)
+        im.save(out)
         outs.append(out)
         print(out)
     from preview import preview

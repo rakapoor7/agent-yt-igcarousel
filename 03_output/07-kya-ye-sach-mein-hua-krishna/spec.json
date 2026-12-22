@@ -1,7 +1,7 @@
 {
   "source_video": "https://youtu.be/aWCs3D-pwls",
   "language": "Hinglish (Hindi in Roman letters)",
-  "_note": "One story (02:16-03:48): the girl who overthinks every reply and every face, the voice at night, then an old man's question in the park: 'were these things ever real?' One frame from the video (the girl awake in bed at night, Krishna beside her) across the top of every slide; the last slide widens to show Krishna. Thread: 'sach' / real.",
+  "_note": "One complete story (02:16-03:48): the girl who overthinks; the voice at night; one day, crying alone in the park, a kind old man asks 'was any of this real?'; nothing had happened, it was all in her mind; Krishna's lesson. The old man is set up on slide 3 before he speaks on slide 4.",
   "slides": [
     {
       "type": "text",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "Raat ko uske dimaag mein…"
+          "text": "Har raat uske dimaag mein…"
         },
         {
           "style": "big",
@@ -32,7 +32,7 @@
         },
         {
           "style": "body",
-          "text": "Phir ek buzurg ne kuch poocha…"
+          "text": "“Tu kuch nahi kar payegi.”"
         }
       ]
     },
@@ -87,16 +87,16 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "Raat ko aawaz kehti:"
+          "text": "Ek din park mein…"
         },
         {
           "style": "big",
-          "text": "“Tu kuch|*nahi kar payegi.”",
+          "text": "Wo akeli|*ro rahi thi.",
           "size": 108
         },
         {
           "style": "body",
-          "text": "Usne koshish chhod di…"
+          "text": "Tab ek buzurg uske paas aaye…"
         }
       ]
     },
@@ -119,11 +119,11 @@
       "blocks": [
         {
           "style": "kicker",
-          "text": "Park mein buzurg ne poocha:"
+          "text": "Unhone pyaar se poocha:"
         },
         {
           "style": "big",
-          "text": "“Kya ye sach|*mein hua?”",
+          "text": "“Kya ye sab|*sach mein hua?”",
           "size": 108
         },
         {
@@ -155,12 +155,12 @@
         },
         {
           "style": "big",
-          "text": "Wo kabhi|*hua hi nahi.",
+          "text": "Kuch bhi|*hua hi nahi tha.",
           "size": 108
         },
         {
           "style": "body",
-          "text": "Sab dimaag ki kahani thi."
+          "text": "Sab uske dimaag ki kahani thi."
         }
       ]
     },

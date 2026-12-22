@@ -7,6 +7,9 @@ Two steps, because Instagram fetches images from a public URL:
      Writes ig/01.jpg ... ig/06.jpg (Instagram's API accepts JPEG only).
      Then commit and push them to main, so they appear on raw.githubusercontent.com.
 
+  Reel:        python make_reel.py 03_output/09-some-slug   (writes ig/reel.mp4), push, then
+               python publish_instagram.py publish-reel 03_output/09-some-slug
+
   2) publish:  python publish_instagram.py publish 03_output/09-some-slug
      Creates one container per slide, then the carousel container with the caption
      from caption.md, waits until Instagram has processed it, publishes it, and
@@ -78,6 +81,43 @@ def wait_ready(cid, what):
     sys.exit(f"Instagram took too long to process {what}")
 
 
+def publish_reel(folder, dry):
+    """Post <folder>/ig/reel.mp4 (made by make_reel.py) as a Reel, with the same caption; also shown in the feed."""
+    if os.path.exists(os.path.join(folder, "ig_reel.json")):
+        sys.exit(f"{folder}: Reel already posted (ig_reel.json exists); not posting twice")
+    mp4 = os.path.join(folder, "ig", "reel.mp4")
+    if not os.path.exists(mp4):
+        sys.exit("make the Reel first (make_reel.py), then commit and push ig/reel.mp4")
+    rel = os.path.relpath(os.path.abspath(folder), os.path.abspath(os.path.join(os.path.dirname(__file__), "../../..")))
+    url = f"{RAW}/{urllib.parse.quote(rel)}/ig/reel.mp4"
+    code = subprocess.run(["curl", "-sS", "-o", "/dev/null", "-w", "%{http_code}", "-m", "60", url],
+                          capture_output=True, text=True).stdout
+    if code != "200":
+        sys.exit(f"Reel video not public yet ({code}): {url}  (commit and push it first)")
+    cap = caption_text(folder)
+    acct = call("GET", IG_USER, {"fields": "username"})
+    print(f"account: @{acct.get('username')}  reel: {url}  caption: {len(cap)} chars")
+    if dry:
+        print("dry run: nothing posted")
+        return
+    cid = call("POST", f"{IG_USER}/media", {"media_type": "REELS", "video_url": url, "caption": cap,
+                                             "share_to_feed": "true"})["id"]
+    for _ in range(60):  # video processing takes longer than images
+        st = call("GET", cid, {"fields": "status_code,status"})
+        if st.get("status_code") == "FINISHED":
+            break
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            sys.exit(f"Instagram could not process the Reel: {st.get('status')}")
+        time.sleep(10)
+    else:
+        sys.exit("Instagram took too long to process the Reel")
+    media = call("POST", f"{IG_USER}/media_publish", {"creation_id": cid})["id"]
+    link = call("GET", media, {"fields": "permalink"}).get("permalink", "")
+    json.dump({"media_id": media, "permalink": link, "posted_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
+              open(os.path.join(folder, "ig_reel.json"), "w"), indent=2)
+    print(link)
+
+
 def publish(folder, dry):
     if os.path.exists(os.path.join(folder, "ig_post.json")):
         sys.exit(f"{folder} is already posted (ig_post.json exists); not posting twice")
@@ -114,8 +154,13 @@ def publish(folder, dry):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=["prepare", "publish"])
+    ap.add_argument("step", choices=["prepare", "publish", "publish-reel"])
     ap.add_argument("folder")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
-    prepare(a.folder) if a.step == "prepare" else publish(a.folder, a.dry_run)
+    if a.step == "prepare":
+        prepare(a.folder)
+    elif a.step == "publish":
+        publish(a.folder, a.dry_run)
+    else:
+        publish_reel(a.folder, a.dry_run)
