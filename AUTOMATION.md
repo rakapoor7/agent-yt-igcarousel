@@ -1,0 +1,50 @@
+# Daily run: YouTube links from the sheet → carousels in Google Drive
+
+A scheduled cloud session runs this every morning at 9 a.m. Nobody is watching, so it works alone and finishes.
+
+## Where things are
+- **Sheet:** "yt-to-igcarousel", id `13webx9sr5NZX--GPqtCkWFhFayAww4CgEQp3BU1ak0o`, tab `Sheet1`.
+  Column A = YouTube video URL, column B = Carousel Google Drive URL(s). Row 1 is the header.
+- **Drive:** parent folder "IG Carousels", id `1s76DofRFQn3_gwk2YW26kDDFW8SjcrUU`
+  (https://drive.google.com/drive/folders/1s76DofRFQn3_gwk2YW26kDDFW8SjcrUU).
+- **Repo:** this one. Push straight to `main` (the user asked for no pull requests).
+- **Log:** `automation/log.md`. Add one entry per run, including runs that found nothing new.
+
+## Steps
+1. Read `Sheet1!A2:B1000`. A row is **new** when column A has a YouTube URL and column B is empty.
+   If no row is new, add a line "no new links" to the log, commit, push and stop. Make nothing else.
+2. Set up once per session: `bash skills/insta-story-carousel/scripts/setup.sh` (prints the python to use as `PY`).
+   For OCR, run `apt-get install -y tesseract-ocr` if `tesseract` is missing.
+3. For each new row, in sheet order:
+   1. Download it: `$PY -I skills/insta-story-carousel/scripts/fetch_video.py URL 01_youtube_videos/<slug>`
+      (for Hindi, add `--langs hi-orig,hi`). If YouTube says "Sign in to confirm you're not a bot", wait 30 s and retry
+      up to 3 times. If the video has no captions but burned-in subtitles, use `scripts/ocr_subtitles.py`.
+      If it has neither, skip the row: put `ERROR: no transcript` in column B and log it.
+   2. Read the whole transcript, then follow `skills/insta-story-carousel/SKILL.md` and `references/style-guide.md`.
+   3. **How many carousels:** one per strong, separate story. A video with two or more strong stories gets 2 (at most 3).
+      Weak or list-only videos get one.
+   4. **Audience:** ages 20–40 (20–30 and 30–40). The writing should be very motivational, with a scroll-stopping cover.
+   5. **Language:** English sources in English. Hindi sources in Hinglish (Roman letters, never Devanagari).
+   6. **Visuals (one visual world per carousel):**
+      - Default: one frame from the video. Frames with people go through `scripts/topframe.py` and use the `art` layout,
+        so faces stay above the text. Empty atmospheric frames use the `bg` layout.
+      - **Krishna pictures** (`skills/insta-story-carousel/assets/krishna-pics/`, the user's own pictures): use them
+        *sparingly* so the page feels authentic. At most **one** picture per carousel, and only when the video's frames
+        don't work (blurry, a TV actor playing Krishna, text all over them) or the story is a Krishna katha that suits
+        the `scene` layout. Check `automation/log.md` and don't reuse a picture used in the last 5 carousels.
+        Pictures #6 and #8 are not in the repo and must never be used.
+      - Never use the user's personal photos. Never use AI-generated art.
+   7. Build each carousel in `03_output/<nn>-<slug>/` (next free number) with `spec.json`, `script.md`, `caption.md`.
+      Open `_preview.jpg` and fix any overlap before going on (see SKILL.md §5).
+   8. **Upload to Drive: slide images only** (`01.png` … `06.png`). No Google Docs, captions or scripts in Drive.
+      Make one folder per carousel inside "IG Carousels", named `<Video title, short> - <Carousel title>`.
+      Upload with Google Drive `create_file`, `contentMimeType: image/png`, `disableConversionToGoogleType: true`.
+   9. Put the folder link(s) in column B of that row, comma-separated if there are several:
+      `https://drive.google.com/drive/folders/<id1>, https://drive.google.com/drive/folders/<id2>`.
+4. Commit everything (carousels, transcripts, log; video files are git-ignored) and push to `main`.
+5. End with a short summary: which rows you did, carousel titles, Drive links, and anything skipped and why.
+
+## Guardrails
+- Only touch rows whose column B is empty. Never change column A or other rows.
+- If a step fails for one video, log it, put `ERROR: <short reason>` in column B, and go on with the next video.
+- Stay faithful to what the speaker says. Don't invent quotes.

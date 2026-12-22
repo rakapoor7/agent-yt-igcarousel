@@ -1,0 +1,62 @@
+{
+  "source_video": "https://youtu.be/Jq7ZSEEQrqo",
+  "_note": "One story (04:30-05:46): Arjun breaks down before the war, the battlefield goes silent, Krishna's answer: treat gain and loss, victory and defeat alike, then prepare for battle. One shot from the video (the storm sky), pushed in and brightened as the fear turns to resolve. Thread word: 'fight'.",
+  "slides": [
+    {
+      "type": "text", "aida": "Attention",
+      "bg": "frames/storm.png", "pan": 0.45, "zoom": 1.0, "light": 0.7,
+      "swipe": "SWIPE",
+      "blocks": [
+        {"style": "kicker", "text": "The greatest archer alive, before the war:"},
+        {"style": "big", "text": "“My hands are|*trembling.”"},
+        {"style": "body", "text": "Then Krishna said something|that still works today…"}
+      ]
+    },
+    {
+      "type": "text", "aida": "Interest",
+      "bg": "frames/storm.png", "pan": 0.45, "zoom": 1.08, "light": 0.68,
+      "blocks": [
+        {"style": "kicker", "text": "Arjun lowered his bow and said:"},
+        {"style": "big", "text": "“I cannot|*fight this war.”"},
+        {"style": "body", "text": "“Even if I win,|what will I have gained?”"}
+      ]
+    },
+    {
+      "type": "text", "aida": "Interest",
+      "bg": "frames/storm.png", "pan": 0.45, "zoom": 1.16, "light": 0.66,
+      "blocks": [
+        {"style": "kicker", "text": "A hush swallowed the whole battlefield."},
+        {"style": "big", "text": "Everyone|*was stunned."},
+        {"style": "body", "text": "The Pandavs and the Kauravs alike.|All eyes turned to Krishna…"}
+      ]
+    },
+    {
+      "type": "text", "aida": "Desire",
+      "bg": "frames/storm.png", "pan": 0.45, "zoom": 1.24, "light": 0.82,
+      "blocks": [
+        {"style": "kicker", "text": "He didn't promise Arjun a win. He said:"},
+        {"style": "big", "text": "“Treat gain and loss|*alike.”"},
+        {"style": "body", "text": "“Pleasure and pain.|Victory and defeat. Alike.”"}
+      ]
+    },
+    {
+      "type": "text", "aida": "Desire",
+      "bg": "frames/storm.png", "pan": 0.45, "zoom": 1.32, "light": 1.0,
+      "blocks": [
+        {"style": "kicker", "text": "And then came the line that changed him:"},
+        {"style": "big", "text": "“Then prepare|*for battle.”"},
+        {"style": "body", "text": "Not once the fear is gone.|Not once the win is certain. Now."}
+      ]
+    },
+    {
+      "type": "text", "aida": "Action",
+      "bg": "frames/storm.png", "pan": 0.45, "zoom": 1.4, "light": 0.95,
+      "cta": "Save this for the night before",
+      "blocks": [
+        {"style": "kicker", "text": "Before the interview, the exam, the leap…"},
+        {"style": "big", "text": "Stop asking|*“What if I lose?”"},
+        {"style": "body", "text": "Win or lose, treat them alike.|Your only job is to show up and fight."}
+      ]
+    }
+  ]
+}

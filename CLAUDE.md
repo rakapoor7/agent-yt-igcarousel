@@ -1,7 +1,10 @@
 # Instagram story carousels from YouTube videos
 
-Turn a YouTube video the user gives into an Instagram carousel for people aged 30–45.
+Turn a YouTube video the user gives into an Instagram carousel for people aged 20–40.
 The carousel is motivational and follows AIDA (Attention, Interest, Desire, Action).
+
+## Daily automation
+A scheduled session runs every day at 9 a.m.: read `AUTOMATION.md` and follow it exactly.
 
 ## Folders
 - `01_*`: source videos. Video files are git-ignored, so download them again from the link.
@@ -17,6 +20,8 @@ The carousel is motivational and follows AIDA (Attention, Interest, Desire, Acti
 - Visuals come from the video's own frames. No AI-generated art.
 - If there are only a few pictures, use one picture across all slides, with drawn props for the story.
 - Never use the user's personal photos.
+- The user's Krishna pictures (`skills/insta-story-carousel/assets/krishna-pics/`) may be used sparingly: one per
+  carousel at most, and not the same one too often (see `automation/log.md`).
 - Krishna pictures #6 and #8 carry other artists' watermarks or signatures. They are kept out of
   this public repo. Don't add or use them unless the user credits the artist or gets permission.
 - The cover should make people curious. Text is big, bold, white and gold. Small text uses Avenir Next.

@@ -1,0 +1,201 @@
+{
+  "source_video": "https://youtu.be/aWCs3D-pwls",
+  "language": "Hinglish (Hindi in Roman letters)",
+  "_note": "One story (03:58-06:20): Arjun's trembling hands, the 'what ifs', the war he had already fought 100 times in his mind, then Krishna's karmanye vadhikaraste. One frame from the video (Krishna's light reaching into dark clouds toward a frightened girl): slides 1-4 stay in the dark clouds, slides 5-6 move into Krishna's light. Thread: 'yuddh' / fight it once.",
+  "slides": [
+    {
+      "type": "text",
+      "aida": "Attention",
+      "art": {
+        "path": "frames/bg_dark.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.0,
+      "ty": 0.535,
+      "swipe": "SWIPE",
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Overthinking aaj ki problem nahi hai…"
+        },
+        {
+          "style": "big",
+          "text": "Arjun bhi|*isse haar raha tha.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Kurukshetra mein, yuddh se pehle.|Uske haath kaanpne lage the…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg_dark.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.95,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Haath mein Gandiv tha. Shakti thi, gyaan tha."
+        },
+        {
+          "style": "big",
+          "text": "Par mann|*shaant nahi tha.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Wo bhavishya ke baare mein|itna sochne laga ki…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg_dark.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.9,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "…har pal ek hi sawaal:"
+        },
+        {
+          "style": "big",
+          "text": "“Agar main|*haar gaya to?”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "“Agar apno ko kuch ho gaya to?|Agar mera faisla galat nikla to?”"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "art": {
+        "path": "frames/bg_dark.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.0,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Yuddh abhi shuru bhi nahi hua tha. Lekin…"
+        },
+        {
+          "style": "big",
+          "text": "Arjun use 100 baar|*lad chuka tha.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Apne mann mein.|Aur isi se uski shakti kamzor pad gayi…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "art": {
+        "path": "frames/bg_light.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.05,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Tab Krishna ne kaha:"
+        },
+        {
+          "style": "big",
+          "text": "“Karmanye|*vadhikaraste.”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Tumhara adhikaar sirf karm par hai.|Har parinaam ko baar baar sochne par nahi."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Action",
+      "art": {
+        "path": "frames/bg_light.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.15,
+      "ty": 0.535,
+      "cta": "Save karo • Share karo",
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Agli baar dimaag har bura result dikhaye…"
+        },
+        {
+          "style": "big",
+          "text": "Yuddh ek baar lado.|*100 baar nahi.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Har bure parinaam ki kalpana karoge,|to kabhi chal hi nahi paoge."
+        }
+      ]
+    }
+  ]
+}
