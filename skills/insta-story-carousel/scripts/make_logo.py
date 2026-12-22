@@ -10,7 +10,7 @@ GOLD, WHITE, DEEP = (232, 181, 92, 255), (250, 246, 238, 255), (28, 70, 96, 255)
 
 
 # The wordmark font (the user picks it). Options tried: Oswald (condensed), Cinzel, Marcellus, Montserrat.
-WORDMARK_FONT = ("Oswald-Variable.ttf", 500)
+WORDMARK_FONT = ("Marcellus-Regular.ttf", 400)  # chosen by the user
 
 
 def oswald(size, weight=None, file=None):
