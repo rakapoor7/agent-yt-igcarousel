@@ -1,0 +1,62 @@
+{
+  "source_video": "https://youtu.be/Jq7ZSEEQrqo",
+  "_note": "One story (00:20-02:40): Arjun's sunset vow, the sky goes dark, enemies celebrate, Krishna says 'Ask no questions. Just act.', the sun never set. One shot from the video (the eclipse over red clouds), played backwards across the slides so the sun slowly returns. Text sits in the dark sky above the sun.",
+  "slides": [
+    {
+      "type": "text", "aida": "Attention",
+      "bg": "frames/eclipse_23.png", "pan": 0.38, "light": 0.95, "cy": 0.36,
+      "swipe": "SWIPE",
+      "blocks": [
+        {"style": "kicker", "text": "He swore to win before sunset."},
+        {"style": "big", "text": "Then the sky|*went dark."},
+        {"style": "body", "text": "His enemies began to celebrate.|What happened next stunned them all…"}
+      ]
+    },
+    {
+      "type": "text", "aida": "Interest",
+      "bg": "frames/eclipse_23_5.png", "pan": 0.38, "light": 0.9, "cy": 0.36,
+      "blocks": [
+        {"style": "kicker", "text": "Because the day before, Arjun had vowed:"},
+        {"style": "big", "text": "Jayadrath dies|*before sunset."},
+        {"style": "body", "text": "“Or I will sacrifice myself to the fire.”|And now the sun was gone…"}
+      ]
+    },
+    {
+      "type": "text", "aida": "Interest",
+      "bg": "frames/eclipse_23_5.png", "pan": 0.38, "light": 0.75, "cy": 0.36,
+      "blocks": [
+        {"style": "kicker", "text": "Jayadrath stepped out, laughing:"},
+        {"style": "big", "text": "“Your vow|*has failed.”"},
+        {"style": "body", "text": "“The sun has set. And I am still alive.”|Even Arjun believed it was over…"}
+      ]
+    },
+    {
+      "type": "text", "aida": "Desire",
+      "bg": "frames/eclipse_21.png", "pan": 0.42, "light": 0.95, "cy": 0.36,
+      "blocks": [
+        {"style": "kicker", "text": "“But Keshav, the sun has set—”"},
+        {"style": "big", "text": "“Ask no questions.|*Just act.”"},
+        {"style": "body", "text": "So Arjun lifted his bow one last time,|and let the arrow fly…"}
+      ]
+    },
+    {
+      "type": "text", "aida": "Desire",
+      "bg": "frames/eclipse_19_8.png", "pan": 0.42, "light": 1.1, "cy": 0.36,
+      "blocks": [
+        {"style": "kicker", "text": "And then the truth came out:"},
+        {"style": "big", "text": "The sun|*never set."},
+        {"style": "body", "text": "It had only hidden.|The “ending” everyone saw was never real."}
+      ]
+    },
+    {
+      "type": "text", "aida": "Action",
+      "bg": "frames/eclipse_20_2.png", "pan": 0.42, "light": 1.15, "cy": 0.36,
+      "cta": "Save this for your darkest day",
+      "blocks": [
+        {"style": "kicker", "text": "So if your sky looks dark right now…"},
+        {"style": "big", "text": "It's not|*sunset yet."},
+        {"style": "body", "text": "Don't break your vow to yourself.|Ask fewer questions. Just act."}
+      ]
+    }
+  ]
+}
