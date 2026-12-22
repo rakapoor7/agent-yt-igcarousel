@@ -1,6 +1,7 @@
 # Daily run: YouTube links from the sheet → carousels in Google Drive
 
-A scheduled cloud session runs this every morning at 9 a.m. Nobody is watching, so it works alone and finishes.
+A scheduled cloud session runs this every morning around 9 a.m. India time (IST). Nobody is watching, so it works alone and finishes.
+`.claude/settings.json` pre-approves the Sheets, Drive upload and git steps so the run never waits for a prompt.
 
 ## Where things are
 - **Sheet:** "yt-to-igcarousel", id `13webx9sr5NZX--GPqtCkWFhFayAww4CgEQp3BU1ak0o`, tab `Sheet1`.

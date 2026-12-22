@@ -4,7 +4,7 @@ Turn a YouTube video the user gives into an Instagram carousel for people aged 2
 The carousel is motivational and follows AIDA (Attention, Interest, Desire, Action).
 
 ## Daily automation
-A scheduled session runs every day at 9 a.m.: read `AUTOMATION.md` and follow it exactly.
+A scheduled session runs every morning (about 9 a.m. India time): read `AUTOMATION.md` and follow it exactly.
 
 ## Folders
 - `01_*`: source videos. Video files are git-ignored, so download them again from the link.
