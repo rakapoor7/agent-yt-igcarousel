@@ -38,7 +38,8 @@ caption in the sheet). The user adds a song from Instagram's library and posts t
   Each slide ends with a small hook so people swipe. Carousels 05–07 show the style.
 - Captions are short and have **no credit line**.
 - **Reels are their own 9:16 design** (`reel_frames.py`): the whole picture, never cropped, above big text; no
-  "SWIPE" and no arrows (a Reel isn't swiped). They must not look like a carousel slide.
+  "SWIPE" and no arrows (a Reel isn't swiped). They must not look like a carousel slide. Logo, picture and text
+  stay in the safe area, clear of Instagram's top bar, right-side buttons and bottom caption; the background fills the screen.
 
 ## Cloud notes
 - YouTube downloads may be blocked by this environment's network. If so, ask the user

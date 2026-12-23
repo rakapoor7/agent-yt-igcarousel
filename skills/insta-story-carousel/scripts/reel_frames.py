@@ -17,9 +17,16 @@ from common import font, grade, resolve, smaller  # noqa: E402
 from build_carousel import ACCENT, DARK, KICKER_COLOR, WHITE, add_logo  # noqa: E402
 
 W, H = 1080, 1920
-TOP = 170          # below the logo
-PIC_MAX_H = 1000   # the picture never takes more than this
-GAP = 70           # picture -> text
+# Instagram draws its own buttons over a Reel. Everything that matters stays inside this SAFE box:
+#   top 250 px: "Reels" title + camera icon;  right 140 px (from y ~800 down): like/comment/share/save;
+#   bottom 440 px: username, caption, song name.  The background still fills the whole screen.
+SAFE_X0, SAFE_X1 = 140, 940      # centred on the screen, clear of the right-side buttons
+SAFE_TOP, SAFE_BOTTOM = 250, 1480
+LOGO_AT = (SAFE_X0 - 20, SAFE_TOP - 10)   # top-left of the safe box, same on every Reel
+TOP = SAFE_TOP + 90                       # below the logo
+TEXT_W = SAFE_X1 - SAFE_X0
+PIC_MAX_W = TEXT_W
+GAP = 46                                  # picture -> text
 
 
 def picture_for(slide, spec, spec_dir):
@@ -32,16 +39,16 @@ def measure(blocks):
     for b in blocks:
         lines = b["text"].split("|")
         if b.get("style") == "big":
-            size = 150
-            while size > 80:
+            size = 120
+            while size > 70:
                 f = font("big", size)
-                if all(f.getlength(l.upper().lstrip("*")) <= W - 140 for l in lines):
+                if all(f.getlength(l.upper().lstrip("*")) <= TEXT_W for l in lines):
                     break
                 size -= 6
             lines, lh = [l.upper() for l in lines], int(size * 0.98)
         else:
-            f = font("kicker", 60) if b.get("style") == "kicker" else font("body", 62)
-            while any(f.getlength(l.lstrip("*")) > W - 120 for l in lines) and f.size > 36:
+            f = font("kicker", 52) if b.get("style") == "kicker" else font("body", 54)
+            while any(f.getlength(l.lstrip("*")) > TEXT_W for l in lines) and f.size > 34:
                 f = smaller(f)
             lh = int(f.size * 1.36)
         items.append((b, f, lines, lh))
@@ -61,17 +68,18 @@ def reel_frame(slide, spec, spec_dir):
     bg = ImageEnhance.Brightness(bg.crop((x, y, x + W, y + H)).filter(ImageFilter.GaussianBlur(45))).enhance(0.32)
     im = Image.blend(bg, Image.new("RGB", (W, H), DARK), 0.35)
 
+    items = measure(slide["blocks"])
+    gap = 26
+    text_h = sum(len(l) * lh for _, _, l, lh in items) + gap * (len(items) - 1)
+    cta_h = 80 if slide.get("cta") else 0
+    pic_max_h = SAFE_BOTTOM - TOP - GAP - text_h - cta_h
+
     # the picture itself, whole
-    s = min(W / src.width, PIC_MAX_H / src.height)
+    s = min(PIC_MAX_W / src.width, pic_max_h / src.height)
     pic = ImageEnhance.Brightness(src.resize((round(src.width * s), round(src.height * s)), Image.LANCZOS)).enhance(light)
     pic = pic.filter(ImageFilter.UnsharpMask(2, 50, 2))
-
-    items = measure(slide["blocks"])
-    gap = 34
-    text_h = sum(len(l) * lh for _, _, l, lh in items) + gap * (len(items) - 1)
-    room_bottom = H - (260 if slide.get("cta") else 170)
-    total = pic.height + GAP + text_h
-    y0 = max(TOP, (TOP + room_bottom - total) // 2)
+    total = pic.height + GAP + text_h + cta_h
+    y0 = TOP + max(0, (SAFE_BOTTOM - TOP - total) // 2)
     px = (W - pic.width) // 2
     shadow = Image.new("L", (W, H), 0)
     ImageDraw.Draw(shadow).rectangle((px, y0, px + pic.width, y0 + pic.height), fill=170)
@@ -91,6 +99,6 @@ def reel_frame(slide, spec, spec_dir):
         for i, l in enumerate(lines):
             d.text((W / 2, y + i * lh), l.lstrip("*"), font=f, fill=ACCENT if l.startswith("*") else color, anchor="ma")
         y += len(lines) * lh + gap
-    if slide.get("cta"):
-        ImageDraw.Draw(im).text((W / 2, H - 200), slide["cta"].upper(), font=font("label", 50), fill=ACCENT, anchor="ma")
-    return add_logo(im.convert("RGB"))
+    if slide.get("cta"):  # right under the text, still inside the safe box
+        ImageDraw.Draw(im).text((W / 2, y + 10), slide["cta"].upper(), font=font("label", 46), fill=ACCENT, anchor="ma")
+    return add_logo(im.convert("RGB"), LOGO_AT)

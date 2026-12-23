@@ -124,8 +124,19 @@ LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", 
 LOGO_POS = (22, 18)  # top-left, the same on every slide and every Reel (the user's rule)
 
 
-def add_logo(im):
-    """Stamp the transparent KARM PAATH watermark at the fixed top-left position."""
+def add_logo(im, pos=None):
+    """Stamp the transparent KARM PAATH watermark at the fixed top-left position (Reels: top-left of the safe area)."""
+    global LOGO_POS
+    saved = LOGO_POS
+    if pos:
+        LOGO_POS = pos
+    try:
+        return _add_logo(im)
+    finally:
+        LOGO_POS = saved
+
+
+def _add_logo(im):
     if not os.path.exists(LOGO):
         return im
     logo = Image.open(LOGO).convert("RGBA")
