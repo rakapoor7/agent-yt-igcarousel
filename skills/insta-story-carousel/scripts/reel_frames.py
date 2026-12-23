@@ -17,13 +17,15 @@ from common import font, grade, resolve, smaller  # noqa: E402
 from build_carousel import ACCENT, DARK, KICKER_COLOR, WHITE, add_logo  # noqa: E402
 
 W, H = 1080, 1920
-# Instagram draws its own buttons over a Reel. Everything that matters stays inside this SAFE box:
-#   top 250 px: "Reels" title + camera icon;  right 140 px (from y ~800 down): like/comment/share/save;
-#   bottom 440 px: username, caption, song name.  The background still fills the whole screen.
-SAFE_X0, SAFE_X1 = 140, 940      # centred on the screen, clear of the right-side buttons
-SAFE_TOP, SAFE_BOTTOM = 250, 1480
-LOGO_AT = (SAFE_X0 - 20, SAFE_TOP - 10)   # top-left of the safe box, same on every Reel
-TOP = SAFE_TOP + 90                       # below the logo
+# Instagram draws its own buttons over a Reel, and tall phones trim ~50 px off each side of the video.
+# Measured on the user's iPhone screenshots (video px): status bar + back arrow / "+" down to y ~230;
+# like/comment/share/save column from x ~915 and y ~1050 down; username + caption from y ~1700.
+# Everything that matters stays inside this SAFE box; the blurred background still fills the whole screen.
+SAFE_X0, SAFE_X1 = 150, 890      # clear of the side trim and the right-side buttons
+SAFE_TOP, SAFE_BOTTOM = 300, 1600
+CX = (SAFE_X0 + SAFE_X1) // 2    # content is centred in the safe box, a little left of the screen centre
+LOGO_AT = (SAFE_X0 - 20, SAFE_TOP - 15)   # top-left of the safe box, below the back arrow; same on every Reel
+TOP = SAFE_TOP + 110                      # below the logo
 TEXT_W = SAFE_X1 - SAFE_X0
 PIC_MAX_W = TEXT_W
 GAP = 46                                  # picture -> text
@@ -80,7 +82,7 @@ def reel_frame(slide, spec, spec_dir):
     pic = pic.filter(ImageFilter.UnsharpMask(2, 50, 2))
     total = pic.height + GAP + text_h + cta_h
     y0 = TOP + max(0, (SAFE_BOTTOM - TOP - total) // 2)
-    px = (W - pic.width) // 2
+    px = CX - pic.width // 2
     shadow = Image.new("L", (W, H), 0)
     ImageDraw.Draw(shadow).rectangle((px, y0, px + pic.width, y0 + pic.height), fill=170)
     im = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), im, shadow.filter(ImageFilter.GaussianBlur(30)))
@@ -93,12 +95,12 @@ def reel_frame(slide, spec, spec_dir):
         sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
         sd = ImageDraw.Draw(sh)
         for i, l in enumerate(lines):
-            sd.text((W / 2, y + i * lh + 3), l.lstrip("*"), font=f, fill=(0, 0, 0, 235), anchor="ma")
+            sd.text((CX, y + i * lh + 3), l.lstrip("*"), font=f, fill=(0, 0, 0, 235), anchor="ma")
         im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(7)))
         d = ImageDraw.Draw(im)
         for i, l in enumerate(lines):
-            d.text((W / 2, y + i * lh), l.lstrip("*"), font=f, fill=ACCENT if l.startswith("*") else color, anchor="ma")
+            d.text((CX, y + i * lh), l.lstrip("*"), font=f, fill=ACCENT if l.startswith("*") else color, anchor="ma")
         y += len(lines) * lh + gap
     if slide.get("cta"):  # right under the text, still inside the safe box
-        ImageDraw.Draw(im).text((W / 2, y + 10), slide["cta"].upper(), font=font("label", 46), fill=ACCENT, anchor="ma")
+        ImageDraw.Draw(im).text((CX, y + 10), slide["cta"].upper(), font=font("label", 46), fill=ACCENT, anchor="ma")
     return add_logo(im.convert("RGB"), LOGO_AT)
