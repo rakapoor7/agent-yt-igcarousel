@@ -1,0 +1,233 @@
+{
+  "source_video": "https://youtu.be/2awkPU5MnF0",
+  "language": "Hinglish (Hindi in Roman letters)",
+  "_note": "One complete exchange: we tell Krishna \"mera mann nahi lag raha\" and wait for the mood; Krishna answers with the sun, the river and the tree; action comes before motivation; get up and go. One video frame (1:00), Krishna talking to a listener.",
+  "slides": [
+    {
+      "type": "text",
+      "aida": "Attention",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.1,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Hum roz Krishna se kehte hain:"
+        },
+        {
+          "style": "big",
+          "text": "“Mera mann|*nahi lag raha.”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Krishna ka jawab seedha dil par lagega…"
+        }
+      ],
+      "swipe": "SWIPE"
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.95,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Kaam ho ya exercise, ek bahana:"
+        },
+        {
+          "style": "big",
+          "text": "“Mood hoga|*tab karunga.”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Tab Krishna ek sawaal poochte hain…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.05,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Krishna ka sawaal:"
+        },
+        {
+          "style": "big",
+          "text": "“Suraj mood se|*ugta to?”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "To kya duniya chal paati?"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.05,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Phir kaha, nadi ko dekho:"
+        },
+        {
+          "style": "big",
+          "text": "Patthar aaye.|*Wo ruki nahi.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Use samundar tak pahunchna hai."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.1,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Aur ped ko dekho:"
+        },
+        {
+          "style": "big",
+          "text": "Garmi. Baarish.|*Khada raha.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Kyunki use phal dena hai."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.2,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Krishna ki seekh:"
+        },
+        {
+          "style": "big",
+          "text": "Pehle kaam.|*Phir mann.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Chal pado, motivation khud aa jaayega."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Action",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.3,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "To kal jab mann na lage…"
+        },
+        {
+          "style": "big",
+          "text": "Bas uthkar|*chal do.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Suraj bhi roz yahi karta hai."
+        }
+      ],
+      "cta": "Save karo • Share karo"
+    }
+  ]
+}

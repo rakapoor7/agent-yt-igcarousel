@@ -2,6 +2,16 @@
 
 Newest first. One entry per run. Krishna pictures used are listed so they aren't repeated too often.
 
+## 2026-12-23 (daily run)
+- Row 5 https://youtu.be/2awkPU5MnF0 (Tattvira, "Positive socho"): 2 carousels, 7 slides each, silent Reels
+  - 11 "Positive Socho Nahi Kaha" (Arjun and the one question): https://drive.google.com/drive/folders/1f8_dxdOmUMgfvX3gZDi-1jt01xFAuvKk
+  - 12 "Mera Mann Nahi Lag Raha" (sun, river, tree): https://drive.google.com/drive/folders/1kEho5ocsKU-3jI7vIArKsHf9y9JDQszA
+- Row 6 https://youtu.be/8daTjjmO4Ok (Tattvira, calm like Shri Ram): 2 carousels, 7 slides each, silent Reels
+  - 13 "14 Saal Ka Vanvas" (Shri Ram's two roads): https://drive.google.com/drive/folders/1I7kL9mdbtrnZpTjaoKIwMUeUtrZHSTUo
+  - 14 "Shanti Ki Chaabi" (no reply, and 10 seconds): https://drive.google.com/drive/folders/1XZ84cefaFWMNTcfinqnRkAGuDaMSxqwU
+- Both videos are one still picture each, so 11/12 and 13/14 use different crops of the same frame.
+- Krishna pictures used: none (video frames only).
+
 ## 2026-12-22 (manual, row 4 remade in the new style)
 - Row 4 https://youtu.be/FRTpI2Gu1KA (Gaur Gopal Das, Gita in 7 minutes): 2 carousels, 7 slides each, logo, silent Reels
   - 09 "Ek Dushman Jaagta Hai" (alarm and the mind, Gita ch. 6): https://drive.google.com/drive/folders/11rZtFzQ4WmJL5sh452q_DLPMEfmq9Zrr

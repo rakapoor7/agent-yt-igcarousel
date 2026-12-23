@@ -1,0 +1,233 @@
+{
+  "source_video": "https://youtu.be/2awkPU5MnF0",
+  "language": "Hinglish (Hindi in Roman letters)",
+  "_note": "One complete story: Arjun breaks down at Kurukshetra; Krishna does not say \"think positive\", he listens, then asks one question (what is your duty right now?); the fear eases; lesson. One video frame (1:00), cropped to Krishna.",
+  "slides": [
+    {
+      "type": "text",
+      "aida": "Attention",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.05,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Arjun toot gaya. Par Krishna ne…"
+        },
+        {
+          "style": "big",
+          "text": "Nahi kaha:|*“Positive socho.”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "To phir kya kaha?"
+        }
+      ],
+      "swipe": "SWIPE"
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.9,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Kurukshetra. Yuddh shuru hone wala tha."
+        },
+        {
+          "style": "big",
+          "text": "Arjun|*kaanp raha tha.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Gala sookha. Aankhon mein aansu."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.85,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Usne apna dhanush neeche rakh diya…"
+        },
+        {
+          "style": "big",
+          "text": "Arjun|*darr gaya tha.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Krishna uske saamne khade the…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Krishna ne use galat nahi kaha."
+        },
+        {
+          "style": "big",
+          "text": "Pehle uski|*baat suni.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Uska darr samjha. Phir ek sawaal poocha…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.1,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Bas ek sawaal:"
+        },
+        {
+          "style": "big",
+          "text": "“Abhi tumhara|*farz kya hai?”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Result nahi. Kal nahi. Bas abhi."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.15,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Is sawaal ne soch badal di."
+        },
+        {
+          "style": "big",
+          "text": "Darr kam|*hone laga.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Kyunki dhyan result se hat gaya."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Action",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.25,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Agli baar jab darr lage…"
+        },
+        {
+          "style": "big",
+          "text": "Bas agla|*sahi kadam.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Khud se poochho: abhi kya karna hai?"
+        }
+      ],
+      "cta": "Save karo • Share karo"
+    }
+  ]
+}

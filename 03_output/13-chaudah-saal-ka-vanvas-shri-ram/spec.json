@@ -1,0 +1,233 @@
+{
+  "source_video": "https://youtu.be/8daTjjmO4Ok",
+  "language": "Hinglish (Hindi in Roman letters)",
+  "_note": "One complete story: Shri Ram loses the palace; two roads (fight in anger, or steady the mind); he picks the second; Mata Sita is taken; he does not sit quietly, he gathers allies and moves on; lesson: calm, not weak. One video frame (1:00), Krishna telling the Ramayana.",
+  "slides": [
+    {
+      "type": "text",
+      "aida": "Attention",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.1,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Shri Ram ka mahal chhoot gaya…"
+        },
+        {
+          "style": "big",
+          "text": "14 saal ka|*vanvas mila.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Koi aur hota, to toot jaata…"
+        }
+      ],
+      "swipe": "SWIPE"
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Shri Ram ke saamne do raaste:"
+        },
+        {
+          "style": "big",
+          "text": "Gussa karein|*ya sambhlein?",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Pehla raasta: apno se hi ladna…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.1,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Unhone doosra raasta chuna:"
+        },
+        {
+          "style": "big",
+          "text": "Apne mann ko|*sambhala.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Dukh tha. Par gusse mein faisla nahi."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.85,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Phir ek din Ravan aaya…"
+        },
+        {
+          "style": "big",
+          "text": "Mata Sita ka|*haran hua.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Kya Shri Ram tab bhi chup rahe?"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.05,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Nahi. Wo chup nahi baithe."
+        },
+        {
+          "style": "big",
+          "text": "Saathi jode.|*Aage badhe.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Dukh ko kamzori nahi banne diya."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.15,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Yahi Shri Ram ki seekh hai:"
+        },
+        {
+          "style": "big",
+          "text": "Shaant raho.|*Kamzor nahi.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Galat baat sehna shanti nahi hai."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Action",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.25,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Ab jab aapko gussa aaye…"
+        },
+        {
+          "style": "big",
+          "text": "Pehle saans lo.|*Phir faisla.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Halaat nahi, khud ko sambhalo."
+        }
+      ],
+      "cta": "Save karo • Share karo"
+    }
+  ]
+}

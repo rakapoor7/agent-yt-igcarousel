@@ -1,0 +1,233 @@
+{
+  "source_video": "https://youtu.be/8daTjjmO4Ok",
+  "language": "Hinglish (Hindi in Roman letters)",
+  "_note": "One complete story: a message is read but not answered, the mind makes up a story, an argument follows; Krishna asks if peace is that weak; you gave others the key; how to take it back (wait 10 seconds); keep the key. One video frame (1:00), cropped to Krishna.",
+  "slides": [
+    {
+      "type": "text",
+      "aida": "Attention",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.05,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Kisi ne aapka message padha…"
+        },
+        {
+          "style": "big",
+          "text": "Par reply|*nahi aaya.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Aur aapka poora din kharab…"
+        }
+      ],
+      "swipe": "SWIPE"
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.95,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Mann ne kahani bana li:"
+        },
+        {
+          "style": "big",
+          "text": "“Meri koi|*value nahi.”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Phir kisi ne aapki baat kaat di…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.85,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Ab use galat saabit karna tha."
+        },
+        {
+          "style": "big",
+          "text": "Gussa. Bahas.|*Tension.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Tab Krishna ek sawaal poochte hain…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.05,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Krishna ka sawaal:"
+        },
+        {
+          "style": "big",
+          "text": "“Shanti itni|*kamzor hai?”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "“Ki koi bhi shabdon se chheen le?”"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.1,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Krishna samjhate hain:"
+        },
+        {
+          "style": "big",
+          "text": "Chaabi doosron|*ko de di.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Apne mann ki chaabi. Ab wapas lo…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.15,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Kaise? Agli baar gussa aaye to…"
+        },
+        {
+          "style": "big",
+          "text": "Bas 10 second|*ruko.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Saans lo. Socho: jawab zaroori hai?"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Action",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.25,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Har baat ka jawab zaroori nahi."
+        },
+        {
+          "style": "big",
+          "text": "Apni chaabi|*apne paas.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Apni shanti kisi ke haath mat do."
+        }
+      ],
+      "cta": "Save karo • Share karo"
+    }
+  ]
+}
