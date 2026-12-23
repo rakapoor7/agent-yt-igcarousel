@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
-"""Voiceover Reel: a calm narrator voice (ElevenLabs) reads <folder>/voiceover.json, word-by-word subtitles
-light up in gold as each word is spoken, the story's whole picture breathes in slowly, flute + tanpura play softly
-underneath. Writes <folder>/ig/reel.mp4 (music included, so it can be posted automatically).
+"""Voiceover Reel: a calm narrator voice (ElevenLabs, "Viraj") reads <folder>/voiceover.json. There is NO fixed text
+on screen: each subtitle word POPS IN at the moment it is spoken (gold while it is being said, then white); when a
+phrase ends it clears and the next phrase builds up. The picture is shown whole and slowly grows; flute + tanpura
+play softly underneath. Writes <folder>/ig/reel.mp4 (music included, so it can be posted automatically).
 
   python voice_reel.py 03_output/09-some-slug [--regen]
 
-- voiceover.json: {"segments": [{"hi": <Devanagari, read by the voice, never shown>,
-                                  "roman": <Roman Hinglish subtitle, SAME number of words>}, ...]}, one per slide.
+- voiceover.json: {"picture": <path, optional; else spec.json's reel_art>, "trim": [l,t,r,b] optional,
+                   "cta": <end text, optional>,
+                   "segments": [{"hi": <Devanagari, read by the voice, never shown>,
+                                 "roman": <Roman Hinglish subtitle, SAME number of words>,
+                                 "picture": <optional: switch picture from here>}, ...]}
+- Story rule (the user's): a DIVINE story (Krishna, Arjun, Kurukshetra, the Gita) carries the lesson, not an everyday
+  example; Krishna speaks only real Gita teachings; the last line may speak to the viewer.
 - The voice audio + word timings are cached in <folder>/ig/voice/ (seg01.mp3, seg01.json ...), so rebuilding the
   video never spends ElevenLabs credits again. --regen makes them afresh.
 - The API key is a network secret injected by the proxy for api.elevenlabs.io (header xi-api-key): never in code.
@@ -21,7 +27,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from common import font, grade  # noqa: E402
 from build_carousel import ACCENT, DARK, WHITE, add_logo  # noqa: E402
-from reel_frames import CX, LOGO_AT, SAFE_BOTTOM, TEXT_W, TOP, measure, picture_for  # noqa: E402
+from common import resolve  # noqa: E402
+from reel_frames import CX, LOGO_AT, SAFE_BOTTOM, TEXT_W, TOP  # noqa: E402
 from make_reel import krishna_music  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
@@ -30,9 +37,11 @@ MODEL = "eleven_multilingual_v2"
 SETTINGS = {"stability": 0.6, "similarity_boost": 0.8, "style": 0.15, "use_speaker_boost": True, "speed": 1.05}
 PAUSE = 0.35       # silence between slides
 TAIL = 2.6         # after the last word: music + call to action
-PIC_W = W - 120    # the picture sits above the right-side buttons, so it may use the full width (minus phone trim)
-SUB_SIZE = 64
+SUB_SIZE = 92      # big, bold subtitle words (Anton, upper case)
+SUB_LH = 104
 SUB_LINES = 2
+SUB_TOP = SAFE_BOTTOM - SUB_LINES * SUB_LH - 10   # subtitles live at the bottom of the safe area
+POP = 0.16         # seconds a word takes to pop in
 
 
 # ---------------------------------------------------------------- voice
@@ -86,184 +95,165 @@ def duration(mp3):
 
 
 # ---------------------------------------------------------------- picture
-def base_layer(slide, spec, spec_dir):
-    """Blurred full-screen background + the picture (whole) + the slide's headline, laid out in the safe area.
-    Returns (background, picture, picture_box, headline_layer, subtitle_top)."""
-    src = grade(Image.open(picture_for(slide, spec, spec_dir)).convert("RGB"), "warm", 0.15)
-    l, t, r, b = slide.get("reel_trim") or spec.get("reel_trim") or (0, 0, 0, 0)
+def background(path, trim):
+    src = grade(Image.open(path).convert("RGB"), "warm", 0.12)
+    l, t, r, b = trim or (0, 0, 0, 0)
     src = src.crop((l, t, src.width - r, src.height - b))
     s = max(W / src.width, H / src.height)
     bg = src.resize((int(src.width * s) + 1, int(src.height * s) + 1), Image.LANCZOS)
     x, y = (bg.width - W) // 2, (bg.height - H) // 2
-    bg = ImageEnhance.Brightness(bg.crop((x, y, x + W, y + H)).filter(ImageFilter.GaussianBlur(45))).enhance(0.32)
+    bg = ImageEnhance.Brightness(bg.crop((x, y, x + W, y + H)).filter(ImageFilter.GaussianBlur(45))).enhance(0.30)
     bg = add_logo(Image.blend(bg, Image.new("RGB", (W, H), DARK), 0.35), LOGO_AT)
-
-    heads = [blk for blk in slide["blocks"] if blk.get("style") == "big"]
-    items = measure(heads)
-    head_h = sum(len(li) * lh for _, _, li, lh in items)
-    sub_h = int(SUB_SIZE * 1.4) * SUB_LINES
-    pic_max_h = SAFE_BOTTOM - TOP - 40 - head_h - 50 - sub_h
-    sc = min(PIC_W / src.width, pic_max_h / src.height)
+    # the picture: whole, as big as fits between the logo and the subtitles
+    box_h = SUB_TOP - 40 - TOP
+    sc = min((W - 160) / src.width, box_h / src.height)
     pic = src.resize((round(src.width * sc), round(src.height * sc)), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2, 50, 2))
-    total = pic.height + 40 + head_h + 50 + sub_h
-    y0 = TOP + max(0, (SAFE_BOTTOM - TOP - total) // 2)
-    px = CX - pic.width // 2 if pic.width <= TEXT_W else (W - pic.width) // 2
-    box = (px, y0, pic.width, pic.height)
-
-    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    y = y0 + pic.height + 40
-    for _, f, lines, lh in items:
-        sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
-        for i, ln in enumerate(lines):
-            sd.text((CX, y + i * lh + 3), ln.lstrip("*"), font=f, fill=(0, 0, 0, 235), anchor="ma")
-        layer.alpha_composite(sh.filter(ImageFilter.GaussianBlur(7)))
-        d = ImageDraw.Draw(layer)
-        for i, ln in enumerate(lines):
-            d.text((CX, y + i * lh), ln.lstrip("*"), font=f, fill=ACCENT if ln.startswith("*") else WHITE, anchor="ma")
-        y += len(lines) * lh
-    return bg, pic, box, layer, y + 50
+    cx = CX if pic.width <= TEXT_W else W // 2
+    return bg, pic, (cx, TOP + (box_h - pic.height) // 2 + pic.height // 2)
 
 
-def chunks(words):
-    """Group subtitle words into short phrases (<= 2 lines), breaking after punctuation."""
-    f = font("body", SUB_SIZE)
+def phrases(words):
+    """Split the subtitle words into short phrases (at most 2 lines), breaking after punctuation."""
+    f = font("big", SUB_SIZE)
     out, cur = [], []
     for i, w in enumerate(words):
         trial = cur + [i]
-        lines = wrap([words[j] for j in trial], f)
-        if cur and len(lines) > SUB_LINES:
+        if cur and len(layout([words[j] for j in trial], f)) > SUB_LINES:
             out.append(cur); trial = [i]
         cur = trial
-        if re.search(r"[.?!:]$|\.\.\.$", w) and len(cur) >= 3:
+        if re.search(r"[.?!:,]$", w) and len(cur) >= 3:
             out.append(cur); cur = []
     if cur:
         out.append(cur)
     return out
 
 
-def wrap(ws, f):
-    lines, line = [], ""
+def layout(ws, f):
+    """Lines of words that fit the safe width."""
+    lines, line = [], []
     for w in ws:
-        t = (line + " " + w).strip()
+        t = " ".join(line + [w]).upper()
         if line and f.getlength(t) > TEXT_W:
-            lines.append(line); line = w
+            lines.append(line); line = [w]
         else:
-            line = t
+            line.append(w)
     return lines + ([line] if line else [])
 
 
-def draw_subs(im, words, idx_list, cur, top):
-    """Draw one phrase; words already spoken white, the current word gold, the next ones faded."""
-    f = font("body", SUB_SIZE)
-    lh = int(SUB_SIZE * 1.4)
-    d = ImageDraw.Draw(im)
-    lines, line = [], []
-    for j in idx_list:
-        t = " ".join(words[k] for k in line + [j])
-        if line and f.getlength(t) > TEXT_W:
-            lines.append(line); line = [j]
-        else:
-            line.append(j)
-    lines.append(line)
+def word_tile(word, col, f):
+    """One word as a small RGBA image with a soft shadow and outline (so it can be scaled for the pop)."""
+    w = int(f.getlength(word)) + 40
+    tile = Image.new("RGBA", (w, SUB_LH + 40), (0, 0, 0, 0))
+    sh = Image.new("RGBA", tile.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).text((20, 24), word, font=f, fill=(0, 0, 0, 220))
+    tile.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6)))
+    ImageDraw.Draw(tile).text((20, 18), word, font=f, fill=col, stroke_width=3, stroke_fill=(0, 0, 0))
+    return tile
+
+
+def draw_phrase(im, words, group, wts, tt, f):
+    """Words of the phrase appear one by one, each at the moment it is spoken, in its final place."""
+    lines = layout([words[k] for k in group], f)
+    sp = f.getlength(" ")
+    y0 = SUB_TOP + (SUB_LINES - len(lines)) * SUB_LH // 2
+    k = group[0]
     for n, ln in enumerate(lines):
-        txt = " ".join(words[k] for k in ln)
-        x = CX - f.getlength(txt) / 2
-        y = top + n * lh
-        for k in ln:
-            col = ACCENT if k == cur else (WHITE if cur is not None and k < cur else (200, 196, 188))
-            d.text((x, y), words[k], font=f, fill=col, stroke_width=4, stroke_fill=(0, 0, 0))
-            x += f.getlength(words[k] + " ")
+        ups = [w.upper() for w in ln]
+        x = CX - (sum(f.getlength(u) for u in ups) + sp * (len(ups) - 1)) / 2
+        for u in ups:
+            start, end = wts[k]
+            if tt >= start:
+                speaking = tt <= end + 0.05
+                tile = word_tile(u, ACCENT if speaking else WHITE, f)
+                a = min(1.0, (tt - start) / POP)
+                z = 1.28 - 0.28 * (1 - (1 - a) ** 3)  # pops from 128% down to 100%
+                if z != 1:
+                    tile = tile.resize((int(tile.width * z), int(tile.height * z)), Image.BILINEAR)
+                if a < 1:
+                    tile.putalpha(tile.getchannel("A").point(lambda v: int(v * min(1, a * 2.5))))
+                cx, cy = x + f.getlength(u) / 2, y0 + n * SUB_LH + SUB_LH / 2
+                im.alpha_composite(tile, (int(cx - tile.width / 2), int(cy - tile.height / 2 + 6)))
+            x += f.getlength(u) + sp
+            k += 1
 
 
 # ---------------------------------------------------------------- main
 def main(folder, regen=False):
     folder = os.path.abspath(folder)
-    spec = json.load(open(os.path.join(folder, "spec.json"), encoding="utf-8"))
+    spec_p = os.path.join(folder, "spec.json")
+    spec = json.load(open(spec_p, encoding="utf-8")) if os.path.exists(spec_p) else {}
     vo = json.load(open(os.path.join(folder, "voiceover.json"), encoding="utf-8"))
     segs = vo["segments"]
-    if len(segs) != len(spec["slides"]):
-        sys.exit(f"voiceover.json has {len(segs)} segments but the story has {len(spec['slides'])} slides")
     vdir = os.path.join(folder, "ig", "voice"); os.makedirs(vdir, exist_ok=True)
 
-    timeline, t = [], 0.4  # (slide_index, start, end, words, word_times)
-    parts = []
+    timeline, parts, t = [], [], 0.5  # (start, end, words, word_times, picture)
+    pic_path = vo.get("picture") or spec.get("reel_art")
     for i, sg in enumerate(segs):
         mp3, js = os.path.join(vdir, f"seg{i + 1:02d}.mp3"), os.path.join(vdir, f"seg{i + 1:02d}.json")
-        if regen or not os.path.exists(mp3) or json.load(open(js)).get("_text") != sg["hi"]:
+        if regen or not os.path.exists(js) or json.load(open(js)).get("_text") != sg["hi"]:
             tts(sg["hi"], segs[i - 1]["hi"] if i else None, segs[i + 1]["hi"] if i + 1 < len(segs) else None, mp3, js)
             a = json.load(open(js)); a["_text"] = sg["hi"]; json.dump(a, open(js, "w"), ensure_ascii=False)
         wt = word_times(json.load(open(js)))
         words = sg["roman"].split()
         dur = duration(mp3)
-        if len(wt) != len(words):  # never wrong timing: spread the words evenly instead
-            print(f"slide {i + 1}: {len(words)} subtitle words vs {len(wt)} spoken; spreading evenly")
+        if len(wt) != len(words):  # never show a word at the wrong time: spread evenly instead, and say so
+            print(f"segment {i + 1}: {len(words)} subtitle words vs {len(wt)} spoken; spreading evenly")
             step = dur / len(words); wt = [[k * step, (k + 1) * step] for k in range(len(words))]
-        timeline.append((i, t, t + dur, words, [(t + s, t + e) for s, e in wt]))
+        pic_path = sg.get("picture") or pic_path
+        timeline.append((t, t + dur, words, [(t + s, t + e) for s, e in wt], pic_path))
         parts.append((mp3, t))
         t += dur + PAUSE
     total = t - PAUSE + TAIL
 
     tmp = tempfile.mkdtemp()
-    # audio: voice parts placed on the timeline + soft flute/tanpura under them
     music = os.path.join(tmp, "m.wav"); krishna_music(total + 0.5, music)
     inputs, filt = ["-i", music], []
     for k, (mp3, start) in enumerate(parts, 1):
         inputs += ["-i", mp3]
         filt.append(f"[{k}:a]adelay={int(start * 1000)}|{int(start * 1000)},aformat=channel_layouts=stereo[v{k}]")
-    vmix = "".join(f"[v{k}]" for k in range(1, len(parts) + 1))
-    filt.append(f"{vmix}amix=inputs={len(parts)}:normalize=0,volume=1.6[voice]")
+    filt.append("".join(f"[v{k}]" for k in range(1, len(parts) + 1)) + f"amix=inputs={len(parts)}:normalize=0,volume=1.6[voice]")
     filt.append(f"[0:a]volume=0.13,afade=t=out:st={total - 2:.2f}:d=2[bed]")
     filt.append("[voice][bed]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]")
     audio = os.path.join(tmp, "a.m4a")
     subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(filt), "-map", "[a]",
                     "-t", f"{total:.2f}", "-c:a", "aac", "-b:a", "160k", audio], check=True)
 
-    # video
-    layers = [base_layer(sl, spec, folder) for sl in spec["slides"]]
-    cta = spec["slides"][-1].get("cta", "Save karo • Share karo")
+    trim = vo.get("trim") or spec.get("reel_trim")
+    looks = {p: background(resolve(p, folder), trim) for p in {tl[4] for tl in timeline}}
+    groups = [phrases(tl[2]) for tl in timeline]
+    f = font("big", SUB_SIZE)
+    cta = vo.get("cta") or "Follow karo • Share karo"
+    out = os.path.join(folder, "ig", "reel.mp4")
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                             "-r", str(FPS), "-i", "-", "-i", audio, "-c:v", "libx264", "-preset", "medium", "-crf", "21",
-                            "-pix_fmt", "yuv420p", "-c:a", "copy", "-shortest", "-movflags", "+faststart",
-                            os.path.join(folder, "ig", "reel.mp4")], stdin=subprocess.PIPE)
-    starts = [tl[1] for tl in timeline]
-    phrase_cache = {}
-
-    def frame(tt):
-        i = max(0, sum(1 for s in starts if s <= tt) - 1)
-        si, s0, s1, words, wts = timeline[i]
-        nxt = starts[i + 1] if i + 1 < len(starts) else total
-        bg, pic, (px, py, pw, ph), layer, sub_top = layers[i]
-        z = 1 + 0.045 * min(1, max(0, (tt - s0) / max(0.1, nxt - s0)))  # the whole picture slowly grows
-        p = pic.resize((int(pw * z), int(ph * z)), Image.BILINEAR)
-        im = bg.copy()
-        im.paste(p, (px - (p.width - pw) // 2, py - (p.height - ph) // 2))
-        im = im.convert("RGBA"); im.alpha_composite(layer); im = im.convert("RGB")
-        if i not in phrase_cache:
-            phrase_cache[i] = chunks(words)
-        cur = None
-        for k, (a, b) in enumerate(wts):
-            if a <= tt:
-                cur = k
-        if i == len(timeline) - 1 and tt > s1 + 0.3:  # voice finished: call to action
-            ImageDraw.Draw(im).text((CX, sub_top + 20), cta.upper(), font=font("label", 54), fill=ACCENT, anchor="ma")
-        else:
-            group = next((g for g in phrase_cache[i] if cur is not None and cur in g), phrase_cache[i][0])
-            if tt >= s0 - 0.1:
-                draw_subs(im, words, group, cur, sub_top)
-        return im
-
-    last = None  # last frame of the previous slide, for a soft cross-fade into the next one
+                            "-pix_fmt", "yuv420p", "-c:a", "copy", "-shortest", "-movflags", "+faststart", out],
+                           stdin=subprocess.PIPE)
     for n in range(int(total * FPS)):
         tt = n / FPS
-        fr = frame(tt)
-        i = max(0, sum(1 for s in starts if s <= tt) - 1)
-        if i > 0 and tt - starts[i] < 0.5 and last is not None:
-            fr = Image.blend(last, fr, (tt - starts[i]) / 0.5)
-        elif i + 1 >= len(starts) or tt < starts[i + 1] - 1 / FPS:
-            last = fr
-        enc.stdin.write(fr.tobytes())
+        i = max(0, sum(1 for tl in timeline if tl[0] <= tt) - 1)
+        s0, s1, words, wts, pp = timeline[i]
+        bg, pic, (cx, cy) = looks[pp]
+        z = 1 + 0.07 * tt / total  # the whole picture slowly grows through the Reel
+        p = pic.resize((int(pic.width * z), int(pic.height * z)), Image.BILINEAR)
+        im = bg.copy(); im.paste(p, (int(cx - p.width / 2), int(cy - p.height / 2)))
+        im = im.convert("RGBA")
+        if i == len(timeline) - 1 and tt > s1 + 0.4:  # the voice has finished: call to action
+            a = min(1, (tt - s1 - 0.4) / 0.4)
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(lay).text((CX, SUB_TOP + 40), cta.upper(), font=font("big", 70), fill=ACCENT + (int(255 * a),),
+                                     anchor="ma", stroke_width=3, stroke_fill=(0, 0, 0, int(255 * a)))
+            im.alpha_composite(lay)
+        else:
+            # the phrase holding the latest spoken word; it clears 0.6 s after its last word if nothing follows
+            spoken = [k for k, (a, b) in enumerate(wts) if a <= tt]
+            if spoken:
+                g = next(g for g in groups[i] if spoken[-1] in g)
+                nxt_start = wts[g[-1] + 1][0] if g[-1] + 1 < len(wts) else s1 + 10
+                if not (spoken[-1] == g[-1] and tt > wts[g[-1]][1] + 0.6 and tt < nxt_start):
+                    draw_phrase(im, words, g, wts, tt, f)
+        enc.stdin.write(im.convert("RGB").tobytes())
     enc.stdin.close(); enc.wait()
-    print(os.path.join(folder, "ig", "reel.mp4"), f"{total:.1f}s", "voice: Viraj + flute bed")
+    print(out, f"{total:.1f}s", "voice: Viraj, word-by-word pop subtitles, flute bed")
 
 
 if __name__ == "__main__":

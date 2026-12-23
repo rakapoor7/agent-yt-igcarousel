@@ -44,6 +44,11 @@ caption in the sheet). The user adds a song from Instagram's library and posts t
   stay in the safe area, clear of Instagram's top bar, right-side buttons and bottom caption; the background fills the screen.
   Frames stay long enough for a 30-60 viewer to read them (~6 s each, timed by word count).
 
+- **Voiceover Reels** (`voice_reel.py`, voice "Viraj" on ElevenLabs): the story must be **divine** (Krishna, Arjun,
+  Kurukshetra, the Gita), never an everyday example like an alarm clock; modern life only in the last line, for the viewer.
+  No fixed text on screen: each subtitle word **pops in when it is spoken**, the phrase clears, the next one builds.
+  ~80-95 words, ~55 s. Krishna speaks only real Gita verses.
+
 ## Cloud notes
 - YouTube downloads may be blocked by this environment's network. If so, ask the user
   to add the video file (or its transcript) to the repo instead.
