@@ -60,7 +60,9 @@ A scheduled cloud session runs this every morning around 9 a.m. India time (IST)
        The KARM PAATH logo is stamped on every slide automatically (top-left, same place on every image and Reel).
 4. Commit everything (carousels, `ig/` JPEGs, transcripts, log; video files are git-ignored) and push to `main`.
    **Only after the push succeeds**, add one row per new carousel to the sheet tab `Post queue`
-   (A folder name, B Drive link, C `queued`, F `queued`; see `POSTING.md` for all columns). The posting runs (see `POSTING.md`) post them. If the push fails,
+   (A folder name, B Drive link, C `queued`, F `queued` — but **every second new story is Reel-only**: C `skip (Reel only)`,
+   F `queued`, and its Reel is made with `make_reel.py <folder> --music` so it has flute music; keep about half the
+   unposted stories of each kind; see `POSTING.md` for all columns). The posting runs (see `POSTING.md`) post them. If the push fails,
    add the rows with status `needs push` instead and say so in the summary.
 5. End with a short summary: which rows you did, carousel titles, Drive links, and anything skipped and why.
 

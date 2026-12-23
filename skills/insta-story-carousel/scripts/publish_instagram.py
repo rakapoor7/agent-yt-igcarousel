@@ -118,40 +118,54 @@ def wait_ready(cid, what):
 
 
 def publish_reel(folder, dry):
-    """Post <folder>/ig/reel.mp4 (made by make_reel.py) as a Reel, with the same caption; also shown in the feed."""
+    """Post <folder>/ig/reel.mp4 (made by make_reel.py --music) as a Reel, also shown in the feed.
+    Same safety as carousels: retries, image-link fallback, and a duplicate check on the account first."""
     if os.path.exists(os.path.join(folder, "ig_reel.json")):
         sys.exit(f"{folder}: Reel already posted (ig_reel.json exists); not posting twice")
     mp4 = os.path.join(folder, "ig", "reel.mp4")
     if not os.path.exists(mp4):
-        sys.exit("make the Reel first (make_reel.py), then commit and push ig/reel.mp4")
+        sys.exit("make the Reel first (make_reel.py --music), then commit and push ig/reel.mp4")
     rel = os.path.relpath(os.path.abspath(folder), os.path.abspath(os.path.join(os.path.dirname(__file__), "../../..")))
-    url = f"{RAW}/{urllib.parse.quote(rel)}/ig/reel.mp4"
-    code = subprocess.run(["curl", "-sS", "-o", "/dev/null", "-w", "%{http_code}", "-m", "60", url],
-                          capture_output=True, text=True).stdout
-    if code != "200":
-        sys.exit(f"Reel video not public yet ({code}): {url}  (commit and push it first)")
+    good = [u for u in (f"{b}/{urllib.parse.quote(rel)}/ig/reel.mp4" for b in bases())
+            if subprocess.run(["curl", "-sS", "-o", "/dev/null", "-w", "%{http_code}", "-m", "60", u],
+                              capture_output=True, text=True).stdout == "200"]
+    if not good:
+        sys.exit("Reel video not public on GitHub yet (commit and push it first)")
     cap = caption_text(folder)
     acct = call("GET", IG_USER, {"fields": "username"})
-    print(f"account: @{acct.get('username')}  reel: {url}  caption: {len(cap)} chars")
+    print(f"account: @{acct.get('username')}  reel: {good[0]}  caption: {len(cap)} chars")
     if dry:
-        print("dry run: nothing posted")
+        print("dry run: nothing posted;", "duplicate already on account" if already_posted(cap) else "no duplicate")
         return
-    cid = call("POST", f"{IG_USER}/media", {"media_type": "REELS", "video_url": url, "caption": cap,
-                                             "share_to_feed": "true"})["id"]
-    for _ in range(60):  # video processing takes longer than images
-        st = call("GET", cid, {"fields": "status_code,status"})
-        if st.get("status_code") == "FINISHED":
-            break
-        if st.get("status_code") in ("ERROR", "EXPIRED"):
-            sys.exit(f"Instagram could not process the Reel: {st.get('status')}")
-        time.sleep(10)
-    else:
-        sys.exit("Instagram took too long to process the Reel")
-    media = call("POST", f"{IG_USER}/media_publish", {"creation_id": cid})["id"]
-    link = call("GET", media, {"fields": "permalink"}).get("permalink", "")
-    json.dump({"media_id": media, "permalink": link, "posted_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
-              open(os.path.join(folder, "ig_reel.json"), "w"), indent=2)
-    print(link)
+    last = None
+    for attempt in range(3):
+        dup = already_posted(cap)
+        if dup:
+            print("already on Instagram (not posting again):", dup[1])
+            return record(folder, *dup, name="ig_reel.json")
+        try:
+            cid = call("POST", f"{IG_USER}/media", {"media_type": "REELS", "video_url": good[attempt % len(good)],
+                                                     "caption": cap, "share_to_feed": "true"})["id"]
+            for _ in range(60):  # video processing takes longer than images
+                st = call("GET", cid, {"fields": "status_code,status"})
+                if st.get("status_code") == "FINISHED":
+                    break
+                if st.get("status_code") in ("ERROR", "EXPIRED"):
+                    raise IGError(f"Instagram could not process the Reel: {st.get('status')}")
+                time.sleep(10)
+            else:
+                raise IGError("Instagram took too long to process the Reel")
+            media = call("POST", f"{IG_USER}/media_publish", {"creation_id": cid})["id"]
+            link = call("GET", media, {"fields": "permalink"}).get("permalink", "")
+            return record(folder, media, link, name="ig_reel.json")
+        except IGError as e:
+            last = e
+            print(f"upload attempt {attempt + 1} failed: {e}. Starting a fresh upload in 60s.", flush=True)
+            time.sleep(60)
+    dup = already_posted(cap)
+    if dup:
+        return record(folder, *dup, name="ig_reel.json")
+    sys.exit(f"NOT POSTED after 3 full attempts. Last Instagram error: {last}")
 
 
 def already_posted(cap):
@@ -174,9 +188,9 @@ def bases():
     return ([RAW.replace("/main", "/" + sha)] if sha else []) + [RAW]
 
 
-def record(folder, media, link):
+def record(folder, media, link, name="ig_post.json"):
     json.dump({"media_id": media, "permalink": link, "posted_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
-              open(os.path.join(folder, "ig_post.json"), "w"), indent=2)
+              open(os.path.join(folder, name), "w"), indent=2)
     print(link)
 
 

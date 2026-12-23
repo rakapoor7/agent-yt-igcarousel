@@ -5,7 +5,13 @@ Scheduled cloud sessions run this twice a day. Nobody is watching: work alone an
 - **Evening run (about 8:45 p.m. IST): Reel, made ready for the user. Never post a Reel yourself.**
   The user adds a song from Instagram's music library in the app (the API can't), so they post Reels by hand.
   See "Evening Reel run" below.
-- **Afternoon run (about 1:15 p.m. IST): carousel catch-up.** If no carousel was posted today (IST), post it now.
+- **Afternoon run (about 1:15 p.m. IST): (1) carousel catch-up, then (2) the automatic lunch Reel.**
+  (1) If no carousel was posted today (IST), post it now. (2) Post ONE Reel-only story as a Reel (see below).
+
+**Two kinds of stories in the queue (3 posts a day: 1 carousel + 2 Reels):**
+- **Carousel story:** C `queued` → morning carousel; later F → the evening Reel the user posts by hand with a song.
+- **Reel-only story:** C `skip (Reel only)` → never a carousel. Its `ig/reel.mp4` has flute music built in
+  (`make_reel.py --music`) and the afternoon run posts it automatically with `publish_instagram.py publish-reel`.
 The run's prompt says which one it is.
 
 **Goal: one carousel every day, never the same story twice.** If today's column E has no date of today (IST) yet,
@@ -55,8 +61,16 @@ If today's carousel is already posted, the catch-up runs post nothing.
    the sheet is the record of what was posted.
 8. End with a one-line summary: what was posted and its link, or why nothing was.
 
+## Afternoon lunch Reel (automatic)
+1. Take the first row whose C starts with `skip` and whose F is `queued` or starts with `ERROR`. None → "no lunch Reel".
+2. If any row's H already shows a lunch Reel posted today (IST) (note "lunch"), post nothing: one lunch Reel a day.
+3. Set F `posting`, run `$PY -I skills/insta-story-carousel/scripts/publish_instagram.py publish-reel 03_output/<folder>`.
+   Same retries, error fixes and duplicate guard as carousels. Never post another row in the same run.
+4. Success: F `posted`, G the Instagram link, H the IST time, I add "lunch Reel (auto)". Failure: F `ERROR: <msg>`;
+   the next afternoon retries it.
+
 ## Evening Reel run (no posting)
-1. `git pull`. Take the first row whose F is `queued` **and** whose C is `posted`. None → summary "no Reel today".
+1. `git pull`. Take the first row whose F is `queued` **and** whose C is `posted` (carousel stories only). None → summary "no Reel today".
 2. Check `03_output/<folder>/ig/reel.mp4` is on GitHub: `curl -sI` the raw URL
    `https://raw.githubusercontent.com/rakapoor7/agent-yt-igcarousel/<commit sha of main>/03_output/<folder>/ig/reel.mp4`
    (use the commit sha, not `main`, so a cached 404 can't happen). Not 200 → F `ERROR: reel not on GitHub`, stop.
@@ -66,5 +80,5 @@ If today's carousel is already posted, the catch-up runs post nothing.
    gaana lagao > caption sheet (Post queue, column J) se copy karo > Share."
 
 ## Guardrails
-- One post per run, never more. Never publish a Reel (the user adds music and posts it). Never post a row that isn't `queued` (or `ERROR…`, for a retry). Never delete or edit Instagram posts.
+- One post per run, never more. Never publish a Reel in the evening (the user adds music and posts it); only the afternoon run publishes Reel-only stories. Never post a row that isn't `queued` (or `ERROR…`, for a retry). Never delete or edit Instagram posts.
 - Never change the `Sheet1` tab. Only touch the one `Post queue` row you are posting.
