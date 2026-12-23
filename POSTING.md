@@ -5,7 +5,12 @@ Scheduled cloud sessions run this twice a day. Nobody is watching: work alone an
 - **Evening run (about 8:45 p.m. IST): Reel, made ready for the user. Never post a Reel yourself.**
   The user adds a song from Instagram's music library in the app (the API can't), so they post Reels by hand.
   See "Evening Reel run" below.
+- **Afternoon run (about 1:15 p.m. IST): carousel catch-up.** If no carousel was posted today (IST), post it now.
 The run's prompt says which one it is.
+
+**Goal: one carousel every day, never the same story twice.** If today's column E has no date of today (IST) yet,
+the afternoon run posts the carousel, and the evening run does it too (before its Reel step) if the afternoon also failed.
+If today's carousel is already posted, the catch-up runs post nothing.
 
 ## Where things are
 - **Queue:** sheet "yt-to-igcarousel" (id `13webx9sr5NZX--GPqtCkWFhFayAww4CgEQp3BU1ak0o`), tab `Post queue`.
@@ -19,7 +24,8 @@ The run's prompt says which one it is.
 ## Steps
 1. `git pull` on main (the repo is public, so cloning needs no login). Set up python:
    `bash skills/insta-story-carousel/scripts/setup.sh` and use the python it prints as `PY`.
-2. Read `Post queue!A2:J500`.
+2. Read `Post queue!A2:J500`. **Catch-up runs (afternoon, and the carousel part of the evening run):** if any row's
+   column E starts with today's date (IST), a carousel already went up today: do nothing for carousels.
    - **Carousel run:** take the first row (top to bottom) whose column C is `queued` **or starts with `ERROR`**
      (a failed post is retried the next morning, so no story is skipped).
    - **Reel run:** see "Evening Reel run" below instead of steps 3–7.
@@ -33,7 +39,18 @@ The run's prompt says which one it is.
    (if `ig/reel.mp4` is missing, make it first with `scripts/make_reel.py <folder>`, but then it isn't public on
    GitHub: mark the Reel `ERROR: reel not pushed` and stop). Both refuse if the files aren't public on GitHub yet.
 6. On success: status `posted`, the printed link, and the time in IST (`YYYY-MM-DD HH:MM`) in that item's columns.
-   On failure: status `ERROR: <short reason>` and stop (don't try the next row in the same run).
+   The script already retries each Instagram call 5 times, restarts the whole upload up to 3 times, switches image
+   links if Instagram can't fetch them, and checks @karmpaath before every attempt so it never posts twice.
+   **If it still prints `NOT POSTED`, read Instagram's error message in the output and fix what you can, then run
+   publish again (at most 2 more runs in this session):**
+   - can't fetch / download the image, or a timeout: check the raw URLs return 200; wait 5 minutes; run again.
+   - rate limit / "too many calls" (code 4, 17, 32, 613): wait 10 minutes; run again.
+   - aspect ratio or image size: re-run `prepare` (1080×1350 JPEGs), commit and push, run again.
+   - caption too long or too many hashtags: shorten `caption.md`, commit and push, run again.
+   - token invalid or expired (code 190) or permissions (code 10, 200): you can't fix this. Stop and say clearly that
+     the user must make a new token (Meta Business settings → System users → Generate token).
+   Never post another row in the same run. On a final failure: status `ERROR: <Instagram's message, short>` and stop;
+   the next run (afternoon, evening or next morning) retries the same row.
 7. If you can push to the repo, commit the new `ig_post.json` / `ig_reel.json` and push to main. If you can't, that's fine:
    the sheet is the record of what was posted.
 8. End with a one-line summary: what was posted and its link, or why nothing was.

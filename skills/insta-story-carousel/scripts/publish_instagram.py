@@ -26,7 +26,11 @@ IG_USER = "17841457983995916"  # @karmpaath
 RAW = "https://raw.githubusercontent.com/rakapoor7/agent-yt-igcarousel/main"
 
 
-WAITS = [20, 60, 120, 240]  # seconds between retries: Instagram sometimes drops a request or times out
+WAITS = [20, 60, 120, 240, 300]  # 5 retries per call: Instagram sometimes drops a request or times out
+
+
+class IGError(Exception):
+    pass
 
 
 def _once(method, path, params):
@@ -66,12 +70,14 @@ def call(method, path, params=None):
             done = _just_published(start)
             if done:
                 return done
+        what = (f"{err.get('message')} (code {err.get('code')}, subcode {err.get('error_subcode')})" if err
+                else f"no proper reply: {out[:300] or '(empty)'}")
+        print(f"  Instagram said on {path} (try {attempt + 1}): {what}", flush=True)
         if not transient or attempt == len(WAITS):
-            what = err.get("message") if err else f"unexpected reply: {out[:300] or '(empty)'}"
-            sys.exit(f"Instagram API error on {path} after {attempt + 1} tries: {what}")
-        print(f"  Instagram didn't answer properly on {path} (try {attempt + 1}); retrying in {WAITS[attempt]}s",
-              flush=True)
-        time.sleep(WAITS[attempt])
+            raise IGError(f"{path}: {what}")
+        wait = WAITS[attempt] * (3 if err and err.get("code") in (4, 17, 32, 613) else 1)  # rate limit: wait longer
+        print(f"  retrying in {wait}s", flush=True)
+        time.sleep(wait)
 
 
 def slides(folder):
@@ -106,9 +112,9 @@ def wait_ready(cid, what):
         if s == "FINISHED":
             return
         if s in ("ERROR", "EXPIRED"):
-            sys.exit(f"Instagram could not process {what} (status {s})")
+            raise IGError(f"Instagram could not process {what} (status {s})")
         time.sleep(5)
-    sys.exit(f"Instagram took too long to process {what}")
+    raise IGError(f"Instagram took too long to process {what}")
 
 
 def publish_reel(folder, dry):
@@ -148,6 +154,32 @@ def publish_reel(folder, dry):
     print(link)
 
 
+def already_posted(cap):
+    """Duplicate guard: is a post with this caption already on the account? Returns (id, permalink) or None."""
+    key = re.sub(r"\s+", " ", cap)[:80]
+    data, _ = _once("GET", f"{IG_USER}/media", {"fields": "id,caption,permalink", "limit": 30})
+    if data is None or "error" in data:
+        raise IGError("could not read the account's posts to check for duplicates")
+    for m in data.get("data", []):
+        if re.sub(r"\s+", " ", m.get("caption") or "")[:80] == key:
+            return m["id"], m.get("permalink", "")
+    return None
+
+
+def bases():
+    """Image URL bases to try: the exact pushed commit first (never a cached 404), then the branch."""
+    root = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
+    subprocess.run(["git", "-C", root, "fetch", "-q", "origin", "main"], capture_output=True)
+    sha = subprocess.run(["git", "-C", root, "rev-parse", "origin/main"], capture_output=True, text=True).stdout.strip()
+    return ([RAW.replace("/main", "/" + sha)] if sha else []) + [RAW]
+
+
+def record(folder, media, link):
+    json.dump({"media_id": media, "permalink": link, "posted_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
+              open(os.path.join(folder, "ig_post.json"), "w"), indent=2)
+    print(link)
+
+
 def publish(folder, dry):
     if os.path.exists(os.path.join(folder, "ig_post.json")):
         sys.exit(f"{folder} is already posted (ig_post.json exists); not posting twice")
@@ -155,31 +187,48 @@ def publish(folder, dry):
     if not jpgs:
         sys.exit("run `prepare` first, then commit and push the ig/ images")
     rel = os.path.relpath(os.path.abspath(folder), os.path.abspath(os.path.join(os.path.dirname(__file__), "../../..")))
-    urls = [f"{RAW}/{urllib.parse.quote(rel)}/ig/{os.path.basename(j)}" for j in jpgs]
-    for u in urls:  # Instagram must be able to fetch every image
-        code = subprocess.run(["curl", "-sS", "-o", "/dev/null", "-w", "%{http_code}", "-m", "30", u],
-                              capture_output=True, text=True).stdout
-        if code != "200":
-            sys.exit(f"image not public yet ({code}): {u}  (commit and push ig/ first)")
+    good = []
+    for base in bases():  # keep the URL bases where Instagram can fetch every image
+        urls = [f"{base}/{urllib.parse.quote(rel)}/ig/{os.path.basename(j)}" for j in jpgs]
+        codes = [subprocess.run(["curl", "-sS", "-o", "/dev/null", "-w", "%{http_code}", "-m", "30", u],
+                                capture_output=True, text=True).stdout for u in urls]
+        if all(c == "200" for c in codes):
+            good.append(urls)
+    if not good:
+        sys.exit("images not public on GitHub yet (commit and push ig/ first)")
     cap = caption_text(folder)
     acct = call("GET", IG_USER, {"fields": "username"})
-    print(f"account: @{acct.get('username')}  slides: {len(urls)}  caption: {len(cap)} chars")
+    print(f"account: @{acct.get('username')}  slides: {len(jpgs)}  caption: {len(cap)} chars")
     if dry:
-        print("dry run: nothing posted")
+        print("dry run: nothing posted;", "duplicate already on account" if already_posted(cap) else "no duplicate")
         return
-    kids = []
-    for u in urls:
-        cid = call("POST", f"{IG_USER}/media", {"image_url": u, "is_carousel_item": "true"})["id"]
-        wait_ready(cid, u)
-        kids.append(cid)
-    car = call("POST", f"{IG_USER}/media",
-               {"media_type": "CAROUSEL", "children": ",".join(kids), "caption": cap})["id"]
-    wait_ready(car, "the carousel")
-    media = call("POST", f"{IG_USER}/media_publish", {"creation_id": car})["id"]
-    link = call("GET", media, {"fields": "permalink"}).get("permalink", "")
-    json.dump({"media_id": media, "permalink": link, "posted_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
-              open(os.path.join(folder, "ig_post.json"), "w"), indent=2)
-    print(link)
+    last = None
+    for attempt in range(3):  # whole upload, fresh containers each time
+        dup = already_posted(cap)
+        if dup:
+            print("already on Instagram (not posting again):", dup[1])
+            return record(folder, *dup)
+        urls = good[attempt % len(good)]
+        try:
+            kids = []
+            for u in urls:
+                cid = call("POST", f"{IG_USER}/media", {"image_url": u, "is_carousel_item": "true"})["id"]
+                wait_ready(cid, u)
+                kids.append(cid)
+            car = call("POST", f"{IG_USER}/media",
+                       {"media_type": "CAROUSEL", "children": ",".join(kids), "caption": cap})["id"]
+            wait_ready(car, "the carousel")
+            media = call("POST", f"{IG_USER}/media_publish", {"creation_id": car})["id"]
+            link = call("GET", media, {"fields": "permalink"}).get("permalink", "")
+            return record(folder, media, link)
+        except IGError as e:
+            last = e
+            print(f"upload attempt {attempt + 1} failed: {e}. Starting a fresh upload in 60s.", flush=True)
+            time.sleep(60)
+    dup = already_posted(cap)
+    if dup:
+        return record(folder, *dup)
+    sys.exit(f"NOT POSTED after 3 full attempts. Last Instagram error: {last}")
 
 
 if __name__ == "__main__":
@@ -190,7 +239,11 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.step == "prepare":
         prepare(a.folder)
-    elif a.step == "publish":
-        publish(a.folder, a.dry_run)
-    else:
-        publish_reel(a.folder, a.dry_run)
+        sys.exit(0)
+    try:
+        if a.step == "publish":
+            publish(a.folder, a.dry_run)
+        else:
+            publish_reel(a.folder, a.dry_run)
+    except IGError as e:
+        sys.exit(f"NOT POSTED. Instagram error: {e}")
