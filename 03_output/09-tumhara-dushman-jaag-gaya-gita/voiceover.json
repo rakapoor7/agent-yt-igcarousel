@@ -1,0 +1,34 @@
+{
+  "_note": "One segment per slide. 'hi' is what the voice reads (Devanagari, so it is pronounced right; never shown). 'roman' is the on-screen subtitle (Roman Hinglish) and must have the same number of words. Krishna's own words only from the Gita (6.5: mann hi dost, mann hi dushman). Keep it to ~85-95 words so the Reel runs ~55 s (Viraj speaks slowly).",
+  "voice": "Viraj - Calm Devotional Narrator",
+  "segments": [
+    {
+      "hi": "हर सुबह अलार्म के साथ, एक दुश्मन जागता है। और वो बाहर नहीं, आपके अंदर है।",
+      "roman": "Har subah alarm ke saath, ek dushman jaagta hai. Aur wo bahar nahi, aapke andar hai."
+    },
+    {
+      "hi": "रात को सोचा: कल से सुबह वॉक करूँगा। अलार्म भी लगा दिया।",
+      "roman": "Raat ko socha: kal se subah walk karunga. Alarm bhi laga diya."
+    },
+    {
+      "hi": "सुबह अलार्म बजा... और मन बोला: आराम करो, रात लेट सोए थे।",
+      "roman": "Subah alarm baja... aur mann bola: aaram karo, raat late soye the."
+    },
+    {
+      "hi": "फिर बोला: ये आपके बस का नहीं। और आप फिर सो गए।",
+      "roman": "Phir bola: ye aapke bas ka nahi. Aur aap phir so gaye."
+    },
+    {
+      "hi": "कृष्ण गीता में कहते हैं: मन ही आपका दोस्त है, और मन ही आपका दुश्मन।",
+      "roman": "Krishna Gita mein kehte hain: mann hi aapka dost hai, aur mann hi aapka dushman."
+    },
+    {
+      "hi": "मन को दोस्त बनाओ: अच्छी संगत, अच्छी बातें, और रोज़ थोड़ा ध्यान।",
+      "roman": "Mann ko dost banao: achhi sangat, achhi baatein, aur roz thoda dhyan."
+    },
+    {
+      "hi": "फिर कल अलार्म बजेगा, तो मन बोलेगा: उठो, चलो!",
+      "roman": "Phir kal alarm bajega, to mann bolega: utho, chalo!"
+    }
+  ]
+}
