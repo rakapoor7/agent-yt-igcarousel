@@ -26,9 +26,12 @@ IG_USER = "17841457983995916"  # @karmpaath
 RAW = "https://raw.githubusercontent.com/rakapoor7/agent-yt-igcarousel/main"
 
 
-def call(method, path, params=None):
+WAITS = [20, 60, 120, 240]  # seconds between retries: Instagram sometimes drops a request or times out
+
+
+def _once(method, path, params):
     url = f"{API}/{path}"
-    cmd = ["curl", "-sS", "-m", "60", "-X", method]
+    cmd = ["curl", "-sS", "-m", "120", "-X", method]
     if method == "GET" and params:
         url += "?" + urllib.parse.urlencode(params)
     elif params:
@@ -36,12 +39,39 @@ def call(method, path, params=None):
             cmd += ["--data-urlencode", f"{k}={v}"]
     out = subprocess.run(cmd + [url], capture_output=True, text=True).stdout
     try:
-        data = json.loads(out)
+        return json.loads(out), out
     except json.JSONDecodeError:
-        sys.exit(f"Instagram API: unexpected reply for {path}: {out[:300]}")
-    if "error" in data:
-        sys.exit(f"Instagram API error on {path}: {data['error'].get('message')}")
-    return data
+        return None, out
+
+
+def _just_published(since):
+    """After a lost reply to media_publish: did the post go live anyway? Never publish twice."""
+    data, _ = _once("GET", f"{IG_USER}/media", {"fields": "id,timestamp", "limit": 1})
+    for m in (data or {}).get("data", []):
+        ts = time.mktime(time.strptime(m["timestamp"][:19], "%Y-%m-%dT%H:%M:%S")) - time.timezone
+        if ts >= since - 120:
+            return {"id": m["id"]}
+    return None
+
+
+def call(method, path, params=None):
+    start = time.time()
+    for attempt in range(len(WAITS) + 1):
+        data, out = _once(method, path, params)
+        err = (data or {}).get("error")
+        if data is not None and not err:
+            return data
+        transient = data is None or err.get("is_transient") or err.get("code") in (1, 2, 4, 17, 32, 613, -1, -2)
+        if path.endswith("media_publish"):
+            done = _just_published(start)
+            if done:
+                return done
+        if not transient or attempt == len(WAITS):
+            what = err.get("message") if err else f"unexpected reply: {out[:300] or '(empty)'}"
+            sys.exit(f"Instagram API error on {path} after {attempt + 1} tries: {what}")
+        print(f"  Instagram didn't answer properly on {path} (try {attempt + 1}); retrying in {WAITS[attempt]}s",
+              flush=True)
+        time.sleep(WAITS[attempt])
 
 
 def slides(folder):

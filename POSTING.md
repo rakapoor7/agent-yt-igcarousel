@@ -20,7 +20,8 @@ The run's prompt says which one it is.
 1. `git pull` on main (the repo is public, so cloning needs no login). Set up python:
    `bash skills/insta-story-carousel/scripts/setup.sh` and use the python it prints as `PY`.
 2. Read `Post queue!A2:J500`.
-   - **Carousel run:** take the first row (top to bottom) whose column C is `queued`.
+   - **Carousel run:** take the first row (top to bottom) whose column C is `queued` **or starts with `ERROR`**
+     (a failed post is retried the next morning, so no story is skipped).
    - **Reel run:** see "Evening Reel run" below instead of steps 3–7.
    If there is none, stop: write "queue empty" in the summary. Don't post anything else.
 3. If any status cell says `posting` (a run stopped half-way), don't post: check @karmpaath's latest post
@@ -48,5 +49,5 @@ The run's prompt says which one it is.
    gaana lagao > caption sheet (Post queue, column J) se copy karo > Share."
 
 ## Guardrails
-- One post per run, never more. Never publish a Reel (the user adds music and posts it). Never post a row that isn't `queued`. Never delete or edit Instagram posts.
+- One post per run, never more. Never publish a Reel (the user adds music and posts it). Never post a row that isn't `queued` (or `ERROR…`, for a retry). Never delete or edit Instagram posts.
 - Never change the `Sheet1` tab. Only touch the one `Post queue` row you are posting.
