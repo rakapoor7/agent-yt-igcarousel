@@ -20,6 +20,8 @@ caption in the sheet). The user adds a song from Instagram's library and posts t
 ## Rules the user set
 - 4–8 slides (Instagram allows 10). **A complete story comes first**: add a slide or two rather than cut the story short.
   Every step must make sense: if someone answers, show what they were asked; if someone speaks, show who and why.
+- **Every story leads to Krishna.** If the video isn't about Krishna, tie its lesson to Krishna's teaching (what
+  he taught Arjun in the Gita). Quote him only with real Gita teachings; never make up a Krishna quote.
 - One continuous, **complete** story: each slide picks up where the last one ended. One lesson only. Never let a new
   character appear out of nowhere: introduce anyone who speaks one slide before ("Tab ek buzurg paas aaye…").
 - One visual world. No mix of different people, and not lots of different images.

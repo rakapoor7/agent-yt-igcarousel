@@ -29,6 +29,13 @@ A scheduled cloud session runs this every morning around 9 a.m. India time (IST)
       one body line ≤ 8 words (never two body lines). Short sentences. Each slide ends with a small hook so people swipe.
       **The story must be complete** (4–8 slides; never cut it short; every reply needs its question, every
       character is introduced before speaking). Copy the look of `03_output/05`–`08` (rewritten this way). See `references/style-guide.md`.
+   4b. **Every story leads to Krishna (the user's rule).** Videos in the sheet need not be about Krishna (any
+      motivational speaker, a life story, a business lesson). Take the video's lesson and tie it to Krishna's
+      teaching: the closing slides show that this is what Krishna taught Arjun, and the caption ends on Krishna's
+      wisdom. Keep it honest: put words in Krishna's mouth only when they are a real Gita teaching, in easy
+      Hinglish (e.g. "Karm karo, phal ki chinta mat karo" - 2.47; "Mann hi dost hai, mann hi dushman" - 6.5/6.6;
+      "Jo hua, accha hua" is NOT from the Gita, don't use it). Otherwise link it as "Krishna ki seekh bhi yahi hai...".
+      Never invent a quote and call it Krishna's or the Gita's. Don't name the video's speaker on the slides.
    5. **Language: always Hinglish**, even for English videos: Hindi in Roman letters (never Devanagari), the way people
       talk at home. Everyday Hindi ("subah", "darr", "pareshani") plus the English words everyone uses (phone, reply,
       tension, result). No difficult or "shuddh" words (not "pran", "agni", "parinaam", "kalpana", "dhanurdhar").
