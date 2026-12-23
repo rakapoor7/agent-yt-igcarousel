@@ -47,7 +47,10 @@ caption in the sheet). The user adds a song from Instagram's library and posts t
 - **Voiceover Reels** (`voice_reel.py`, voice "Viraj" on ElevenLabs): the story must be **divine** (Krishna, Arjun,
   Kurukshetra, the Gita), never an everyday example like an alarm clock; modern life only in the last line, for the viewer.
   No fixed text on screen: each subtitle word **pops in when it is spoken**, the phrase clears, the next one builds.
-  ~80-95 words, ~55 s. Krishna speaks only real Gita verses.
+  ~80-95 words, ~45-55 s. Krishna speaks only real Gita verses.
+  **Delivery (the user's rule):** pause only where the meaning pauses. No comma inside a continuous thought
+  ("ise rokna hawa ko rokne jaisa hai" in one breath); "," = breath, "।" = thought ends, "..." = deliberate pause;
+  key words at the end of a short sentence. The builder re-voices any line with a pause mid-thought.
 
 ## Cloud notes
 - YouTube downloads may be blocked by this environment's network. If so, ask the user

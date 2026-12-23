@@ -33,8 +33,16 @@ from make_reel import krishna_music  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
 VOICE_ID = "uuyFQegRan8rpIQCGu9K"  # "Viraj - Calm Devotional Narrator", chosen by the user
-MODEL = "eleven_multilingual_v2"
-SETTINGS = {"stability": 0.6, "similarity_boost": 0.8, "style": 0.15, "use_speaker_boost": True, "speed": 1.05}
+MODEL = "eleven_v3"   # most natural phrasing: flows through a thought, pauses where it ends (v2 paused mid-thought)
+SETTINGS = {"stability": 0.5, "similarity_boost": 0.8}   # v3 "natural"
+# How to write "hi" so it is DELIVERED right (the user's rule: pause only where the meaning pauses):
+#   - no comma inside a continuous thought ("इसे रोकना हवा को रोकने जैसा है", not "इसे रोकना, हवा को...")
+#   - "," = a short breath, "।" / "?" / "!" = end of a thought, "..." = a deliberate, dramatic pause
+#   - key words go at the END of a short sentence, where the voice naturally leans on them
+#   - optional v3 tags (never shown in subtitles, don't count as words): [softly] [warmly] [calm] [pause]
+TEMPO = 0.9           # v3 speaks briskly; slow the finished take by 10% (pitch unchanged) for a calm, sober pace
+MID_PAUSE = 0.3       # a silence this long after a word WITHOUT punctuation is a delivery mistake -> voice it again
+TRIES = 3
 PAUSE = 0.35       # silence between slides
 TAIL = 2.6         # after the last word: music + call to action
 SUB_SIZE = 92      # big, bold subtitle words (Anton, upper case)
@@ -46,13 +54,50 @@ POP = 0.16         # seconds a word takes to pop in
 
 # ---------------------------------------------------------------- voice
 def tts(text, prev_text, next_text, out_mp3, out_json):
-    calm = lambda x: x.replace("...", ",") if x else x  # "..." makes very long pauses; a comma breathes enough
-    text, prev_text, next_text = calm(text), calm(prev_text), calm(next_text)
+    """Voice one segment; listen back for pauses in the middle of a thought and re-voice (keep the best take)."""
+    best = None
+    for take in range(TRIES):
+        _tts_once(text, out_mp3 + ".take", out_json + ".take")
+        bad = mid_pauses(json.load(open(out_json + ".take")), out_mp3 + ".take")
+        if best is None or len(bad) < best:
+            best = len(bad)
+            os.replace(out_mp3 + ".take", out_mp3); os.replace(out_json + ".take", out_json)
+        print(f"  take {take + 1}: " + ("flows right" if not bad else "pauses mid-thought after: " + ", ".join(bad)))
+        if not bad:
+            break
+    for f in (out_mp3 + ".take", out_json + ".take"):
+        if os.path.exists(f):
+            os.remove(f)
+    if TEMPO != 1:  # slow it down, and stretch the word timings by the same amount
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out_mp3, "-filter:a", f"atempo={TEMPO}", "-b:a", "128k",
+                        out_mp3 + ".slow.mp3"], check=True)
+        os.replace(out_mp3 + ".slow.mp3", out_mp3)
+        a = json.load(open(out_json))
+        for k in ("character_start_times_seconds", "character_end_times_seconds"):
+            a[k] = [x / TEMPO for x in a[k]]
+        a["_tempo"] = TEMPO
+        json.dump(a, open(out_json, "w"), ensure_ascii=False)
+
+
+def mid_pauses(alignment, mp3):
+    """Words after which the voice really goes silent (measured in the audio) although the text does not pause."""
+    r = subprocess.run(["ffmpeg", "-i", mp3, "-af", "silencedetect=n=-28dB:d=0.15", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    sil = [(float(a) - float(b), float(a)) for a, b in re.findall(r"silence_end: ([\d.]+) \| silence_duration: ([\d.]+)", r.stderr)]
+    ws = word_times(alignment, with_text=True)
+    bad = []
+    for k in range(len(ws) - 1):
+        w, s, e = ws[k]
+        nxt = ws[k + 1][1]
+        if re.search(r"[,.?!:;।…]$", w):
+            continue
+        if any(s0 >= s and e0 <= nxt + 0.25 and e0 - s0 >= MID_PAUSE and s0 >= e - 0.25 for s0, e0 in sil):
+            bad.append(w)
+    return bad
+
+
+def _tts_once(text, out_mp3, out_json):
     body = {"text": text, "model_id": MODEL, "language_code": "hi", "voice_settings": SETTINGS}
-    if prev_text:
-        body["previous_text"] = prev_text
-    if next_text:
-        body["next_text"] = next_text
     url = f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}/with-timestamps?output_format=mp3_44100_128"
     for attempt, wait in enumerate([10, 30, 60, 0]):
         r = subprocess.run(["curl", "-sS", "-m", "120", "-X", "POST", url, "-H", "xi-api-key: proxy-injected",
@@ -71,21 +116,26 @@ def tts(text, prev_text, next_text, out_mp3, out_json):
         time.sleep(wait)
 
 
-def word_times(alignment):
-    """Character timings -> [(start, end)] for each space-separated word."""
-    out, cur = [], None
+def word_times(alignment, with_text=False):
+    """Character timings -> [(start, end)] for each space-separated word ([v3 tags] are skipped)."""
+    out, cur, tag = [], None, False
     for ch, s, e in zip(alignment["characters"], alignment["character_start_times_seconds"],
                         alignment["character_end_times_seconds"]):
+        if ch == "[":
+            tag = True
+        if tag:
+            tag = ch != "]"
+            continue
         if ch.isspace():
             if cur:
                 out.append(cur); cur = None
         elif cur is None:
-            cur = [s, e]
+            cur = [ch, s, e]
         else:
-            cur[1] = e
+            cur[0] += ch; cur[2] = e
     if cur:
         out.append(cur)
-    return out
+    return out if with_text else [(s, e) for _, s, e in out]
 
 
 def duration(mp3):
@@ -112,20 +162,34 @@ def background(path, trim):
     return bg, pic, (cx, TOP + (box_h - pic.height) // 2 + pic.height // 2)
 
 
-def phrases(words):
-    """Split the subtitle words into short phrases (at most 2 lines), breaking after punctuation."""
+def phrases(words, wts):
+    """Split the subtitle words into phrases (at most 2 lines) that follow the VOICE and the MEANING:
+    first at sentence ends and real pauses; a sentence too long for 2 lines is split at a comma or the narrator's
+    longest breath, near the middle - never just because a line filled up."""
     f = font("big", SUB_SIZE)
-    out, cur = [], []
+    fits = lambda idx: len(layout([words[j] for j in idx], f)) <= SUB_LINES
+    gap = lambda i: wts[i + 1][0] - wts[i][1] if i + 1 < len(wts) else 9
+    units, cur = [], []
     for i, w in enumerate(words):
-        trial = cur + [i]
-        if cur and len(layout([words[j] for j in trial], f)) > SUB_LINES:
-            out.append(cur); trial = [i]
-        cur = trial
-        if re.search(r"[.?!:,]$", w) and len(cur) >= 3:
-            out.append(cur); cur = []
+        cur.append(i)
+        if re.search(r"[.?!:।]$|\.\.\.$", w) or gap(i) >= 0.45:
+            units.append(cur); cur = []
     if cur:
-        out.append(cur)
-    return out
+        units.append(cur)
+
+    def split(u):
+        if fits(u) or len(u) < 2:
+            return [u]
+        best = None
+        for j in range(1, len(u)):
+            left = words[u[j - 1]]
+            score = abs(len(u) / 2 - j) - (6 if left.endswith(",") else 0) - 10 * min(gap(u[j - 1]), 0.6)
+            if best is None or score < best[0]:
+                best = (score, j)
+        j = best[1]
+        return split(u[:j]) + split(u[j:])
+
+    return [p for u in units for p in split(u)]
 
 
 def layout(ws, f):
@@ -220,7 +284,7 @@ def main(folder, regen=False):
 
     trim = vo.get("trim") or spec.get("reel_trim")
     looks = {p: background(resolve(p, folder), trim) for p in {tl[4] for tl in timeline}}
-    groups = [phrases(tl[2]) for tl in timeline]
+    groups = [phrases(tl[2], tl[3]) for tl in timeline]
     f = font("big", SUB_SIZE)
     cta = vo.get("cta") or "Follow karo • Share karo"
     out = os.path.join(folder, "ig", "reel.mp4")
