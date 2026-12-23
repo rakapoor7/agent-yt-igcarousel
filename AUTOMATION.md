@@ -1,6 +1,6 @@
 # Daily run: YouTube links from the sheet → carousels in Google Drive → Instagram queue
 
-A scheduled cloud session runs this every morning around 9 a.m. India time (IST). Nobody is watching, so it works alone and finishes.
+A scheduled cloud session runs this every morning around 8:34 a.m. India time (IST). Nobody is watching, so it works alone and finishes.
 `.claude/settings.json` pre-approves the Sheets, Drive upload and git steps so the run never waits for a prompt.
 
 ## Where things are
@@ -13,7 +13,8 @@ A scheduled cloud session runs this every morning around 9 a.m. India time (IST)
 
 ## Steps
 1. Read `Sheet1!A2:B1000`. A row is **new** when column A has a YouTube URL and column B is empty.
-   If no row is new, add a line "no new links" to the log, commit, push and stop. Make nothing else.
+   If no row is new, do step 2 (setup) and step 3b (voiceover Reels must still be kept ready), then log "no new links",
+   commit, push and stop.
 2. Set up once per session: `bash skills/insta-story-carousel/scripts/setup.sh` (prints the python to use as `PY`).
    For OCR, run `apt-get install -y tesseract-ocr` if `tesseract` is missing.
 3. For each new row, in sheet order:
@@ -58,27 +59,26 @@ A scheduled cloud session runs this every morning around 9 a.m. India time (IST)
       Upload `ig/01.jpg` … (`image/jpeg`) and `ig/caption.txt` (`text/plain`; the caption without its `# ...` heading:
       write it first). Use Google Drive `create_file` with `disableConversionToGoogleType: true`, and pass the file as
       a reference instead of typing base64: `base64Content: "sha256:<sha256sum of the file>:<absolute path>"`.
-      **Never upload Reels (`ig/reel.mp4`) to Drive** (the user's choice): they are on GitHub, and the evening run links them.
+      **Never upload Reels (`ig/reel.mp4`) to Drive** (the user's choice): they are on GitHub, and the evening run posts them.
    9. Put the folder link(s) in column B of that row, comma-separated if there are several:
       `https://drive.google.com/drive/folders/<id1>, https://drive.google.com/drive/folders/<id2>`.
    10. **Queue it for Instagram:** `$PY -I skills/insta-story-carousel/scripts/publish_instagram.py prepare 03_output/<nn>-<slug>`
-       (writes `ig/01.jpg`…), then make the Reel: `$PY -I skills/insta-story-carousel/scripts/make_reel.py 03_output/<nn>-<slug>`
-       (writes `ig/reel.mp4`, silent: the user adds music in the Instagram app). Both must be pushed (step 4).
-       **Reels are drawn natively in 9:16** (`reel_frames.py`), not from the carousel slides: set `"reel_art"` in
-       spec.json to the FULL, uncropped source picture (the original video frame or Krishna picture, not the cropped
-       `bg_*.png`), so it is never cut. If that picture has a channel logo at an edge (e.g. NETFLIX), add
-       `"reel_trim": [left, top, right, bottom]` in pixels to drop just that strip. Reels never show SWIPE or arrows. Everything that matters (logo, picture, text) stays inside Instagram's safe area
-       (`SAFE_*` in reel_frames.py: clear of the top bar, the right-side like/comment/share/save buttons and the
-       bottom caption area); only the blurred background fills the whole screen.
-       Each frame stays long enough to read (`reading_time` in make_reel.py: ~6 s a frame by word count,
-       soft 0.6 s fades, last frame +2 s; a Reel runs ~35-55 s). Don't shorten it.
-       Check `ig/_reel_frame01.jpg` … before pushing.
-       The KARM PAATH logo is stamped on every slide automatically (top-left, same place on every image and Reel).
+       (writes `ig/01.jpg`…). The KARM PAATH logo is stamped on every slide automatically. Carousels don't get a
+       silent Reel any more: Reels are voiceover Reels (step 3b).
+3b. **Voiceover Reels: keep 2 ready ahead (one is posted every evening, automatically).** Count `Post queue` rows whose
+   F is `queued` and whose folder has `voiceover.json` + `ig/voice/`. While fewer than 2, make one more, in this order:
+   (1) the oldest queued row without a voiceover (rows 3+ in the sheet: their lesson is already written), then
+   (2) today's new stories. Follow `skills/insta-story-carousel/references/voiceover.md` exactly: a DIVINE story
+   (Krishna, Arjun, Kurukshetra, the Gita) carrying that story's lesson, never an everyday example; Krishna speaks only
+   real Gita verses; pause only where the meaning pauses; 80–95 words; words pop in as they are spoken.
+   Write `voiceover.json`, `caption.md` and `ig/caption.txt` (the voiceover's own caption, not the carousel's), run
+   `voice_reel.py`, check frames, and add the picture to `automation/log.md`. Its note in column I: "voiceover Reel ready".
+   A voiceover Reel's story must not be the same as the carousel posted that day (the evening run checks this).
+   If ElevenLabs refuses (credits/quota/401): make no more Reels today, log it, say so in the summary.
 4. Commit everything (carousels, `ig/` JPEGs, transcripts, log; video files are git-ignored) and push to `main`.
    **Only after the push succeeds**, add one row per new carousel to the sheet tab `Post queue`
-   (A folder name, B Drive link, C `queued`, F `queued` — but **every second new story is Reel-only**: C `skip (Reel only)`,
-   F `queued`, and its Reel is made with `make_reel.py <folder> --music` so it has flute music; keep about half the
-   unposted stories of each kind; see `POSTING.md` for all columns). The posting runs (see `POSTING.md`) post them. If the push fails,
+   (A folder name, B Drive link, C `queued`, F `queued`; see `POSTING.md` for all columns). F is posted only once the
+   story has a voiceover Reel (step 3b). The posting runs (see `POSTING.md`) post them. If the push fails,
    add the rows with status `needs push` instead and say so in the summary.
 5. End with a short summary: which rows you did, carousel titles, Drive links, and anything skipped and why.
 

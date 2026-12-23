@@ -4,9 +4,9 @@ Turn a YouTube video the user gives into an Instagram carousel for Indian viewer
 The carousel is motivational and follows AIDA (Attention, Interest, Desire, Action).
 
 ## Daily automation
-A scheduled session runs every morning (about 8:30 a.m. India time): read `AUTOMATION.md` and follow it exactly.
-About 7:25 a.m. IST a session posts the next carousel; about 8:45 p.m. IST a session gets its Reel ready (silent video +
-caption in the sheet). The user adds a song from Instagram's library and posts the Reel by hand (`POSTING.md`).
+Scheduled sessions, all automatic (IST): 7:24 a.m. posts the next carousel; 8:34 a.m. the builder (`AUTOMATION.md`)
+makes carousels from new sheet links and keeps 2 voiceover Reels ready; 1:14 p.m. carousel catch-up only;
+8:47 p.m. carousel catch-up, then posts one voiceover Reel (`POSTING.md`). Every day: 1 carousel + 1 voiceover Reel.
 - Brand: the page is **KARM PAATH** (@karmpaath). Always write it as "KARM PAATH". The logo (`skills/insta-story-carousel/assets/logo/`)
   is stamped top-left on every slide and Reel by the builder; keep it the same place everywhere.
 

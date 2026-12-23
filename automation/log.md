@@ -30,3 +30,10 @@ Newest first. One entry per run. Krishna pictures used are listed so they aren't
   - 08 "100 Baar Lad Chuka Tha": https://drive.google.com/drive/folders/1HZdrw0Ysa5hclKRfyi9OxDiEpCdwswh_
 - The older English folders for A and B, and the first D folder, are still in Drive for the user to delete.
 - Krishna pictures used: none (video frames only). Earlier: 04-ek-hi-billi used lordkrishna3.
+
+## 2026-12-24 (set up by hand) - voiceover Reels
+- New Reel format approved by the user: voiceover (ElevenLabs "Viraj", eleven_v3), words pop in as spoken, divine story.
+- 15-mann-chanchal-hai-krishna: Arjun & Krishna, Gita 6.34-6.35, 6.5-6.6. Krishna picture used: lordkrishna15.
+  Queued for the 8:47 p.m. evening run (first automatic voiceover Reel).
+- Afternoon lunch Reel retired (one Reel a day, in the evening). Old silent/flute Reels are not posted; the builder
+  writes voiceovers for the queued stories (2 kept ready ahead).
