@@ -37,6 +37,8 @@ caption in the sheet). The user adds a song from Instagram's library and posts t
 - **Easy to read, few words, big impact.** Per slide: kicker ≤ 6 words, headline 2–5 words, one body line ≤ 8 words.
   Each slide ends with a small hook so people swipe. Carousels 05–07 show the style.
 - Captions are short and have **no credit line**.
+- **Reels are their own 9:16 design** (`reel_frames.py`): the whole picture, never cropped, above big text; no
+  "SWIPE" and no arrows (a Reel isn't swiped). They must not look like a carousel slide.
 
 ## Cloud notes
 - YouTube downloads may be blocked by this environment's network. If so, ask the user

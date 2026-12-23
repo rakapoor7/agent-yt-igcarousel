@@ -229,5 +229,12 @@
       ],
       "cta": "Save karo • Share karo"
     }
+  ],
+  "reel_art": "frames/t60.png",
+  "reel_trim": [
+    0,
+    0,
+    0,
+    45
   ]
 }

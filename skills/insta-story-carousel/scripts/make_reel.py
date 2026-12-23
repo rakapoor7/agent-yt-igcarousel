@@ -4,9 +4,8 @@ By default the Reel has NO music: the user adds a song from Instagram's library 
 
   python make_reel.py 03_output/07-some-slug [--sec 3.4]
 
-- Each slide (01.png ...) sits in the middle of a 1080x1920 frame, over a blurred, darkened copy of itself,
-  with a slow push-in and a short cross-fade to the next slide. The KARM PAATH logo is already on every slide
-  (same top-left spot), so it is on the Reel too.
+- Frames are drawn natively in 9:16 from spec.json by reel_frames.py: the whole picture (never cropped) above
+  big text, no "SWIPE" and no arrows, the KARM PAATH logo top-left; short cross-fades between frames.
 - The last slide stays a little longer.
 - Music: a licensed track from assets/music/ (mp3/m4a/wav the user added and may use), chosen in turn by the
   carousel number; if there is none, a bansuri (Krishna's flute) melody in Raag Bhupali over a tanpura drone is synthesised here
@@ -18,6 +17,7 @@ import numpy as np
 from PIL import Image, ImageEnhance, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 MUSIC_DIR = os.path.join(HERE, "..", "assets", "music")
 W, H, FPS = 1080, 1920, 30
 
@@ -127,33 +127,26 @@ def pick_music(folder):
 
 
 def main(folder, sec, with_music=False):
-    slides = [Image.open(p).convert("RGB") for p in sorted(glob.glob(os.path.join(folder, "[0-9][0-9].png")))]
-    if not slides:
-        sys.exit("no slides found")
+    import json
+    from reel_frames import reel_frame
+    spec = json.load(open(os.path.join(folder, "spec.json"), encoding="utf-8"))
+    frames = [reel_frame(sl, spec, os.path.abspath(folder)) for sl in spec["slides"]]  # native 9:16, no arrows
+    if not frames:
+        sys.exit("no slides in spec.json")
     os.makedirs(os.path.join(folder, "ig"), exist_ok=True)
+    for i, f in enumerate(frames, 1):  # keep a look at what the Reel shows
+        f.convert("RGB").resize((540, 960)).save(os.path.join(folder, "ig", f"_reel_frame{i:02d}.jpg"), quality=80)
     out = os.path.join(folder, "ig", "reel.mp4")
-    durs = [sec] * (len(slides) - 1) + [sec + 1.6]
+    durs = [sec] * (len(frames) - 1) + [sec + 1.6]
     fade = 0.35
     total = sum(durs)
     tmp = tempfile.mkdtemp()
-    sw = W; sh = int(slides[0].height * W / slides[0].width)
-    y0 = (H - sh) // 2
-    # render frames to a raw pipe
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "21",
                             "-pix_fmt", "yuv420p", os.path.join(tmp, "v.mp4")], stdin=subprocess.PIPE)
-    prepared = []
-    for s in slides:
-        bg = frame_bg(s)
-        prepared.append((bg, s.resize((sw, sh), Image.LANCZOS)))
 
     def compose(i, t_in):
-        bg, fg = prepared[i]
-        z = 1 + 0.035 * (t_in / durs[i])  # slow push-in
-        fw, fh = int(sw * z), int(sh * z)
-        f2 = fg.resize((fw, fh), Image.BILINEAR)
-        fr = bg.copy(); fr.paste(f2, ((W - fw) // 2, y0 - (fh - sh) // 2))
-        return fr
+        return frames[i]
 
     for i, d in enumerate(durs):
         nfr = int(round(d * FPS))

@@ -159,5 +159,11 @@
       "cta": "Save karo • Share karo"
     }
   ],
-  "language": "Hinglish (Hindi in Roman letters)"
+  "language": "Hinglish (Hindi in Roman letters)",
+  "reel_trim": [
+    0,
+    110,
+    0,
+    0
+  ]
 }
