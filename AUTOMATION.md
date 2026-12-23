@@ -23,6 +23,10 @@ A scheduled cloud session runs this every morning around 8:34 a.m. India time (I
       up to 3 times. If the video has no captions but burned-in subtitles, use `scripts/ocr_subtitles.py`.
       If it has neither, skip the row: put `ERROR: no transcript` in column B and log it.
    2. Read the whole transcript, then follow `skills/insta-story-carousel/SKILL.md` and `references/style-guide.md`.
+   2b. **Pick the most effective story (the user's rule: be strategic).** A video has many lessons; choose the one
+      that will touch Indian viewers aged 30–60 most deeply and get shared. Score candidates as in
+      `references/voiceover.md` ("Choose the story first") and log the pick with its score. Weak videos may give
+      no carousel at all: then put `skipped: no strong story` in column B instead of making a weak one.
    3. **How many carousels:** one per strong, separate story. A video with two or more strong stories gets 2 (at most 3).
       Weak or list-only videos get one.
    4. **Audience:** Indian viewers aged **30–60**. Very motivational, with a scroll-stopping cover.
@@ -88,6 +92,21 @@ web-search recent articles about Instagram trends in India (Reels formats, hooks
 observances of the next 2 weeks (Ekadashi, Janmashtami, Gita Jayanti, Navratri, Diwali, ...). Write 5–10 short
 bullet points to `automation/trends.md` (newest on top, dated) and use them when choosing stories, hooks, captions
 and hashtags that week. Never copy another page's content.
+
+## Weekly performance check (Mondays, with the trend check)
+Read the last 14 days of posts: `GET /17841457983995916/media?fields=caption,media_type,like_count,comments_count,timestamp,permalink`
+(views/reach/saves need the `instagram_manage_insights` permission; use them if the token has it). Write in
+`automation/trends.md` which topics, hooks and formats got the most likes and comments, and which got the least.
+Prefer what works when picking stories that week; stop making what keeps failing.
+
+## When something fails (no one is watching)
+- Instagram error: the posting script retries, then the run fixes what it can (POSTING.md step 6); a failed item is
+  marked `ERROR: <Instagram's message>` and retried by the next run (afternoon / evening / next day). Never double-posts.
+- Token expired or no permission (code 190, 10, 200): stop and say clearly in the summary that the user must make a
+  new token. ElevenLabs out of credits / 401: make no Reels, say so in the summary.
+- YouTube refuses a download: retry 3 times; then `ERROR: <reason>` in column B and go on with the next link.
+- Push to GitHub fails: retry; then queue rows as `needs push` and say so. Every failure goes in `automation/log.md`
+  and in the run's final summary (which reaches the user's phone).
 
 ## Guardrails
 - In Drive, only create folders and upload files. Never move, rename or delete anything: those actions stop the

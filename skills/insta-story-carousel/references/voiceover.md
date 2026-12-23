@@ -10,6 +10,30 @@ One voiceover Reel is posted every evening (about 8:47 p.m. IST), automatically.
 - The whole picture (never cropped) slowly grows; soft flute + tanpura under the voice; the KARM PAATH logo top-left;
   "Follow karo • Share karo" at the end.
 
+## Choose the story first: every Reel costs money (the user's rule)
+Voicing costs ElevenLabs credits, so think BEFORE voicing. A video has many lessons; pick the ONE that will move
+Indian viewers aged **30–60** most, and make the page grow.
+1. **List 3–5 candidate lessons** from the story/video. For each, write one line: the lesson + the divine moment
+   (Gita verse / Krishna–Arjun scene) that carries it.
+2. **Score each 1–5** on:
+   - **Life-stage pain (x2):** does a 30–60 viewer live this today? Family responsibility, children's future, ageing
+     parents, money and job worries, health, a marriage under strain, regret, anger, overthinking at night, fear of the
+     future, loneliness, letting go, comparison, being taken for granted.
+   - **Heart:** would it give goose-bumps or a lump in the throat? Hope, not a lecture.
+   - **Hook:** can the first line stop a thumb in 2 seconds? (a question, a surprise, a "you" moment)
+   - **Share:** would they send it to the family WhatsApp group or a friend who needs it?
+   - **Truth:** is there a real Gita verse or a real Mahabharata/Ramayana moment behind it? (no = drop it)
+3. Take the highest total (max 30). **Below 20, don't voice it**: take the next queued story instead and note
+   "skipped: weak lesson" in the log. Never spend credits on a weak Reel just to fill the day.
+4. Write the pick and its score in `automation/log.md` (one line), and check `automation/trends.md` and the
+   performance notes there (what got likes/comments) before choosing.
+
+## Check the script before voicing (credits are spent only once)
+- Hook in the first 2 seconds · one lesson · complete story (anyone who speaks is introduced) · 80–95 words.
+- Every Krishna line is a real Gita teaching (name the verse in `_note`) · Hinglish a 30–60 viewer reads easily.
+- Delivery punctuation (below) · `hi` and `roman` have the same word count · last line speaks to the viewer.
+- Only then run `voice_reel.py` once. Never `--regen` unless a line was wrong; rebuilds reuse the cached voice.
+
 ## The story (the user's rules)
 - **Divine, not everyday.** The lesson is carried by Krishna, Arjun, Kurukshetra, the Gita (or another real Krishna
   or Ramayana/Mahabharata moment). Never an everyday example (alarm clock, office, phone). Modern life appears only
