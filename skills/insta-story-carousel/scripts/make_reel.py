@@ -2,7 +2,7 @@
 """Turn a finished carousel folder into a 9:16 Instagram Reel: <folder>/ig/reel.mp4
 By default the Reel has NO music: the user adds a song from Instagram's library in the app. --music adds one.
 
-  python make_reel.py 03_output/07-some-slug [--sec 3.4]
+  python make_reel.py 03_output/07-some-slug [--sec 0.5 (extra time per frame)]
 
 - Frames are drawn natively in 9:16 from spec.json by reel_frames.py: the whole picture (never cropped) above
   big text, no "SWIPE" and no arrows, the KARM PAATH logo top-left; short cross-fades between frames.
@@ -126,6 +126,15 @@ def pick_music(folder):
     return tracks[(int(m.group(1)) if m else 0) % len(tracks)]
 
 
+def reading_time(slide, extra=0.0):
+    """How long a frame stays, from reading psychology for viewers aged 30-60 reading Hinglish on a phone:
+    ~1 s to take in the new picture, then ~3.2 words a second (slower than the ~4/s of fluent adults; big
+    headline words are read at a glance), plus half a second to let the line land. 4.5-7.5 s a frame, so a
+    7-frame Reel runs ~45 s: easy to read, short enough that people watch to the end."""
+    words = sum(len(b["text"].replace("|", " ").split()) for b in slide["blocks"])
+    return round(min(7.5, max(4.5, 1.0 + words / 3.2 + 0.5)) + extra, 1)
+
+
 def main(folder, sec, with_music=False):
     import json
     from reel_frames import reel_frame
@@ -137,8 +146,9 @@ def main(folder, sec, with_music=False):
     for i, f in enumerate(frames, 1):  # keep a look at what the Reel shows
         f.convert("RGB").resize((540, 960)).save(os.path.join(folder, "ig", f"_reel_frame{i:02d}.jpg"), quality=80)
     out = os.path.join(folder, "ig", "reel.mp4")
-    durs = [sec] * (len(frames) - 1) + [sec + 1.6]
-    fade = 0.35
+    durs = [reading_time(sl, sec) for sl in spec["slides"]]
+    durs[-1] += 2.0  # the closing lesson and call to action stay longer
+    fade = 0.6       # a soft, unhurried cross-fade
     total = sum(durs)
     tmp = tempfile.mkdtemp()
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
@@ -174,6 +184,6 @@ def main(folder, sec, with_music=False):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("folder"); ap.add_argument("--sec", type=float, default=3.4)
+    ap.add_argument("folder"); ap.add_argument("--sec", type=float, default=0.0, help="extra seconds on every frame")
     ap.add_argument("--music", action="store_true", help="add music (default: silent, the user adds a song in the app)")
     a = ap.parse_args(); main(a.folder, a.sec, a.music)

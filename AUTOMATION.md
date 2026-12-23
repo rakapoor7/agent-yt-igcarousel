@@ -63,6 +63,8 @@ A scheduled cloud session runs this every morning around 9 a.m. India time (IST)
        `"reel_trim": [left, top, right, bottom]` in pixels to drop just that strip. Reels never show SWIPE or arrows. Everything that matters (logo, picture, text) stays inside Instagram's safe area
        (`SAFE_*` in reel_frames.py: clear of the top bar, the right-side like/comment/share/save buttons and the
        bottom caption area); only the blurred background fills the whole screen.
+       Each frame stays long enough to read (`reading_time` in make_reel.py: ~6 s a frame by word count,
+       soft 0.6 s fades, last frame +2 s; a Reel runs ~35-55 s). Don't shorten it.
        Check `ig/_reel_frame01.jpg` … before pushing.
        The KARM PAATH logo is stamped on every slide automatically (top-left, same place on every image and Reel).
 4. Commit everything (carousels, `ig/` JPEGs, transcripts, log; video files are git-ignored) and push to `main`.
