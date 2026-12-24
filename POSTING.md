@@ -50,10 +50,15 @@ also failed. If today's carousel is already up, the catch-up parts post nothing.
    - aspect ratio or image size: re-run `prepare` (1080×1350 JPEGs), commit and push, run again.
    - caption too long or too many hashtags: shorten `caption.md`, commit and push, run again.
    - token invalid or expired (code 190) or permissions (code 10, 200): you can't fix this. Stop and say clearly that
-     the user must make a new token (Meta Business settings → System users → Generate token).
+     the user must renew the token (Graph API Explorer → Carousel Poster → Get User Access Token with the Instagram
+     and Page permissions, Karm Paath Page ticked → Extend Access Token → "token ready"). It expires 22 Feb 2027.
    Never post another row in the same run. On a final failure: status `ERROR: <Instagram's message, short>` and stop;
    the next run (afternoon, evening or next morning) retries the same row.
-7. If you can push to the repo, commit the new `ig_post.json` / `ig_reel.json` and push to main. If you can't, that's fine:
+6b. **Facebook Page:** after Instagram succeeds, the same command also posts it to the Karm Paath Facebook Page
+   (never the owner's personal profile) and writes `fb_post.json` / `fb_reel.json`. A Facebook failure prints
+   `FACEBOOK NOT POSTED (Instagram is fine)`: Instagram still counts as posted. Retry Facebook once with
+   `publish-fb` (carousel) or `publish-fb-reel` (Reel) on the same folder; if it fails again, mention it in the summary.
+7. If you can push to the repo, commit the new `ig_post.json` / `ig_reel.json` / `fb_*.json` and push to main. If you can't, that's fine:
    the sheet is the record of what was posted.
 8. End with a one-line summary: what was posted and its link, or why nothing was.
 
@@ -66,9 +71,10 @@ also failed. If today's carousel is already up, the catch-up parts post nothing.
    None → summary "no voiceover Reel ready today" (the builder makes more each morning).
 3. Set F `posting`, then `$PY -I skills/insta-story-carousel/scripts/publish_instagram.py publish-reel 03_output/<folder>`.
    Same retries, error fixes and duplicate guard as carousels (step 6 above). Never post another row in this run.
-4. Success: F `posted`, G the Instagram link, H the IST time, I add "voiceover Reel (auto)". Commit `ig_reel.json`
+4. Success: F `posted`, G the Instagram link, H the IST time, I add "voiceover Reel (auto)" (+ "FB ok" or "FB failed",
+   step 6b). Commit `ig_reel.json` and `fb_reel.json`
    and push. Failure: F `ERROR: <Instagram's message, short>`; the next evening retries it.
-5. End with: "Aaj ka voiceover Reel post ho gaya: <link>" (or why not). It becomes the user's phone notification.
+5. End with: "Aaj ka voiceover Reel post ho gaya: <link>" (+ "Facebook par bhi" if FB worked; or why not). It becomes the user's phone notification.
 
 ## Guardrails
 - At most one carousel and one Reel per day. Only the evening run posts a Reel, and only a voiceover Reel. Never post a row that isn't `queued` (or `ERROR…`, for a retry). Never delete or edit Instagram posts.

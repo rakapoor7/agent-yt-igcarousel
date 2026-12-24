@@ -23,6 +23,7 @@ import argparse, glob, json, os, re, subprocess, sys, time, urllib.parse
 
 API = "https://graph.facebook.com/v23.0"
 IG_USER = "17841457983995916"  # @karmpaath
+FB_PAGE = "1444208098786886"   # Karm Paath Facebook Page (posts there too; never the owner's personal profile)
 RAW = "https://raw.githubusercontent.com/rakapoor7/agent-yt-igcarousel/main"
 
 
@@ -199,7 +200,7 @@ def record(folder, media, link, name="ig_post.json"):
 def publish(folder, dry):
     if os.path.exists(os.path.join(folder, "ig_post.json")):
         sys.exit(f"{folder} is already posted (ig_post.json exists); not posting twice")
-    jpgs = sorted(glob.glob(os.path.join(folder, "ig", "*.jpg")))
+    jpgs = sorted(glob.glob(os.path.join(folder, "ig", "[0-9][0-9].jpg")))
     if not jpgs:
         sys.exit("run `prepare` first, then commit and push the ig/ images")
     rel = os.path.relpath(os.path.abspath(folder), os.path.abspath(os.path.join(os.path.dirname(__file__), "../../..")))
@@ -247,9 +248,71 @@ def publish(folder, dry):
     sys.exit(f"NOT POSTED after 3 full attempts. Last Instagram error: {last}")
 
 
+# ---- Facebook Page (same post, after Instagram). Never fails the Instagram run. ----
+
+def page_token():
+    """The Page's own token, fetched with the proxy-injected user token. Kept in memory only, never printed."""
+    return call("GET", FB_PAGE, {"fields": "access_token"})["access_token"]
+
+
+def fb_already(pt, cap, kind):
+    """Duplicate guard on the Page: a post/video whose text starts like this caption."""
+    key = re.sub(r"\s+", " ", cap)[:80]
+    path, field = (f"{FB_PAGE}/videos", "description") if kind == "reel" else (f"{FB_PAGE}/posts", "message")
+    data, _ = _once("GET", path, {"fields": f"id,{field}", "limit": 30, "access_token": pt})
+    if data is None or "error" in data:
+        return None  # cannot tell; the fb_*.json record is the main guard
+    for m in data.get("data", []):
+        if re.sub(r"\s+", " ", m.get(field) or "")[:80] == key:
+            return m["id"]
+    return None
+
+
+def publish_fb(folder, kind, dry=False):
+    """Post the folder's carousel (kind='carousel') or Reel (kind='reel') to the Karm Paath Page."""
+    name = "fb_reel.json" if kind == "reel" else "fb_post.json"
+    if os.path.exists(os.path.join(folder, name)):
+        print(f"Facebook: already posted ({name} exists)")
+        return
+    rel = os.path.relpath(os.path.abspath(folder), os.path.abspath(os.path.join(os.path.dirname(__file__), "../../..")))
+    base = bases()[0]
+    cap = caption_text(folder, reel=(kind == "reel"))
+    pt = page_token()
+    page = call("GET", FB_PAGE, {"fields": "name", "access_token": pt}).get("name")
+    if kind == "reel":
+        files = [f"{base}/{urllib.parse.quote(rel)}/ig/reel.mp4"]
+    else:
+        files = [f"{base}/{urllib.parse.quote(rel)}/ig/{os.path.basename(j)}"
+                 for j in sorted(glob.glob(os.path.join(folder, "ig", "[0-9][0-9].jpg")))]
+    print(f"Facebook Page: {page}  {kind}: {len(files)} file(s)")
+    if dry:
+        print("Facebook dry run: nothing posted;", "duplicate on Page" if fb_already(pt, cap, kind) else "no duplicate")
+        return
+    dup = fb_already(pt, cap, kind)
+    if dup:
+        print("Facebook: already on the Page, not posting again")
+        return record(folder, dup, f"https://www.facebook.com/{dup}", name=name)
+    if kind == "reel":
+        vid = call("POST", f"{FB_PAGE}/videos", {"file_url": files[0], "description": cap, "access_token": pt})["id"]
+        return record(folder, vid, f"https://www.facebook.com/{FB_PAGE}/videos/{vid}", name=name)
+    ids = [call("POST", f"{FB_PAGE}/photos", {"url": u, "published": "false", "access_token": pt})["id"] for u in files]
+    params = {"message": cap, "access_token": pt}
+    for i, x in enumerate(ids):
+        params[f"attached_media[{i}]"] = json.dumps({"media_fbid": x})
+    post = call("POST", f"{FB_PAGE}/feed", params)["id"]
+    return record(folder, post, f"https://www.facebook.com/{post}", name=name)
+
+
+def also_facebook(folder, kind):
+    try:
+        publish_fb(folder, kind)
+    except (IGError, KeyError, SystemExit) as e:
+        print(f"FACEBOOK NOT POSTED (Instagram is fine): {e}", flush=True)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=["prepare", "publish", "publish-reel"])
+    ap.add_argument("step", choices=["prepare", "publish", "publish-reel", "publish-fb", "publish-fb-reel"])
     ap.add_argument("folder")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
@@ -259,7 +322,17 @@ if __name__ == "__main__":
     try:
         if a.step == "publish":
             publish(a.folder, a.dry_run)
-        else:
+            if a.dry_run:
+                publish_fb(a.folder, "carousel", dry=True)
+            elif os.path.exists(os.path.join(a.folder, "ig_post.json")):
+                also_facebook(a.folder, "carousel")
+        elif a.step == "publish-reel":
             publish_reel(a.folder, a.dry_run)
+            if a.dry_run:
+                publish_fb(a.folder, "reel", dry=True)
+            elif os.path.exists(os.path.join(a.folder, "ig_reel.json")):
+                also_facebook(a.folder, "reel")
+        else:  # retry Facebook alone for a folder already on Instagram
+            publish_fb(a.folder, "reel" if a.step == "publish-fb-reel" else "carousel", a.dry_run)
     except IGError as e:
         sys.exit(f"NOT POSTED. Instagram error: {e}")
