@@ -1,0 +1,23 @@
+{
+  "_note": "Voiceover-only Reel. 'hi' is read by the voice (never shown); 'roman' is the subtitle, same word count. Gita 1.26-1.30 (Arjun sees his own family and teachers, his bow slips from his hand), 2.9 ('main nahi ladunga'), Krishna: 2.3 (dil ki kamzori chhodo, utho) and 2.38 (sukh-dukh, jeet-haar ko ek jaisa maano, phir yuddh ke liye taiyaar ho), 18.73 (Arjun is ready again). The last lines are the narrator, for the viewer.",
+  "picture": "assets/krishna-pics/lordkrishna14.jpeg",
+  "segments": [
+    {"hi": "सबसे बड़े योद्धा के हाथ भी काँपे थे।",
+     "roman": "Sabse bade yoddha ke haath bhi kaanpe the."},
+    {"hi": "कुरुक्षेत्र में अर्जुन ने सामने अपने ही भाई और गुरु देखे। उसके हाथ से धनुष फिसलने लगा।",
+     "roman": "Kurukshetra mein Arjun ne saamne apne hi bhai aur guru dekhe. Uske haath se dhanush phisalne laga."},
+    {"hi": "उसने कृष्ण से कहा: केशव, मैं नहीं लड़ूँगा।",
+     "roman": "Usne Krishna se kaha: Keshav, main nahi ladunga."},
+    {"hi": "कृष्ण ने उसे देखा... और बोले:",
+     "roman": "Krishna ne use dekha... aur bole:"},
+    {"hi": "अर्जुन, दिल की ये कमज़ोरी छोड़ो... और उठ खड़े हो।",
+     "roman": "Arjun, dil ki ye kamzori chhodo... aur uth khade ho."},
+    {"hi": "सुख हो या दुख, जीत हो या हार, दोनों को एक जैसा मानो। फिर युद्ध के लिए तैयार हो जाओ।",
+     "roman": "Sukh ho ya dukh, jeet ho ya haar, dono ko ek jaisa maano. Phir yuddh ke liye taiyaar ho jao."},
+    {"hi": "और अर्जुन ने धनुष फिर उठा लिया।",
+     "roman": "Aur Arjun ne dhanush phir utha liya."},
+    {"hi": "कभी ज़िम्मेदारियों के बोझ से आपके हाथ काँपें, तो घबराइए मत। कृष्ण का नाम लीजिए... और अगला कदम उठाइए।",
+     "roman": "Kabhi zimmedariyon ke bojh se aapke haath kaanpein, to ghabraiye mat. Krishna ka naam lijiye... aur agla kadam uthaiye."}
+  ],
+  "cta": "Follow karo • Share karo"
+}

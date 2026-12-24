@@ -2,6 +2,15 @@
 
 Newest first. One entry per run. Krishna pictures used are listed so they aren't repeated too often.
 
+## 2026-12-24 (daily run)
+- No new links in the sheet; no new carousels.
+- Voiceover Reel made: 06-my-hands-are-trembling-kurukshetra (52.8 s, 95 words). Gita 1.26-1.30, 2.3, 2.9, 2.38, 18.73.
+  Lesson picked: "haath kaanpein, phir bhi agla kadam uthao" - score 25/30 (life 4x2, heart 4, hook 4, share 4, truth 5).
+  Krishna picture used: lordkrishna14 (Arjun kneeling before Krishna).
+- Voiceover Reels ready: 2 (15 for this evening, 06 for the next).
+- Note: `publish_instagram.py` uses the same `caption.md` for a folder's carousel and Reel. 06's carousel was already posted,
+  so its caption.md is now the Reel's. Voice a story only after its carousel is posted (or if it is Reel only).
+
 ## 2026-12-23 (daily run)
 - Row 5 https://youtu.be/2awkPU5MnF0 (Tattvira, "Positive socho"): 2 carousels, 7 slides each, silent Reels
   - 11 "Positive Socho Nahi Kaha" (Arjun and the one question): https://drive.google.com/drive/folders/1f8_dxdOmUMgfvX3gZDi-1jt01xFAuvKk

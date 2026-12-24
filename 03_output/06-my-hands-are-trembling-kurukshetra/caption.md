@@ -1,13 +1,14 @@
 # Instagram caption
 
-Sabse bada yoddha bhi darr gaya tha. 🏹
+Sabse bade yoddha ke haath bhi kaanpe the. 🏹
 
-Yuddh se pehle Arjun ke haath kaanpne lage.
-Krishna bole: "Jeet ho ya haar, dono ek jaise. Utho. Apna kaam karo."
+Arjun ne kaha: "Keshav, main nahi ladunga."
+Krishna ne kaha: "Dil ki kamzori chhodo. Utho."
 
-Darr jaane ka intezaar mat karo. Darr ke saath hi aage badho. 🙏
+Sukh ho ya dukh, jeet ho ya haar, dono ko ek jaisa maano. 🙏
+Bas agla kadam uthao.
 
-💬 Comment mein likho: "Main taiyaar hoon"
-📩 Family group mein bhejo, ya us apne ko jo aaj ghabraya hua hai.
+💬 Aaj aap kaunsi ladaai lad rahe ho? Comment mein "Jai Shri Krishna" likho.
+📩 Us apne ko bhejo jo sabka bojh akele utha raha hai.
 
-#krishna #arjun #bhagavadgita #geetagyan #mahabharat #jaishrikrishna #hindimotivation #krishnavani #sanatandharma #motivation
+#krishna #arjun #bhagavadgita #geetagyan #mahabharat #krishnavani #jaishrikrishna #hindimotivation #sanatandharma #karmpaath
