@@ -7,7 +7,8 @@ The carousel is motivational and follows AIDA (Attention, Interest, Desire, Acti
 Scheduled sessions, all automatic (IST): 7:24 a.m. posts the next carousel; 8:34 a.m. the builder (`AUTOMATION.md`)
 makes carousels from new sheet links and keeps 2 voiceover Reels ready; 1:14 p.m. carousel catch-up only;
 8:47 p.m. carousel catch-up, then posts one voiceover Reel (`POSTING.md`). Every day: 1 carousel + 1 voiceover Reel.
-Each post also goes to the Karm Paath Facebook Page (never the owner's personal profile).
+Each voiceover Reel also goes to the Karm Paath Facebook Page (never the owner's personal profile). Carousels are
+Instagram only: Facebook shows several photos as a grid, out of story order.
 - Brand: the page is **KARM PAATH** (@karmpaath). Always write it as "KARM PAATH". The logo (`skills/insta-story-carousel/assets/logo/`)
   is stamped top-left on every slide and Reel by the builder; keep it the same place everywhere.
 

@@ -54,11 +54,12 @@ also failed. If today's carousel is already up, the catch-up parts post nothing.
      and Page permissions, Karm Paath Page ticked → Extend Access Token → "token ready"). It expires 22 Feb 2027.
    Never post another row in the same run. On a final failure: status `ERROR: <Instagram's message, short>` and stop;
    the next run (afternoon, evening or next morning) retries the same row.
-6b. **Facebook Page:** after Instagram succeeds, the same command also posts it to the Karm Paath Facebook Page
-   (never the owner's personal profile) and writes `fb_post.json` / `fb_reel.json`. A Facebook failure prints
-   `FACEBOOK NOT POSTED (Instagram is fine)`: Instagram still counts as posted. Retry Facebook once with
-   `publish-fb` (carousel) or `publish-fb-reel` (Reel) on the same folder; if it fails again, mention it in the summary.
-7. If you can push to the repo, commit the new `ig_post.json` / `ig_reel.json` / `fb_*.json` and push to main. If you can't, that's fine:
+6b. **Facebook Page (Reels only):** after a Reel succeeds on Instagram, `publish-reel` also posts it to the Karm Paath
+   Facebook Page (never the owner's personal profile) and writes `fb_reel.json`. **Carousels are never posted to
+   Facebook** (photos show as a grid there, out of story order). A Facebook failure prints
+   `FACEBOOK NOT POSTED (Instagram is fine)`: Instagram still counts as posted. Retry once with `publish-fb-reel` on the
+   same folder; if it fails again, mention it in the summary.
+7. If you can push to the repo, commit the new `ig_post.json` / `ig_reel.json` / `fb_reel.json` and push to main. If you can't, that's fine:
    the sheet is the record of what was posted.
 8. End with a one-line summary: what was posted and its link, or why nothing was.
 

@@ -248,7 +248,9 @@ def publish(folder, dry):
     sys.exit(f"NOT POSTED after 3 full attempts. Last Instagram error: {last}")
 
 
-# ---- Facebook Page (same post, after Instagram). Never fails the Instagram run. ----
+# ---- Facebook Page: Reels only (same Reel, after Instagram). Never fails the Instagram run. ----
+# Carousels are NOT posted to Facebook: a multi-photo Page post shows as a grid that people open in any order,
+# which breaks the story sequence (the user's decision, 25 Dec 2026).
 
 def page_token():
     """The Page's own token, fetched with the proxy-injected user token. Kept in memory only, never printed."""
@@ -312,7 +314,7 @@ def also_facebook(folder, kind):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=["prepare", "publish", "publish-reel", "publish-fb", "publish-fb-reel"])
+    ap.add_argument("step", choices=["prepare", "publish", "publish-reel", "publish-fb-reel"])
     ap.add_argument("folder")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
@@ -321,18 +323,14 @@ if __name__ == "__main__":
         sys.exit(0)
     try:
         if a.step == "publish":
-            publish(a.folder, a.dry_run)
-            if a.dry_run:
-                publish_fb(a.folder, "carousel", dry=True)
-            elif os.path.exists(os.path.join(a.folder, "ig_post.json")):
-                also_facebook(a.folder, "carousel")
+            publish(a.folder, a.dry_run)  # carousels stay on Instagram only: Facebook shows photos as a grid, out of order
         elif a.step == "publish-reel":
             publish_reel(a.folder, a.dry_run)
             if a.dry_run:
                 publish_fb(a.folder, "reel", dry=True)
             elif os.path.exists(os.path.join(a.folder, "ig_reel.json")):
                 also_facebook(a.folder, "reel")
-        else:  # retry Facebook alone for a folder already on Instagram
-            publish_fb(a.folder, "reel" if a.step == "publish-fb-reel" else "carousel", a.dry_run)
+        else:  # retry Facebook alone for a Reel already on Instagram
+            publish_fb(a.folder, "reel", a.dry_run)
     except IGError as e:
         sys.exit(f"NOT POSTED. Instagram error: {e}")
