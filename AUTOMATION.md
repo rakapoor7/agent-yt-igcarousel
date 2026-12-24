@@ -75,7 +75,7 @@ A scheduled cloud session runs this every morning around 8:34 a.m. India time (I
    (2) today's new stories. Follow `skills/insta-story-carousel/references/voiceover.md` exactly: a DIVINE story
    (Krishna, Arjun, Kurukshetra, the Gita) carrying that story's lesson, never an everyday example; Krishna speaks only
    real Gita verses; pause only where the meaning pauses; 80–95 words; words pop in as they are spoken.
-   Write `voiceover.json`, `caption.md` and `ig/caption.txt` (the voiceover's own caption, not the carousel's), run
+   Write `voiceover.json` and `reel_caption.md` (the Reel's own caption; never overwrite the carousel's `caption.md`), run
    `voice_reel.py`, check frames, and add the picture to `automation/log.md`. Its note in column I: "voiceover Reel ready".
    A voiceover Reel's story must not be the same as the carousel posted that day (the evening run checks this).
    If ElevenLabs refuses (credits/quota/401): make no more Reels today, log it, say so in the summary.

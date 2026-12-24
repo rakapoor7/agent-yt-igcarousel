@@ -74,6 +74,6 @@ $PY -I skills/insta-story-carousel/scripts/voice_reel.py 03_output/<folder>
 - The ElevenLabs key is a network secret the proxy adds for api.elevenlabs.io. Never put a key in code or the repo.
 - ~600–900 credits a Reel (plan: 30,000 a month). If ElevenLabs answers "quota" / "credits" / 401, stop making Reels,
   log it, and say so in the summary: the user must top up or renew the plan.
-- Also write `caption.md` (`# Instagram caption` heading + caption: hook, 2–3 short lines, the lesson, a comment
+- Also write `reel_caption.md` (NOT caption.md, which belongs to the carousel; `# Instagram caption` heading + caption: hook, 2–3 short lines, the lesson, a comment
   prompt, a share prompt, ~10 hashtags, no credit line) and `ig/caption.txt` (same text without the heading).
 - Check a few frames (`ffmpeg -ss <t> -i ig/reel.mp4 -frames:v 1 x.jpg`) before pushing.

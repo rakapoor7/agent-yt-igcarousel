@@ -96,8 +96,10 @@ def prepare(folder):
         print(out)
 
 
-def caption_text(folder):
-    t = open(os.path.join(folder, "caption.md"), encoding="utf-8").read()
+def caption_text(folder, reel=False):
+    """The carousel's caption.md; a Reel uses reel_caption.md when the folder has one (voiceover Reels have their own)."""
+    name = "reel_caption.md" if reel and os.path.exists(os.path.join(folder, "reel_caption.md")) else "caption.md"
+    t = open(os.path.join(folder, name), encoding="utf-8").read()
     t = re.sub(r"^#.*\n+", "", t).strip()  # drop the "# Instagram caption" heading
     if len(t) > 2200:
         sys.exit("caption.md is longer than Instagram's 2200 characters")
@@ -131,7 +133,7 @@ def publish_reel(folder, dry):
                               capture_output=True, text=True).stdout == "200"]
     if not good:
         sys.exit("Reel video not public on GitHub yet (commit and push it first)")
-    cap = caption_text(folder)
+    cap = caption_text(folder, reel=True)
     acct = call("GET", IG_USER, {"fields": "username"})
     print(f"account: @{acct.get('username')}  reel: {good[0]}  caption: {len(cap)} chars")
     if dry:
