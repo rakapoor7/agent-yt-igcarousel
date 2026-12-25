@@ -1,0 +1,39 @@
+{
+  "_note": "Voiceover-only Reel. 'hi' is read by the voice (never shown); 'roman' is the subtitle, same word count. Mahabharata, Drona Parva: Arjun's vow to defeat Jayadrath before sunset, the sun hidden and then seen again. Krishna's one line is Gita 9.31 (na me bhaktah pranashyati). The last lines are the narrator, for the viewer.",
+  "picture": "assets/krishna-pics/lordkrishna5.jpeg",
+  "segments": [
+    {
+      "hi": "सबको लगा सूरज डूब गया... और अर्जुन हार गया।",
+      "roman": "Sabko laga sooraj doob gaya... aur Arjun haar gaya."
+    },
+    {
+      "hi": "अभिमन्यु को खोने के बाद अर्जुन ने कसम खाई थी: कल शाम से पहले जयद्रथ को हराऊँगा।",
+      "roman": "Abhimanyu ko khone ke baad Arjun ne kasam khaayi thi: kal shaam se pehle Jayadrath ko haraunga."
+    },
+    {
+      "hi": "पर शाम से पहले ही आसमान काला हो गया।",
+      "roman": "Par shaam se pehle hi aasmaan kaala ho gaya."
+    },
+    {
+      "hi": "पर साथ में थे कृष्ण, जिन्होंने गीता में कहा था:",
+      "roman": "Par saath mein the Krishna, jinhone Gita mein kaha tha:"
+    },
+    {
+      "hi": "अर्जुन, मेरे भक्त का कभी नाश नहीं होता।",
+      "roman": "Arjun, mere bhakt ka kabhi naash nahi hota."
+    },
+    {
+      "hi": "तभी अँधेरा हटा... और सूरज चमक उठा। वो डूबा नहीं था। बस छुप गया था।",
+      "roman": "Tabhi andhera hata... aur sooraj chamak utha. Wo dooba nahi tha. Bas chhup gaya tha."
+    },
+    {
+      "hi": "अर्जुन ने तीर चलाया... और कसम पूरी हुई।",
+      "roman": "Arjun ne teer chalaya... aur kasam poori hui."
+    },
+    {
+      "hi": "आज आपके जीवन में अँधेरा है, तो हिम्मत मत हारिए। कृष्ण पर भरोसा रखिए... अभी शाम नहीं हुई।",
+      "roman": "Aaj aapke jeevan mein andhera hai, to himmat mat haariye. Krishna par bharosa rakhiye... abhi shaam nahi hui."
+    }
+  ],
+  "cta": "Follow karo • Share karo"
+}

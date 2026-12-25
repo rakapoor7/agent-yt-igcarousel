@@ -1,0 +1,234 @@
+{
+  "source_video": "https://www.youtube.com/watch?v=N9Wf1efKerY",
+  "language": "Hinglish (Hindi in Roman letters)",
+  "_note": "A student sits down to study but the fear of the result takes over (03:02); Krishna once taught a confused Arjun: karm karo, phal ki chinta mat karo (Gita 2.47); the student asks a better question; the last slide is for the parents. One video frame (4:40).",
+  "slides": [
+    {
+      "type": "text",
+      "aida": "Attention",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.1,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Kitaab khuli hai. Par mann mein…"
+        },
+        {
+          "style": "big",
+          "text": "Result ka|*darr hai.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Krishna ke paas iska jawab hai…"
+        }
+      ],
+      "swipe": "SWIPE"
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.95,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Ek student raat ko padhne baitha…"
+        },
+        {
+          "style": "big",
+          "text": "Mann bola:|*“90% aayega?”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Phir ek aur darr aaya…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.9,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Ab padhai nahi, bas ye sawaal:"
+        },
+        {
+          "style": "big",
+          "text": "“Mummy-Papa|*kya kahenge?”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Saari taakat chinta mein chali gayi…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.0,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Kurukshetra mein Arjun bhi uljha tha…"
+        },
+        {
+          "style": "big",
+          "text": "Tab Krishna ne|*raasta dikhaya.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Unki baat aaj bhi kaam aati hai…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.1,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Krishna ne Arjun se kaha:"
+        },
+        {
+          "style": "big",
+          "text": "“Karm karo.|*Phal ki chinta nahi.”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Yaani mehnat poori, result ka darr nahi."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.2,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Ab student ne khud se poocha:"
+        },
+        {
+          "style": "big",
+          "text": "“Kya main|*samajh raha hoon?”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Darr kam hua. Padhai shuru hui…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Action",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0.12,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.3,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Aaj apne bachche se kaho:"
+        },
+        {
+          "style": "big",
+          "text": "“Number nahi,|*mehnat dekhenge.”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Report card ek saal ka. Hunar zindagi bhar."
+        }
+      ],
+      "cta": "Save karo • Share karo"
+    }
+  ],
+  "reel_art": "frames/t280.png"
+}

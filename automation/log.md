@@ -2,6 +2,18 @@
 
 Newest first. One entry per run. Krishna pictures used are listed so they aren't repeated too often.
 
+## 2026-12-25 (daily run)
+- Row 7 https://www.youtube.com/watch?v=N9Wf1efKerY (Yuktivaan, Krishna's study code): 1 carousel, 7 slides
+  - 16 "Result Ka Darr" (the fear of marks, Gita 2.47, for parents): https://drive.google.com/drive/folders/1MHBec_4mtrI3B6-fZ_UQLTRgngfv59Rg
+  - Lesson picked: "mehnat poori, result ka darr nahi" - score 24/30 (life 4x2, heart 4, hook 4, share 4, truth 4).
+    The rest of the video is a list of study tips for students, so only one carousel.
+- Row 8 https://youtu.be/yKUxSF_tNGw: YouTube refused the download (HTTP 403 every time, once "not a bot"; 6 tries). Column B: ERROR.
+  Clear that cell to have the next run try again.
+- Voiceover Reel made: 05-the-sun-never-set-kurukshetra (50.6 s, 94 words). Arjun's vow and the hidden sun; Krishna's line is Gita 9.31.
+  Lesson picked: "abhi shaam nahi hui, Krishna par bharosa rakho" - score 27/30 (life 4x2, heart 5, hook 5, share 4, truth 5).
+  Krishna picture used: lordkrishna5 (Krishna with the chakra before the sun).
+- Voiceover Reels ready: 2 (06 for this evening, 05 for the next).
+
 ## 2026-12-24 (daily run)
 - No new links in the sheet; no new carousels.
 - Voiceover Reel made: 06-my-hands-are-trembling-kurukshetra (52.8 s, 95 words). Gita 1.26-1.30, 2.3, 2.9, 2.38, 18.73.
