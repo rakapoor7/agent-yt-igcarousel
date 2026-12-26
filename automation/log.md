@@ -2,6 +2,15 @@
 
 Newest first. One entry per run. Krishna pictures used are listed so they aren't repeated too often.
 
+## 2026-12-26 (daily run)
+- No new links in the sheet; no new carousels. Row 8 still says ERROR (YouTube refused the download on 25 Dec); clear that cell to retry.
+- Voiceover Reel made: 09-tumhara-dushman-jaag-gaya-gita (46.9 s, 96 words). Arjun's fear that a wandering mind wastes all effort.
+  Gita 6.37-6.38 (Arjun), 6.40 and 6.26 (Krishna). Not 6.5-6.6 again: Reel 15 already used "mann dost, mann dushman".
+  Lesson picked: "adhoori koshish bekaar nahi jaati, aaj phir shuru karo" - score 27/30 (life 4x2, heart 5, hook 5, share 4, truth 5).
+  Krishna picture used: lordkrishna1 (Krishna with the flute before the moon).
+- Voiceover Reels ready: 2 (05 for this evening, 09 for the next).
+- Carousels still queued: 3 (12, 14, 16), enough for 27-29 Dec. New sheet links are needed after that.
+
 ## 2026-12-25 (daily run)
 - Row 7 https://www.youtube.com/watch?v=N9Wf1efKerY (Yuktivaan, Krishna's study code): 1 carousel, 7 slides
   - 16 "Result Ka Darr" (the fear of marks, Gita 2.47, for parents): https://drive.google.com/drive/folders/1MHBec_4mtrI3B6-fZ_UQLTRgngfv59Rg
