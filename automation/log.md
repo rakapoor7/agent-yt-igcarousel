@@ -2,6 +2,15 @@
 
 Newest first. One entry per run. Krishna pictures used are listed so they aren't repeated too often.
 
+## 2026-12-27 (daily run)
+- No new links in the sheet; no new carousels. Row 8 still says ERROR (YouTube refused the download on 25 Dec); clear that cell to retry.
+- Voiceover Reel made: 10-jalan-kiska-apmaan-gita (50.2 s, 94 words). Arjun asks where to see Krishna; the answer turns envy into respect.
+  Gita 10.17 (Arjun), 10.41 (Krishna).
+  Lesson picked: "jis hunar se jalan hoti hai, usmein bhi Krishna hain" - score 26/30 (life 4x2, heart 4, hook 5, share 4, truth 5).
+  Krishna picture used: lordkrishna11 (Krishna with the flute, pink and orange sunset).
+- Voiceover Reels ready: 2 (09 for this evening, 10 for the next).
+- Carousels still queued: 2 (14, 16), enough for 28-29 Dec. New sheet links are needed for 30 Dec onwards.
+
 ## 2026-12-26 (daily run)
 - No new links in the sheet; no new carousels. Row 8 still says ERROR (YouTube refused the download on 25 Dec); clear that cell to retry.
 - Voiceover Reel made: 09-tumhara-dushman-jaag-gaya-gita (46.9 s, 96 words). Arjun's fear that a wandering mind wastes all effort.

@@ -1,0 +1,21 @@
+{
+  "_note": "Voiceover-only Reel. 'hi' is read by the voice (never shown); 'roman' is the subtitle, same word count. Arjun's question is Gita 10.17 (in what forms should I think of you?). Krishna's answer is Gita 10.41 (whatever is glorious, beautiful or powerful comes from a part of my splendour). The first and last lines are the narrator, for the viewer.",
+  "picture": "assets/krishna-pics/lordkrishna11.jpeg",
+  "segments": [
+    {"hi": "किसी और की तरक्की देखकर मन में जलन होती है? तो कृष्ण की ये बात सुनिए।",
+     "roman": "Kisi aur ki tarakki dekhkar mann mein jalan hoti hai? To Krishna ki ye baat suniye."},
+    {"hi": "कुरुक्षेत्र में अर्जुन ने कृष्ण से पूछा:",
+     "roman": "Kurukshetra mein Arjun ne Krishna se poocha:"},
+    {"hi": "केशव, मैं आपको कहाँ देखूँ? किस किस रूप में आपका ध्यान करूँ?",
+     "roman": "Keshav, main aapko kahan dekhun? Kis kis roop mein aapka dhyan karun?"},
+    {"hi": "कृष्ण ने जवाब दिया:",
+     "roman": "Krishna ne jawab diya:"},
+    {"hi": "अर्जुन, जहाँ भी तुम्हें सुंदरता, शक्ति या महानता दिखे... समझ लो वो मेरे ही प्रकाश का एक छोटा सा हिस्सा है।",
+     "roman": "Arjun, jahan bhi tumhe sundarta, shakti ya mahaanta dikhe... samajh lo wo mere hi prakash ka ek chhota sa hissa hai."},
+    {"hi": "यानी जिस हुनर से आपको जलन होती है... उसमें भी कृष्ण ही चमक रहे हैं।",
+     "roman": "Yaani jis hunar se aapko jalan hoti hai... usmein bhi Krishna hi chamak rahe hain."},
+    {"hi": "अब कोई आपसे आगे निकले, तो जलिए मत। मन में हाथ जोड़िए... और कहिए: कृष्ण, आप यहाँ भी हैं।",
+     "roman": "Ab koi aapse aage nikle, to jaliye mat. Mann mein haath jodiye... aur kahiye: Krishna, aap yahan bhi hain."}
+  ],
+  "cta": "Follow karo • Share karo"
+}
