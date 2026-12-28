@@ -1,0 +1,191 @@
+{
+  "source_video": "https://youtu.be/jHL4C_I_VWY",
+  "language": "Hinglish (Hindi in Roman letters)",
+  "_note": "Lakshmi ji worries about suffering humans and asks Vishnu ji if a maker doesn't worry when his picture is spoiled; he answers that without night nobody would know day, and without thorns nobody would value the flower; Krishna taught Arjun the same (Gita 2.14: joy and sorrow come and go, bear them); morning will come. Picture lordkrishna3, getting brighter: the video's frames are TV actors.",
+  "slides": [
+    {
+      "type": "text",
+      "aida": "Attention",
+      "scene": {
+        "img": "assets/krishna-pics/lordkrishna3.jpeg",
+        "tone": "gold",
+        "sparkles": false,
+        "props": []
+      },
+      "ty": 0.575,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Dukh mein sab yahi poochte hain:"
+        },
+        {
+          "style": "big",
+          "text": "“Prabhu, raat|*kyun banayi?”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Vishnu ji ne iska jawab diya…"
+        }
+      ],
+      "swipe": "SWIPE"
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "scene": {
+        "img": "assets/krishna-pics/lordkrishna3.jpeg",
+        "tone": "lost",
+        "sparkles": false,
+        "props": []
+      },
+      "ty": 0.575,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Lakshmi ji pareshan thin…"
+        },
+        {
+          "style": "big",
+          "text": "Insaan|*dukh mein tha.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Unhone Vishnu ji se sawaal kiya…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "scene": {
+        "img": "assets/krishna-pics/lordkrishna3.jpeg",
+        "tone": "lost",
+        "sparkles": false,
+        "props": []
+      },
+      "ty": 0.575,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "“Insaan aapki banayi tasveer hai."
+        },
+        {
+          "style": "big",
+          "text": "Koi use|*bigaad de…",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "To kya aapko chinta nahi hogi?”"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "scene": {
+        "img": "assets/krishna-pics/lordkrishna3.jpeg",
+        "tone": "gold",
+        "sparkles": false,
+        "props": []
+      },
+      "ty": 0.575,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Vishnu ji muskuraaye… aur bole:"
+        },
+        {
+          "style": "big",
+          "text": "“Raat nahi,|*to din kaisa?”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Andhera hi ujaale ki keemat batata hai…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "scene": {
+        "img": "assets/krishna-pics/lordkrishna3.jpeg",
+        "tone": "gold",
+        "sparkles": false,
+        "props": []
+      },
+      "ty": 0.575,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Phir unhone samjhaya:"
+        },
+        {
+          "style": "big",
+          "text": "“Kaante hain,|*tabhi phool pyaara.”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Yahi baat Krishna ne bhi sikhayi…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "scene": {
+        "img": "assets/krishna-pics/lordkrishna3.jpeg",
+        "tone": "glory",
+        "sparkles": true,
+        "props": []
+      },
+      "ty": 0.575,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Krishna ne Arjun se kaha:"
+        },
+        {
+          "style": "big",
+          "text": "“Sukh-dukh|*aate-jaate hain.”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Sardi-garmi ki tarah. Bas sehna seekho…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Action",
+      "scene": {
+        "img": "assets/krishna-pics/lordkrishna3.jpeg",
+        "tone": "glory",
+        "sparkles": true,
+        "props": []
+      },
+      "ty": 0.575,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Aaj aapke jeevan mein raat hai?"
+        },
+        {
+          "style": "big",
+          "text": "Himmat rakho.|*Subah aayegi.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Krishna par bharosa rakho."
+        }
+      ],
+      "cta": "Save karo • Share karo"
+    }
+  ]
+}

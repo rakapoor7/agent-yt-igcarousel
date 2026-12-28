@@ -1,0 +1,265 @@
+{
+  "source_video": "https://youtu.be/Bw8xCpBts6o",
+  "language": "Hinglish (Hindi in Roman letters)",
+  "_note": "A child asks Bhagwan Vishnu four questions (family, world, karm, life), then climbs into his lap and wants nothing more: he has found his home. Krishna tells Arjun the same in Gita 18.66 (take refuge in me, do not grieve). Picture lordkrishna9, arms open: the video's frames are TV actors.",
+  "slides": [
+    {
+      "type": "text",
+      "aida": "Attention",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.9,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Ek bachche ne 4 sawaal pooche…"
+        },
+        {
+          "style": "big",
+          "text": "Phir wo|*chup ho gaya.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Use aisa kya mil gaya?"
+        }
+      ],
+      "swipe": "SWIPE"
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.8,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Usne Bhagwan Vishnu se poocha:"
+        },
+        {
+          "style": "big",
+          "text": "“Parivaar|*kya hai?”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Bhagwan pyaar se muskuraaye…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.82,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Bhagwan bole: “Parivaar wo hai…"
+        },
+        {
+          "style": "big",
+          "text": "Jo jeene ki|*wajah de.”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "“Aur sansaar?” bachche ne phir poocha…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.84,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "“Poori dharti ek hi parivaar hai.”"
+        },
+        {
+          "style": "big",
+          "text": "“Aur karm|*kya hai?”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Ye uska teesra sawaal tha…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.88,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "“Karm pooja hai.” “Aur jeevan, Bhagwan?”"
+        },
+        {
+          "style": "big",
+          "text": "“Jeevan mera|*vardaan hai.”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "“Aur kuch poochna hai?” Bhagwan bole…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.95,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Bachcha unki god mein aa gaya:"
+        },
+        {
+          "style": "big",
+          "text": "“Mujhe mera|*ghar mil gaya.”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Ab use kuch nahi chahiye tha…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.0,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Krishna ne Arjun se yahi kaha:"
+        },
+        {
+          "style": "big",
+          "text": "“Meri sharan|*mein aao.”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "“Chinta mat karo.” Wahi hamara ghar hai…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Action",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.05,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Aaj raat, sone se pehle kaho:"
+        },
+        {
+          "style": "big",
+          "text": "“Krishna, main|*aapka hoon.”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Bas itna. Mann halka ho jayega."
+        }
+      ],
+      "cta": "Save karo • Share karo"
+    }
+  ]
+}

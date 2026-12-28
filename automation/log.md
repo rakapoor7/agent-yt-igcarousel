@@ -2,6 +2,25 @@
 
 Newest first. One entry per run. Krishna pictures used are listed so they aren't repeated too often.
 
+## 2026-12-28 (daily run, Monday)
+- Row 8 https://youtu.be/jHL4C_I_VWY (Shaant Gyan, Vishnu and Lakshmi): 2 carousels, 7 slides each
+  - 17 "Rishta Bikhar Gaya" (a broken string of pearls, Gita 7.7): https://drive.google.com/drive/folders/1zXI6TKG0Kw-PUIIl9FyJkJ8NLTmNfFso
+    Lesson: "gusse mein rishte ki dor mat todo" - score 28/30 (life 5x2, heart 5, hook 4, share 4, truth 5). Picture: lordkrishna4.
+  - 18 "Raat Kyun Banayi" (no day without night, Gita 2.14): https://drive.google.com/drive/folders/1NRy6zEx8jAlDpBx2JNPCJHBLEolk3bkE
+    Lesson: "dukh ki raat bhi guzar jaati hai" - score 27/30 (life 4x2, heart 5, hook 5, share 4, truth 5). Picture: lordkrishna3.
+- Row 9 https://youtu.be/Bw8xCpBts6o (Shaant Gyan, the child's questions): 1 carousel, 8 slides
+  - 19 "Mera Ghar Mil Gaya" (Gita 18.66): https://drive.google.com/drive/folders/1yDUq4v-UhvHXEEwwYDe0C7gUkuaRpzpw
+    Lesson: "sab sawaalon ka jawab uski sharan mein hai" - score 27/30 (life 4x2, heart 5, hook 4, share 5, truth 5). Picture: lordkrishna9.
+    Only 03:39-08:05 could be read (burned-in subtitles, Hindi OCR); the first 3.5 minutes have no captions. The "forgive" lesson was left out (too close to 17).
+- Krishna pictures used because both videos are TV actors. Both downloads were refused several times ("not a bot", 403) before working.
+- `ocr_subtitles.py` reads English only; Hindi needs `apt-get install -y tesseract-ocr-hin` and `tesseract -l hin` (done by hand this time).
+- Voiceover Reel made: 11-positive-socho-nahi-kaha-krishna (50.8 s, 88 words). Arjun's tears at Kurukshetra. Gita 2.7 (Arjun), 2.14 (Krishna).
+  Lesson picked: "aansu chhupao mat, Krishna ke saamne dil kholo; dukh guzar jaata hai" - score 28/30 (life 5x2, heart 5, hook 4, share 4, truth 5).
+  Krishna picture used: lordkrishna13 (Krishna by the lake, full moon).
+- Voiceover Reels ready: 2 (10 for this evening, 11 for the next). 11 and carousel 18 both use Gita 2.14; they should not land on the same day.
+- Carousels queued: 4 (16, 17, 18, 19), enough for 29 Dec - 1 Jan.
+- Performance check: the last 10 posts have almost no reach (31 views in total, 0 likes, 0 followers). See `automation/trends.md`.
+
 ## 2026-12-27 (daily run)
 - No new links in the sheet; no new carousels. Row 8 still says ERROR (YouTube refused the download on 25 Dec); clear that cell to retry.
 - Voiceover Reel made: 10-jalan-kiska-apmaan-gita (50.2 s, 94 words). Arjun asks where to see Krishna; the answer turns envy into respect.

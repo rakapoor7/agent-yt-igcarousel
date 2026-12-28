@@ -1,0 +1,233 @@
+{
+  "source_video": "https://youtu.be/jHL4C_I_VWY",
+  "language": "Hinglish (Hindi in Roman letters)",
+  "_note": "Vishnu ji tells Lakshmi ji that anger burns good feelings, and a broken bond is like a broken string of pearls; she adds that ruining is easy, rebuilding takes years; Krishna says in Gita 7.7 that everything is strung on him like pearls on a thread; so make the first call. The video says 'sandhi' (a pact between two sides); here it is a relationship. Picture lordkrishna4: the video's frames are TV actors.",
+  "slides": [
+    {
+      "type": "text",
+      "aida": "Attention",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.0,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Gussa bas do minute ka tha…"
+        },
+        {
+          "style": "big",
+          "text": "Aur rishta|*bikhar gaya.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Vishnu ji ne iski wajah batayi thi…"
+        }
+      ],
+      "swipe": "SWIPE"
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.8,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Vishnu ji Lakshmi ji se bole:"
+        },
+        {
+          "style": "big",
+          "text": "“Gussa|*aag jaisa hai.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Achhi bhaavnaon ko pal mein jala deta hai.”"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.85,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "“Aur rishta mala jaisa hai…"
+        },
+        {
+          "style": "big",
+          "text": "Dor tooti,|*moti bikhre.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Unhe phir se pirona aasaan nahi.”"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Interest",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 0.9,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Lakshmi ji ne bhi kaha:"
+        },
+        {
+          "style": "big",
+          "text": "“Ujaadna|*aasaan hai.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Phir se basaane mein saalon lagte hain.”"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.05,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Par Gita mein Krishna kehte hain:"
+        },
+        {
+          "style": "big",
+          "text": "“Sab mujhmein|*piroye hain.”",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Jaise ek dhaage mein moti…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Desire",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.15,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Yaani aapke rishte mein bhi…"
+        },
+        {
+          "style": "big",
+          "text": "Krishna hi|*wo dor hain.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "To gusse mein ye dor mat todo…"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "aida": "Action",
+      "art": {
+        "path": "frames/bg.png",
+        "fx": 0.5,
+        "fy": 0.5,
+        "zoom": 1.0,
+        "warm": 0,
+        "fade": [
+          0.495,
+          0.535
+        ]
+      },
+      "light": 1.25,
+      "ty": 0.535,
+      "blocks": [
+        {
+          "style": "kicker",
+          "text": "Koi apna aapse rootha hai?"
+        },
+        {
+          "style": "big",
+          "text": "Pehla phone|*aap karo.",
+          "size": 108
+        },
+        {
+          "style": "body",
+          "text": "Dor jud jayegi. Krishna saath hain."
+        }
+      ],
+      "cta": "Save karo • Share karo"
+    }
+  ]
+}
