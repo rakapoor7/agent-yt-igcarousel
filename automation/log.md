@@ -2,6 +2,16 @@
 
 Newest first. One entry per run. Krishna pictures used are listed so they aren't repeated too often.
 
+## 2026-12-29 (daily run)
+- No new links in the sheet; no new carousels.
+- Voiceover Reel made: 12-mann-nahi-lag-raha-krishna (50.5 s, 99 words). Arjun puts his bow down; Krishna tells him why he himself never stops.
+  Gita 1.47 (Arjun), 3.22 and 3.24 (Krishna).
+  Lesson picked: "koi dekhe ya na dekhe, Krishna dekh rahe hain; apna kaam unhe saunp do" - score 28/30 (life 5x2, heart 5, hook 4, share 4, truth 5).
+  Krishna picture used: lordkrishna10 (Krishna on the cliff, night sky).
+- Voiceover Reels ready: 2 (11 for this evening, 12 for the next).
+- Carousels still queued: 3 (17, 18, 19), enough for 30 Dec - 1 Jan. New sheet links are needed for 2 Jan onwards.
+- Note: lordkrishna2 has small "KRISHNA OFFICIAL" watermarks, so it was not used. Ask the user before using it.
+
 ## 2026-12-28 (daily run, Monday)
 - Row 8 https://youtu.be/jHL4C_I_VWY (Shaant Gyan, Vishnu and Lakshmi): 2 carousels, 7 slides each
   - 17 "Rishta Bikhar Gaya" (a broken string of pearls, Gita 7.7): https://drive.google.com/drive/folders/1zXI6TKG0Kw-PUIIl9FyJkJ8NLTmNfFso
