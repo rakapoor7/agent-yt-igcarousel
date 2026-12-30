@@ -2,6 +2,15 @@
 
 Newest first. One entry per run. Krishna pictures used are listed so they aren't repeated too often.
 
+## 2026-12-30 (daily run)
+- No new links in the sheet; no new carousels.
+- Voiceover Reel made: 13-chaudah-saal-ka-vanvas-shri-ram (52.8 s, 94 words). Arjun asks why people do wrong even when they don't want to; Krishna names anger as the enemy.
+  Gita 3.36 (Arjun), 3.37 and 5.23 (Krishna).
+  Lesson picked: "ladai apno se nahi, apne gusse se hai; shaant rehna kamzori nahi" - score 28/30 (life 5x2, heart 4, hook 5, share 4, truth 5).
+  Krishna picture used: lordkrishna7 (Krishna with the flute, black and white smoke).
+- Voiceover Reels ready: 2 (12 for this evening, 13 for the next).
+- Carousels still queued: 2 (18, 19), enough for 31 Dec - 1 Jan. New sheet links are needed for 2 Jan onwards.
+
 ## 2026-12-29 (daily run)
 - No new links in the sheet; no new carousels.
 - Voiceover Reel made: 12-mann-nahi-lag-raha-krishna (50.5 s, 99 words). Arjun puts his bow down; Krishna tells him why he himself never stops.
