@@ -2,6 +2,15 @@
 
 Newest first. One entry per run. Krishna pictures used are listed so they aren't repeated too often.
 
+## 2026-12-31 (daily run)
+- No new links in the sheet; no new carousels.
+- Voiceover Reel made: 14-shanti-ki-chaabi-krishna (52.9 s, 98 words). Arjun asks what a person with a calm mind is like; Krishna answers with the rivers and the sea.
+  Gita 2.54 (Arjun), 2.70 (Krishna).
+  Lesson picked: "log kuch bhi kahein, aapki shanti ki chaabi aapke paas hai" - score 28/30 (life 5x2, heart 4, hook 5, share 4, truth 5).
+  Krishna picture used: lordkrishna12 (Krishna with the flute and Radha under a tree, yellow sun).
+- Voiceover Reels ready: 2 (13 for this evening, 14 for the next).
+- Carousels still queued: 1 (19), for 1 Jan. New sheet links are needed for 2 Jan onwards.
+
 ## 2026-12-30 (daily run)
 - No new links in the sheet; no new carousels.
 - Voiceover Reel made: 13-chaudah-saal-ka-vanvas-shri-ram (52.8 s, 94 words). Arjun asks why people do wrong even when they don't want to; Krishna names anger as the enemy.
