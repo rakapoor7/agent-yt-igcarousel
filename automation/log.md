@@ -2,6 +2,15 @@
 
 Newest first. One entry per run. Krishna pictures used are listed so they aren't repeated too often.
 
+## 2027-01-01 (daily run)
+- No new links in the sheet; no new carousels.
+- Voiceover Reel made: 16-result-ka-darr-gita (52.5 s, 99 words). Arjun does not know if he will win or lose; Krishna tells him what is in his hands.
+  Gita 2.6 (Arjun), 2.47 (Krishna).
+  Lesson picked: "bachchon ke liye mehnat aapki, phal Krishna ke haath mein" - score 28/30 (life 5x2, heart 5, hook 4, share 4, truth 5).
+  Krishna picture used: lordkrishna15 (Krishna walking onto the battlefield, sun behind; last used in Reel 15 on 24 Dec).
+- Voiceover Reels ready: 2 (14 for this evening, 16 for the next). Still without a voiceover: 17, 18, 19.
+- Carousels still queued: 0. 19 went up this morning, so there is nothing to post on 2 Jan until a new sheet link is added.
+
 ## 2026-12-31 (daily run)
 - No new links in the sheet; no new carousels.
 - Voiceover Reel made: 14-shanti-ki-chaabi-krishna (52.9 s, 98 words). Arjun asks what a person with a calm mind is like; Krishna answers with the rivers and the sea.
