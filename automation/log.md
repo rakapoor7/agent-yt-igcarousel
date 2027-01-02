@@ -2,6 +2,15 @@
 
 Newest first. One entry per run. Krishna pictures used are listed so they aren't repeated too often.
 
+## 2027-01-02 (daily run)
+- No new links in the sheet; no new carousels.
+- Voiceover Reel made: 17-moti-ki-mala-krishna (52.4 s, 103 words: a little over the 80-95 guide, length is fine). Arjun asks Krishna's forgiveness after seeing his viraat roop; Krishna calms him.
+  Gita 11.41-11.42, 11.44 (Arjun), 11.49 (Krishna).
+  Lesson picked: "maafi maangne se koi chhota nahi hota; pehla phone aap karo" - score 29/30 (life 5x2, heart 5, hook 4, share 5, truth 5).
+  Krishna picture used: lordkrishna14 (Arjun kneeling before Krishna; last used in Reel 06 on 25 Dec).
+- Voiceover Reels ready: 2 (16 for this evening, 17 for the next). Still without a voiceover: 18, 19.
+- Carousels still queued: 0. Nothing to post on 2 Jan or after until a new sheet link is added.
+
 ## 2027-01-01 (daily run)
 - No new links in the sheet; no new carousels.
 - Voiceover Reel made: 16-result-ka-darr-gita (52.5 s, 99 words). Arjun does not know if he will win or lose; Krishna tells him what is in his hands.
